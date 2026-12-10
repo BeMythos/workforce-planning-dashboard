@@ -1,1 +1,85 @@
 # workforce-planning-dashboard
+
+Prototype of an AI-supported predictive workforce planning system for a German municipal
+administration (university project, ITSP WS 26/27).
+
+## Synthetic HR database
+
+`data/musterstadt_hr.db` is a SQLite database with fully synthetic data for the fictional
+**Stadtverwaltung Musterstadt**, a "kreisfreie Stadt" in North Rhine-Westphalia with about
+250,000 inhabitants. It covers six offices and looks like a pseudonymised export from an HR
+system (SAP HCM / LOGA) plus a case-management reporting system. No real persons are included,
+and employees are identified only by a personnel number.
+
+Regenerate it (Python 3.10+, standard library only; the fixed seed makes it reproducible):
+
+```bash
+python data/generate_synthetic_hr_db.py            # writes data/musterstadt_hr.db
+python data/generate_synthetic_hr_db.py --seed 42  # a different but equally plausible city
+```
+
+### Key figures (snapshot 2026-11-30)
+
+| Metric | Value |
+|---|---|
+| Active employees | 425 (about 395 FTE) |
+| Employees incl. former (since 2012) | 800 |
+| Positions (Stellen), incl. abolished | 471 |
+| Average age / share aged 55+ | 43.4 years / 27% |
+| Women / part-time / civil servants | 65% / 24% / 24% |
+| Open vacancies | 28 |
+| Monthly case series | 17 case types, 2012-01 to 2026-11 |
+
+### How the data is generated
+
+A monthly agent-based simulation runs from 2012-01 (HR system migration, start of the event
+history) to 2026-11:
+
+- **Starting population** with a baby-boomer heavy age structure, so the large retirement wave
+  falls into the forecast horizon up to about 2035.
+- **Retirement** follows the German rules: the regular retirement age rises stepwise from 65 to
+  67 (SGB VI, same limits for NRW civil servants), early retirement for people with 45
+  contribution years (63 rising to 65), early retirement with deductions from 63, and deferred
+  retirement for some civil servants. All rules are stored in `retirement_rules`.
+- **Other exits** come from age- and tenure-dependent hazards: disability, resignation (higher
+  for young staff, IT, engineers and the Immigration Office, and higher since 2019), transfer to
+  another public employer (mainly civil servants), end of fixed-term contracts and death.
+- **Vacancies** are filled after a log-normal time-to-fill (median between 3 and 10 months depending
+  on the job, longer since 2021, about 6 months on average). Some planned retirements are posted
+  six months in advance, and some posts are filled internally, which opens a chain vacancy. New
+  staff need 3 to 12 months of onboarding at 50% productivity.
+- **Organisational changes** reflect real events: surge posts for the refugee migration in
+  2015/16 and for Ukraine in 2022 (fixed-term funding, abolished when vacated), more enforcement
+  staff in 2017 and 2020, IT and digitalisation posts from 2019, the Wohngeld-Plus reform in 2023
+  and the nationality law reform in 2024.
+- **Case numbers** have seasonality, trends and shocks (COVID-19, ID card renewal waves,
+  2015/16 and 2022 migration, Wohngeld-Plus, building slump since 2022). Cases closed depend on
+  the simulated effective staff capacity, so backlogs and processing times rise when offices
+  are understaffed. The standard minutes per case are calibrated so that 2012 to 2014 run at
+  about 92% utilisation.
+
+### Schema
+
+| Table | Content | Main use in the models |
+|---|---|---|
+| `org_units` | 6 offices (KGSt numbers 10, 32, 33, 34, 50, 63) with German and English names | Grouping |
+| `positions` | Posts (Stellen) with career track (eD/mD/gD/hD), civil servant or TVöD designation, A- and E-grade, leadership/key flag, kw flag, onboarding months, validity period | Capacity, Markov states, key-position risk |
+| `employees` | One row per person: gender, birth date, hire date, status (civil servant / public employee), contract type, exit date and exit reason, current or last position, grade and FTE | Survival analysis (Cox, Random Survival Forest), retirement projection |
+| `assignments` | Who held which position when, including the end of onboarding | Headcount and effective FTE at any date |
+| `employment_events` | Event history since 2012 (`INITIAL_STATE`, `HIRE`, `PROMOTION`, `INTERNAL_TRANSFER`, `FTE_CHANGE`, `CONTRACT_CONVERSION`, `EXIT`) with the state after the event | Markov manpower model (transition rates) |
+| `recruitments` | Every vacancy: trigger, vacancy, posting and fill date, internal or external fill, number of applicants, status | Time-to-fill distribution, vacancy simulation |
+| `skills`, `employee_skills`, `position_skill_requirements` | 26 skills with proficiency 1 to 4; critical skills held by very few, mostly older employees | Skill-shortage and knowledge-loss risk |
+| `case_types`, `case_volumes_monthly` | Received and closed cases, backlog and average processing days per month, standard minutes per case | SARIMA/Prophet workload forecast, FTE demand |
+| `retirement_rules` | Retirement ages by birth year (1940 to 1995) | Rule-based retirement projection |
+| `planning_parameters` | Snapshot date, time-to-fill and training assumptions, productive minutes per FTE | Dashboard defaults |
+| `v_active_employees` (view) | Active staff at the snapshot with age, position and office | Dashboard |
+
+Notes for modelling:
+
+- People hired before 2012 appear with an `INITIAL_STATE` event on 2012-01-01. Their careers
+  before that are only visible through `hire_date`, so survival models should treat them as
+  left-truncated.
+- Dates are ISO strings (`YYYY-MM-DD`). Exits happen at the end of a month and hires on the
+  first of a month.
+- The FTE demand of an office per month is
+  `cases_received × standard_minutes_per_case / productive_minutes_per_fte_month`.
