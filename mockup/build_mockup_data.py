@@ -36,7 +36,7 @@ def add_age(bd, y, m):
     t = bd.year * 12 + bd.month - 1 + y * 12 + m
     return t  # Monatsindex des Renteneintritts
 
-orgs = [dict(r) for r in c.execute("select org_unit_id id, code, name_de from org_units order by org_unit_id")]
+orgs = [dict(r) for r in c.execute("select org_unit_id id, code, name_de, name_en from org_units order by org_unit_id")]
 rules = {r["birth_year"]: r for r in c.execute("select * from retirement_rules")}
 act = [dict(r) for r in c.execute("select * from v_active_employees")]
 for e in act:
@@ -186,7 +186,7 @@ for sk in c.execute("select * from skills order by is_critical desc, skill_id").
                         where r.skill_id=? and p.valid_to is null""", (sk["skill_id"],)).fetchone()[0]
     leave = sum(sum(p for m, p in ret_probs(e, SCEN["base"]).items() if m <= 2030 * 12 + 11) for e in holders)
     orgs_ = sorted({code_of[h["current_org_unit_id"]] for h in holders})
-    out["skills"].append({"code": sk["code"], "name": DE.get(sk["code"], sk["name"]), "level": lv, "cat": sk["category"], "crit": sk["is_critical"],
+    out["skills"].append({"code": sk["code"], "name": DE.get(sk["code"], sk["name"]), "name_en": sk["name"], "level": lv, "cat": sk["category"], "crit": sk["is_critical"],
                           "now": len(holders), "y2030": round(len(holders) - leave, 1), "need": need,
                           "avg_age": round(st.mean(h["age_at_snapshot"] for h in holders), 0) if holders else None,
                           "orgs": orgs_})

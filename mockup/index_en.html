@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce planning Musterstadt – dashboard mock-up</title>
+<meta name="claude:search" content="Clickable mock-up of a predictive workforce planning dashboard for a fictional city administration. Pick an office and a scenario to see key figures, retirements with an uncertainty band, workload against capacity, skill gaps, and model and ethics notes. Looks like an HR analytics cockpit with tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: factual like an administrative report, finding first
+   IDEA: an HR situation report you can filter
+   PICTURE: demand against capacity with an uncertainty band as the main chart
+   COLOUR and TYPE: white, ink, signal red accent, slate and blue for data; Source Serif 4 + Inter
+   LAYOUT: header with filters, tabs, KPI row, chart, table */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6670,#9fb0ba);--pan:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#cfd9de,#2c3d47);--red:light-dark(#e3120b,#ff5a4f);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--band:light-dark(rgba(37,125,224,.16),rgba(51,140,237,.22));--hist:light-dark(#9aa7b0,#5f717c);--ok:light-dark(#1f7a44,#4cc47e);--warn:light-dark(#9a6a00,#e3a92a);--crit:light-dark(#c4281c,#ff6a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,3.4vw,40px)}h2{font-size:22px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+header{border-bottom:1px solid var(--rule);padding:18px 0 0}
+.tab0{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;margin-bottom:10px}
+.sub{color:var(--mut);margin:6px 0 14px;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding:10px 0 14px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+button:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+main{padding:22px 0 40px}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:26px}
+.kpi{padding:12px 14px 14px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font:600 clamp(26px,3vw,34px)/1.1 "Source Serif 4",serif}
+.kpi span{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.s{min-height:220px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.pan{background:var(--pan);padding:16px 18px;margin-top:22px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;white-space:nowrap;display:none;z-index:2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 8px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.crit{color:var(--crit)}
+.meter{position:relative;height:10px;background:var(--pan);border-radius:5px;min-width:90px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.meter s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:f;margin:10px 0 6px}
+.flow div{background:var(--pan);padding:12px;position:relative;font-size:14px}
+.flow div b{display:block;font-size:15px;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px}
+.cols p{margin:4px 0 0;font-size:15px}
+.scroll{overflow-x:auto}
+details{margin-top:28px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tab0">Mock-up · synthetic data</span>
+<h1 id="title">Workforce planning, City of Musterstadt</h1>
+<p class="sub" id="lead">Forecast of staff capacity up to 2035, based on the HR export of 30 Nov 2026.</p>
+<div class="ctl">
+<label class="f">Organisational unit<select id="org"></select></label>
+<div class="f" style="display:grid;gap:4px;font-size:13px;color:var(--mut)">Scenario<div class="seg" id="scen" role="group" aria-label="Scenario"></div></div>
+</div>
+<nav id="nav" aria-label="Views">
+<a href="#uebersicht">Overview</a><a href="#renteneintritte">Retirements</a><a href="#arbeitslast">Workload</a><a href="#kompetenzen">Skills</a><a href="#modell-ethik">Model and ethics</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="view" id="v-uebersicht">
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div><h2 id="ovh">Staff demand against capacity</h2><div class="legend" id="ovleg"></div><div class="fig" id="ovfig"><svg></svg><div class="tip"></div></div><p class="note">Demand = cases × standard minutes ÷ 7,950 productive minutes per FTE and month. Band: 90% prediction interval.</p></div>
+<div><h2>Status by office</h2><table class="stack" id="ampel"><thead><tr><th>Office</th><th class="n">Retiring by 2030</th><th class="n">Balance 2028 (avg)</th><th>Status</th></tr></thead><tbody></tbody></table>
+<div class="pan" id="hints"></div></div>
+</div>
+</section>
+<section class="view" id="v-renteneintritte">
+<div class="grid2">
+<div><h2 id="reth">Retirements per year</h2><div class="legend" id="retleg"></div><div class="fig" id="retfig"><svg></svg><div class="tip"></div></div>
+<p class="note">Rule-based projection from birth date and statutory retirement age (SGB VI / LBG NRW), weighted by shares of long-service and early retirement. Whiskers: 90% interval.</p></div>
+<div><h2>Age structure today</h2><div class="fig s" id="agefig"><svg></svg><div class="tip"></div></div><p class="note">Employees per age group; groups under 5 people are not shown.</p></div>
+</div>
+<h2 style="margin-top:26px">Key and leadership posts with a retirement window up to 2031</h2>
+<p class="note" style="margin-top:0">By post, without names. The window runs from the earliest retirement without deductions to the regular retirement date.</p>
+<table class="stack" id="keypos"><thead><tr><th>Post</th><th>Title</th><th>Office</th><th>Retirement window</th><th>Recommendation</th></tr></thead><tbody></tbody></table>
+</section>
+<section class="view" id="v-arbeitslast">
+<h2 id="wlh">Workload and capacity</h2><div class="legend" id="wlleg"></div>
+<div class="fig" id="wlfig" style="min-height:400px"><svg></svg><div class="tip"></div></div>
+<div class="cols" style="margin-top:18px" id="wlfacts"></div>
+</section>
+<section class="view" id="v-kompetenzen">
+<h2>Skills: today and 2030</h2>
+<p class="note" style="margin-top:0">Employees who reach the required level (scale 1–4). Tick = target: number of posts that require the skill, at least 2 for cover. Below target today usually means a post is vacant or someone is still in onboarding.</p>
+<div class="scroll"><table class="stack" id="skills"><thead><tr><th>Skill</th><th>Offices</th><th class="n">Today</th><th class="n">2030</th><th class="n">Target</th><th style="width:28%">Coverage 2030</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="view" id="v-modell-ethik">
+<h2>How the forecast is made</h2>
+<div class="flow">
+<div><b>1 Data</b>HR export (staff, posts, events) and case statistics, pseudonymised</div>
+<div><b>2 Preparation</b>Checks, aggregation, retirement rules per birth year</div>
+<div><b>3 Models</b>Retirement, turnover, case volume forecast, skill matching</div>
+<div><b>4 Scenarios</b>Assumptions on retirement behaviour, turnover, time to fill, demand</div>
+<div><b>5 Dashboard</b>Results with uncertainty, per office</div>
+<div><b>6 Decision</b>HR and the offices decide; feedback improves the model</div>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div><h2>Model card</h2>
+<table><tbody id="card"></tbody></table>
+<h2 style="margin-top:22px">Scenario assumptions</h2>
+<div class="scroll"><table id="assum"><thead><tr><th>Assumption</th><th class="n">Optimistic</th><th class="n">Base</th><th class="n">Pessimistic</th></tr></thead><tbody></tbody></table></div></div>
+<div><h2>Ethics and trust</h2>
+<div class="cols" style="grid-template-columns:minmax(0,1fr)">
+<div><b>No individual forecasts</b><p>The dashboard only shows groups of 5 or more people. It does not predict when a specific person will leave.</p></div>
+<div><b>Humans decide</b><p>The forecast is a planning aid. Hiring and measures are decided by HR and office heads (GDPR Art. 22).</p></div>
+<div><b>Transparency</b><p>Assumptions, data date and forecast accuracy are shown next to the results. Employees can see which data is used.</p></div>
+<div><b>Fairness</b><p>Gender and nationality are not model features; results are checked for bias.</p></div>
+<div><b>Co-determination</b><p>Introduced only with a service agreement and the staff council involved (LPVG NRW); checked against the EU AI Act.</p></div>
+</div></div>
+</div>
+</section>
+<details><summary>About this mock-up</summary><p>All figures come from the synthetic “Musterstadt” database (no real people). The forecasts are simplified placeholders; in the Streamlit prototype they will be replaced by methods from the literature (e.g. survival models, SARIMA/Prophet, Markov models).</p></details>
+</main>
+<script src="mockup_data.js"></script>
+<script>window.TT={'Abteilungsleitung':'Head of division','Amtsleitung':'Head of office','Teamleitung Aufenthaltsrecht':'Team lead, residence law','Teamleitung Bürgerservice':'Team lead, citizen services'}</script>
+<script>
+{
+const M=window.MOCK,TT=window.TT,$=s=>document.querySelector(s),fmt=(v,d=0)=>v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORG=Object.fromEntries(M.orgs.map(o=>[o.code,o.name_en.replace(/ \(.*\)/,'')]));const SCL={opt:'Optimistic',base:'Base',pess:'Pessimistic'};
+let st={org:'ALL',sc:'base'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wfp-mock')||'{}'))}catch(e){}
+const mon=s=>{const[y,m]=s.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y};
+$('#org').innerHTML='<option value="ALL">Whole administration</option>'+M.orgs.map(o=>`<option value="${o.code}">${esc(o.id+' '+ORG[o.code])}</option>`).join('');
+$('#scen').innerHTML=Object.entries(M.scenarios).map(([k,s])=>`<button data-k="${k}">${SCL[k]}</button>`).join('');
+const CS=v=>getComputedStyle(document.body).getPropertyValue(v);
+const status=g=>g>=0?['ok','✓ Covered']:g>-5?['warn','! Tight']:['crit','✕ Gap'];
+function gap(k,sc){const w=M.work[k].scen[sc],n=w.dem.length;let t=0;for(let i=n-12;i<n;i++)t+=w.cap_re[i]-w.dem[i];return t/12}
+function chart(fig,opt){const s=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<60)return;const sm=W<520,L=sm?34:44,R=10,T=10,B=26,n=opt.n;
+  const all=opt.series.flatMap(x=>x.v).concat(opt.extra||[]).filter(v=>v!=null);let lo=opt.min??Math.min(...all),hi=Math.max(...all);const raw=(hi-lo)/5,mg=10**Math.floor(Math.log10(raw)),stp=[1,2,2.5,5,10].map(f=>f*mg).find(v=>v>=raw);lo=Math.max(0,Math.floor(lo/stp)*stp);hi=Math.ceil(hi/stp)*stp;
+  const x=i=>L+(W-L-R)*(opt.bars?(i+.5)/n:i/(n-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  let g='';for(let v=lo;v<=hi+1e-9;v+=stp){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${CS('--rule')}" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="${CS('--mut')}">${fmt(v)}</text>`}
+  const step=opt.step||Math.ceil(n/(sm?4:8));for(let i=0;i<n;i+=step)g+=`<text x="${x(i)}" y="${H-6}" font-size="12" text-anchor="middle" fill="${CS('--mut')}">${esc(opt.lab(i,sm))}</text>`;
+  if(opt.split!=null)g+=`<line x1="${x(opt.split)}" x2="${x(opt.split)}" y1="${T}" y2="${H-B}" stroke="${CS('--mut')}" stroke-dasharray="3 3"/><text x="${x(opt.split)+5}" y="${T+12}" font-size="12" fill="${CS('--mut')}">Forecast</text>`;
+  for(const b of opt.bands||[]){let p='';b.hi.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+x(i)+' '+y(v)});for(let i=b.lo.length-1;i>=0;i--)if(b.lo[i]!=null)p+='L'+x(i)+' '+y(b.lo[i]);g+=`<path d="${p}Z" fill="${CS('--band')}"/>`}
+  const bw=(W-L-R)/n*.62;
+  for(const se of opt.series){if(se.bar){se.v.forEach((v,i)=>{if(v==null)return;g+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(0,y(lo)-y(v))}" rx="3" fill="${se.c}"/>`});continue}
+   let p='';se.v.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+x(i)+' '+y(v)});g+=`<path d="${p}" fill="none" stroke="${se.c}" stroke-width="2" ${se.dash?'stroke-dasharray="6 4"':''}/>`}
+  for(const e of opt.err||[])e.lo.forEach((v,i)=>{if(v==null)return;g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(v)}" y2="${y(e.hi[i])}" stroke="${CS('--ink')}" stroke-width="1.5"/><line x1="${x(i)-5}" x2="${x(i)+5}" y1="${y(e.hi[i])}" y2="${y(e.hi[i])}" stroke="${CS('--ink')}" stroke-width="1.5"/><line x1="${x(i)-5}" x2="${x(i)+5}" y1="${y(v)}" y2="${y(v)}" stroke="${CS('--ink')}" stroke-width="1.5"/>`});
+  g+=`<line id="xh" y1="${T}" y2="${H-B}" stroke="${CS('--ink')}" stroke-width="1" visibility="hidden"/>`;s.innerHTML=g;
+  s.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left;let i=Math.round(opt.bars?(px-L)/((W-L-R)/n)-.5:(px-L)/((W-L-R)/(n-1)));i=Math.max(0,Math.min(n-1,i));
+   const xh=s.querySelector('#xh');xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('visibility','visible');
+   tip.innerHTML=opt.tip(i);tip.style.display='block';tip.style.left=Math.min(x(i)+12,W-tip.offsetWidth)+'px';tip.style.top='8px'};
+  s.onpointerleave=()=>{tip.style.display='none';s.querySelector('#xh').setAttribute('visibility','hidden')}};
+ if(fig._ro)fig._ro.disconnect();fig._ro=new ResizeObserver(draw);fig._ro.observe(s);draw()}
+const leg=(el,items)=>{el.innerHTML=items.map(([c,t,d])=>`<span><i style="background:${d?'none':c};${d?`border-top:2px dashed ${c};height:0`:''}"></i>${t}</span>`).join('')};
+function workChart(fig,legEl,k,sc){const w=M.work[k],s=w.scen[sc],nh=w.nhist,n=w.months.length,pad=a=>Array(nh-1).fill(null).concat([w.hist[nh-1]],a);
+ const dem=w.hist.concat(s.dem),cn=Array(nh-1).fill(null).concat([w.fte_hist],s.cap_no),cr=Array(nh-1).fill(null).concat([w.fte_hist],s.cap_re);
+ leg(legEl,[[CS('--s1'),'Staff demand (actual and forecast)'],[CS('--band'),'90% interval'],[CS('--s2'),'Capacity with refilling'],[CS('--s2'),'Capacity without refilling',1]]);
+ chart(fig,{n,split:nh-1,series:[{v:dem,c:CS('--s1')},{v:cr,c:CS('--s2')},{v:cn,c:CS('--s2'),dash:1}],bands:[{lo:pad(s.lo),hi:pad(s.hi)}],extra:[w.fte_hist],
+  lab:(i,sm)=>sm?w.months[i].slice(0,4):mon(w.months[i]),
+  tip:i=>`<b>${mon(w.months[i])}</b><br>Demand ${fmt(dem[i],1)} FTE`+(i>=nh?` (${fmt(s.lo[i-nh],0)}–${fmt(s.hi[i-nh],0)})<br>Capacity ${fmt(cr[i],1)} / without refilling ${fmt(cn[i],1)}`:'')})}
+function render(){const k=st.org,sc=st.sc,K=M.kpi[k],nm=k==='ALL'?'Whole administration':ORG[k],S=M.scenarios[sc],SL=SCL[sc];
+ $('#org').value=k;document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sc));
+ const r30=s=>M.ret[k][s].mean.slice(0,4).reduce((a,b)=>a+b,0),g=gap(k,sc),[cls]=status(g);
+ $('#title').textContent=g<0?`${nm}: about ${fmt(-g)} full-time posts short on average in 2028`:`${nm}: capacity covers demand on average in 2028`;
+ $('#lead').textContent=`${SL} scenario · data as of 30 Nov 2026 · ${fmt(r30(sc))} retirements expected by 2030 (range ${fmt(r30('opt'))}–${fmt(r30('pess'))} across scenarios).`;
+ $('#kpis').innerHTML=[[`${fmt(K.hc)}`,`employees · ${fmt(K.fte,1)} FTE`],[`${fmt(K.age,1)} yrs`,`average age · ${K.s55}% are 55+`],[fmt(K.vac),'open vacancies'],[fmt(r30(sc)),`retirements 2027–2030 (${SL})`],[fmt(K.keyrisk),'key/leadership posts with retirement window by 2031'],[`${fmt(M.backtest[k],1)}%`,'case forecast error (MAPE, 12-month test)']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#ovh').textContent=`Staff demand against capacity, ${nm}`;workChart($('#ovfig'),$('#ovleg'),k,sc);
+ $('#ampel tbody').innerHTML=M.orgs.map(o=>{const g=gap(o.code,sc),[c,t]=status(g),r=M.ret[o.code][sc].mean.slice(0,4).reduce((a,b)=>a+b,0);return `<tr${o.code===k?' style="font-weight:600"':''}><td>${esc(ORG[o.code])}</td><td class="n">${fmt(r)} (${fmt(100*r/M.kpi[o.code].hc)}%)</td><td class="n">${g>0?'+':''}${fmt(g,1)} FTE</td><td><span class="chip ${c}">${t}</span></td></tr>`}).join('');
+ const worst=M.orgs.map(o=>[o.code,gap(o.code,sc)]).sort((a,b)=>a[1]-b[1]),crit=M.skills.filter(s=>s.crit&&s.y2030<Math.max(s.need,2));
+ $('#hints').innerHTML=`<b>Planning notes</b><ul style="margin:6px 0 0;padding-left:18px;font-size:15px">`+worst.filter(w=>w[1]<0).slice(0,2).map(([c,g])=>`<li>${esc(ORG[c])}: advertise replacements early, gap ${fmt(-g,1)} FTE.</li>`).join('')+`<li>${crit.length} critical skills below target by 2030, e.g. ${esc(crit.slice(0,2).map(s=>s.name_en.replace(/ \(.*\)/,'')).join(', '))}.</li><li>Plan knowledge transfer for ${fmt(M.kpi.ALL.keyrisk)} leadership and key posts.</li></ul>`;
+ const R=M.ret[k][sc],yrs=M.years,hy=Array.from({length:12},(_,i)=>2015+i),all=hy.concat(yrs),N=all.length,nh=hy.length;
+ const hist=M.hist_ret[k].concat(Array(yrs.length).fill(null)),fc=Array(nh).fill(null).concat(R.mean),oth=Array(nh).fill(null).concat(R.other);
+ $('#reth').textContent=`Retirements per year, ${nm}`;
+ leg($('#retleg'),[[CS('--hist'),'Actual 2015–2026'],[CS('--s1'),`Forecast (${SL})`],[CS('--s2'),'other exits (resignation etc.)',1]]);
+ chart($('#retfig'),{n:N,bars:1,min:0,split:nh-.5,series:[{v:hist,c:CS('--hist'),bar:1},{v:fc,c:CS('--s1'),bar:1},{v:oth,c:CS('--s2'),dash:1}],err:[{lo:Array(nh).fill(null).concat(R.lo),hi:Array(nh).fill(null).concat(R.hi)}],extra:R.hi,
+  lab:(i,sm)=>sm?"'"+String(all[i]).slice(2):all[i],tip:i=>i<nh?`<b>${all[i]}</b><br>${hist[i]} retirements (actual)`:`<b>${all[i]}</b><br>${fmt(fc[i],1)} expected (${fmt(R.lo[i-nh])}–${fmt(R.hi[i-nh])})<br>Other exits ${fmt(oth[i],1)}`});
+ const A=M.ages[k],ab=A.map((_,i)=>20+5*i);
+ chart($('#agefig'),{n:A.length,bars:1,min:0,series:[{v:A.map(v=>v<5?null:v),c:CS('--s1'),bar:1}],step:2,lab:i=>ab[i],tip:i=>`<b>${ab[i]}–${ab[i]+4} years</b><br>${A[i]<5?'under 5 (hidden)':A[i]+' employees'}`});
+ const kp=M.keypos.filter(p=>k==='ALL'||p.org===k);
+ $('#keypos tbody').innerHTML=kp.length?kp.map(p=>`<tr><td>${esc(p.pos)}</td><td>${esc(TT[p.title]||p.title)}</td><td>${esc(ORG[p.org])}</td><td>${mon(p.from)} – ${mon(p.to)}</td><td>${p.from<='2027-12'?'Advertise successor now, plan overlap':'Start succession planning in 2027'}</td></tr>`).join(''):'<tr><td colspan="5">No key or leadership post with a retirement window by 2031.</td></tr>';
+ $('#wlh').textContent=`Workload and capacity, ${nm} (${SL} scenario)`;workChart($('#wlfig'),$('#wlleg'),k,sc);
+ const w=M.work[k].scen[sc],gs=w.dem.map((d,i)=>w.cap_re[i]-d),mi=gs.indexOf(Math.min(...gs)),pk=w.dem.indexOf(Math.max(...w.dem)),mo=M.work[k].months.slice(M.work[k].nhist);
+ $('#wlfacts').innerHTML=[[`Peak month ${mon(mo[pk])}`,`Demand ${fmt(w.dem[pk],1)} FTE, up to ${fmt(w.hi[pk],1)} FTE in the worst case.`],[`Largest gap ${mon(mo[mi])}`,`${fmt(gs[mi],1)} FTE even with posts refilled after ${S.ttf} months.`],['Without refilling',`Capacity falls to ${fmt(w.cap_no[w.cap_no.length-1],1)} FTE by ${mon(mo[mo.length-1])}.`]].map(([h,p])=>`<div><b>${h}</b><p>${p}</p></div>`).join('');
+ $('#skills tbody').innerHTML=M.skills.filter(s=>k==='ALL'||s.orgs.includes(k)).map(s=>{const soll=Math.max(s.need,2),r=s.y2030/soll,[c,t]=r>=1?['ok','✓ Covered']:r>=.75?['warn','! Tight']:['crit','✕ Below target'];const mx=Math.max(soll,s.now)*1.1;
+  return `<tr><td>${esc(s.name_en)}${s.crit?' <span class="chip crit">critical</span>':''}</td><td>${esc(s.orgs.join(', '))}</td><td class="n">${s.now}</td><td class="n">${fmt(s.y2030,1)}</td><td class="n">${soll}</td><td><div class="meter"><i style="width:${100*s.y2030/mx}%;background:${CS('--'+(c==='ok'?'s1':c))}"></i><s style="left:${100*soll/mx}%"></s></div></td><td><span class="chip ${c}">${t}</span></td></tr>`}).join('');
+ $('#card').innerHTML=[['Purpose','Planning aid for replacements, training and knowledge transfer'],['Data',`HR events and case statistics 2012–2026, 425 active employees, 17 case types`],['Retirement','Rule-based by birth year (placeholder for a survival model)'],['Case volumes','Seasonal trend model (placeholder for SARIMA/Prophet)'],['Accuracy',`MAPE ${fmt(M.backtest[k],1)}% in a 12-month backtest`],['Limits','No statements about individuals; law changes and crises cannot be foreseen']].map(([a,b])=>`<tr><td style="color:var(--mut);width:34%">${a}</td><td>${esc(b)}</td></tr>`).join('');
+ const sc3=['opt','base','pess'].map(x=>M.scenarios[x]),pc=v=>fmt(100*v)+'%';
+ $('#assum tbody').innerHTML=[['Long-service retirement (no deductions)',s=>pc(s.p_long)],['Early retirement with deductions',s=>pc(s.p_early)],['Turnover (factor on 2021–26)',s=>fmt(s.other_mult,2)+'×'],['Time to fill',s=>s.ttf+' months'],['Case volumes (factor)',s=>fmt(s.demand,2)+'×']].map(([a,f])=>`<tr><td>${a}</td>${sc3.map(s=>`<td class="n">${f(s)}</td>`).join('')}</tr>`).join('');
+ try{localStorage.setItem('wfp-mock',JSON.stringify(st))}catch(e){}}
+function route(){const h=(location.hash||'#uebersicht').slice(1),v=document.getElementById('v-'+h)?h:'uebersicht';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v)||a.removeAttribute('aria-current'));
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});render()}
+$('#org').onchange=e=>{st.org=e.target.value;render()};
+$('#scen').onclick=e=>{const b=e.target.closest('button');if(b){st.sc=b.dataset.k;render()}};
+addEventListener('hashchange',route);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+route();
+}
+</script>
+</body>
+</html>

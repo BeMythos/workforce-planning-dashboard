@@ -1,6 +1,6 @@
 # Dashboard-Mock-up
 
-Klickbares HTML-Mock-up des Personalplanungs-Dashboards (MUST-Anforderung: Prognoseergebnisse und
+Klickbares HTML-Mock-up (englische Fassung: `index_en.html`, Screenshots in `screenshots_en/`) des Personalplanungs-Dashboards (MUST-Anforderung: Prognoseergebnisse und
 Unsicherheitsszenarien). `index.html` im Browser öffnen; die Daten liegen in `mockup_data.js`.
 
 Ansichten: Übersicht (Kennzahlen, Bedarf gegen Kapazität, Lage je Amt), Renteneintritte (Prognose mit
