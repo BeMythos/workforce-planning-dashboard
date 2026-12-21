@@ -19,9 +19,12 @@ sie wird zu einem Ordner entpackt. Wer Git nutzt, kann stattdessen klonen:
 
 **3. Dashboard starten.** Zwei Wege:
 
-- *Einfach:* Im Projektordner `start_dashboard.command` mit **Rechtsklick → Öffnen**
-  starten (beim ersten Mal fragt macOS nach, weil die Datei aus dem Internet kommt). Der
-  erste Start richtet alles ein (1–2 Minuten), danach öffnet sich der Browser.
+- *Einfach:* Terminal öffnen, `cd ` tippen, den Projektordner ins Fenster ziehen, Enter,
+  dann `bash start_dashboard.command`. Der erste Start richtet alles ein (1–2 Minuten),
+  danach öffnet sich der Browser. Ein Doppelklick auf `start_dashboard.command` blockiert
+  macOS bei Dateien aus dem Internet („nicht geöffnet“): dann **Fertig** klicken (nicht
+  Papierkorb) und einmalig unter **Systemeinstellungen → Datenschutz & Sicherheit →
+  Trotzdem öffnen** erlauben.
 - *Im Terminal:* Programm **Terminal** öffnen (Spotlight: `Cmd + Leertaste`, „Terminal").
   `cd ` tippen (mit Leerzeichen), den Projektordner aus dem Finder ins Terminal-Fenster
   ziehen und Enter drücken. Dann nacheinander:
