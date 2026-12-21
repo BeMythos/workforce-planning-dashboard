@@ -16,6 +16,7 @@ regenerates; if a number here and there differ, `results.md` is right.
 | [07 Uncertainty and scenarios](07_uncertainty_and_scenarios.md) | 6.4, 3.4 |
 | [08 Evaluation, fairness, explainability](08_evaluation_fairness_explainability.md) | 6.5, 9.2, 10.1 |
 | [09 Decision and issue log](09_decision_log.md) | 3.5 (rejected alternatives), 10.4 (limitations) |
+| [10 Dashboard and usability test](10_dashboard_and_usability.md) | 4.2 (process diagram), 7 (dashboard), 8 (usability evaluation) |
 | [References](references.md) | bibliography for chapters 3 and 6 |
 
 ## Changes against the outline (v2)

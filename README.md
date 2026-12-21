@@ -40,8 +40,35 @@ Der Browser öffnet sich unter <http://localhost:8501>. Das Terminal-Fenster off
 `Ctrl + C` beendet das Dashboard. Beim nächsten Mal reichen
 `source .venv/bin/activate` und `streamlit run app/app.py` (oder wieder der Doppelklick).
 
-In der Seitenleiste wählt man Sprache (Deutsch/Englisch), Amt und Szenario; oben gibt es
-die Reiter Übersicht, Renteneintritte, Arbeitslast, Kompetenzen sowie Modell und Ethik.
+**Falls nur eine leere Seite erscheint:** im Terminal prüfen, ob eine rote Fehlermeldung steht,
+und die Adresse <http://localhost:8501> in Chrome oder Firefox öffnen. Safari zeigt Streamlit
+gelegentlich erst nach einem Neuladen (`Cmd + R`) an.
+
+**Aufbau.** Links wählt man Sprache (Deutsch/Englisch), Organisationseinheit und Szenario; die
+Auswahl gilt für alle Seiten. Oben stehen die Seiten:
+
+| Seite | Inhalt |
+|---|---|
+| Übersicht | Kennzahlen, „Das Wichtigste in Kürze“, Bedarf vs. Kapazität, Ampel je Amt |
+| Renteneintritte | Abgänge je Jahr mit Spanne vs. klassischem Verfahren, Altersstruktur, Schlüsselstellen |
+| Arbeitslast | Bedarf vs. Kapazität, Überlastungswahrscheinlichkeit je Monat, Fallzahlprognosen, Genauigkeit |
+| Kompetenzen | Qualifizierte Beschäftigte je Kompetenz vs. Bedarf, Risikotabelle, Verlauf |
+| Szenarien vergleichen | Alle vier Szenarien nebeneinander |
+| Modell und Ethik | Prozessdiagramm, Modellgüte, Steckbrief, Fairness, SHAP, Ethik-Grundsätze |
+| Usability-Test | Sechs Testaufgaben und SUS-Fragebogen; speichert in `usability/responses.csv` |
+
+Screenshots aller Seiten (Deutsch und Englisch) liegen in `reports/dashboard_screenshots/`.
+
+## Usability-Test durchführen
+
+1. Ablauf und Lösungsschlüssel: [`docs/usability/moderator_guide.md`](docs/usability/moderator_guide.md).
+2. Jede Testperson bearbeitet im Dashboard die Seite **Usability-Test** und speichert.
+3. Auswertung (SUS-Score, Konfidenzintervall, Note, Aufgabenerfolg, Grafiken):
+
+   ```bash
+   pip install -e .
+   python -m wfp.usability     # schreibt reports/usability/results.md und PNGs
+   ```
 
 **Optional: Modelle neu berechnen** (z. B. nach Änderungen an Daten oder Code, dauert
 etwa 4 Minuten):
@@ -69,10 +96,15 @@ labour shortage, demand surge) are computed for the dashboard.
 ```bash
 pip install -e ".[dev]"
 python -m wfp.pipeline     # about 4 minutes; writes outputs/, reports/figures/, reports/metrics/
-pytest
+pip install -e ".[dev,app]"
+pytest                     # model tests and dashboard smoke tests (every page, DE/EN, all scenarios)
+# optional browser test with Playwright while the dashboard runs:
+node tests/e2e/dashboard.e2e.js
 ```
 
-- `app/app.py`: Streamlit dashboard (`streamlit run app/app.py`)
+- `app/app.py`: Streamlit dashboard entry point; pages in `app/views/`, layout in `app/ui.py`,
+  data access in `app/store.py`, texts (DE/EN) in `app/texts.py`, process diagram in `app/flow.py`
+- `src/wfp/usability.py`: SUS scoring and the usability evaluation report
 - `outputs/`: forecast tables for the dashboard
 - `reports/results.md`: all results (generated)
 - `docs/notes/`: modelling notes, decisions and limitations for writing the report

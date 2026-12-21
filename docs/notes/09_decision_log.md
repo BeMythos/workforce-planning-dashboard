@@ -22,6 +22,9 @@ limitations for 10.4.
 | D13 | Outputs as CSV in `outputs/` | the Streamlit dashboard can read them without re-running models |
 | D14 | Gender removed from the production models | no accuracy loss (fairness comparison), matches the mock-up's ethics promise |
 | D15 | No per-person outputs; key posts get risk bands only | avoids individual-level algorithmic management (chapter 9), GDPR data minimisation |
+| D16 | Dashboard as Streamlit multipage app with top navigation, global filters in the sidebar | one place for filters; pages follow the planning questions (who leaves, is there enough capacity, which skills, how robust) |
+| D17 | Plain-language guide box, KPI cards with ranges and traffic lights on every page | target users are HR planners and heads of office, not data scientists; uncertainty shown as "Spanne" everywhere |
+| D18 | Usability test built into the dashboard (6 tasks + SEQ + SUS), evaluation script with answer key | standardised, comparable instrument (SUS benchmark 68); answers stored with participant codes only |
 
 ## Rejected or not pursued
 

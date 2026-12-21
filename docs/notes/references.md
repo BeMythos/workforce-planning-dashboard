@@ -24,3 +24,10 @@ Check each reference before citing; page numbers and editions to be completed wh
 - Zhao, Y., Hryniewicki, M. K., Cheng, F., Fu, B., & Zhu, X. (2018). Employee turnover prediction with machine learning: A reliable approach. *Intelligent Systems Conference (IntelliSys)*, 737-758.
 - OECD (2021). *Public Employment and Management 2021: The Future of the Public Service*. OECD Publishing.
 - Regulation (EU) 2024/1689 (AI Act), Annex III point 4; Regulation (EU) 2016/679 (GDPR), Art. 13, 14, 22.
+- Bangor, A., Kortum, P., & Miller, J. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies*, 4(3), 114-123.
+- Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In P. W. Jordan et al. (Eds.), *Usability Evaluation in Industry* (pp. 189-194). Taylor & Francis.
+- Few, S. (2006). *Information Dashboard Design*. O'Reilly.
+- Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems. *Proceedings of INTERCHI '93*, 206-213.
+- Sauro, J., & Dumas, J. S. (2009). Comparison of three one-question, post-task usability questionnaires. *Proceedings of CHI 2009*, 1599-1608.
+- Sauro, J., & Lewis, J. R. (2016). *Quantifying the User Experience* (2nd ed.). Morgan Kaufmann.
+- Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. *Proceedings of the IEEE Symposium on Visual Languages*, 336-343.

@@ -21,8 +21,15 @@ outputs/                  forecast tables for the dashboard (CSV)
 reports/figures/          PNG figures for the report
 reports/metrics/          evaluation tables (CSV/JSON)
 reports/results.md        generated summary of all results
-app/app.py, app/texts.py  Streamlit dashboard (German/English), reads outputs/ only
-tests/                    unit tests (pytest)
+app/app.py                Streamlit dashboard entry point (navigation, sidebar, header)
+app/views/                one module per page (overview, retirements, workload, skills,
+                          scenarios, model, usability)
+app/ui.py, store.py, texts.py, flow.py
+                          layout/CSS, data access, DE/EN texts, process diagram (SVG)
+src/wfp/usability.py      SUS scoring, answer key and usability report (python -m wfp.usability)
+usability/responses.csv   answers saved by the dashboard's usability page
+reports/usability/        usability evaluation (generated)
+tests/                    unit tests and dashboard smoke tests (pytest), tests/e2e/ browser test
 ```
 
 Run: `pip install -e .` then `python -m wfp.pipeline` (about 4 minutes on 4 CPU cores).
