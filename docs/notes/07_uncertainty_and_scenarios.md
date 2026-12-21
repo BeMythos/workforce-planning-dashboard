@@ -21,7 +21,7 @@ series are not exchangeable, so the guarantee is only approximate; the backtest 
 
 - Exits per office and year: 94 % coverage (80 % nominal), slightly conservative.
 - Case volumes: ensemble 88 %, LightGBM 81 %, SARIMA 86 %, Prophet 61 %.
-- Skill holders after 3 years: 92 %.
+- Skill holders after 3 years: 88 %.
 
 ## What is *not* captured
 

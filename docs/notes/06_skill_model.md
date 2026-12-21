@@ -31,12 +31,12 @@ reports on demographic risk analysis).
 ## Results
 
 - **Backtest** (holders on 1 Jan 2023 still employed on 1 Jan 2026, 26 skills): Random
-  Forest MAE 1.06 holders per skill, bias -0.1, 80 % interval coverage 92 %; rule-based
+  Forest MAE 1.09 holders per skill, bias -0.1, 80 % interval coverage 88 %; rule-based
   projection MAE 2.85 with systematic overestimation (it ignores resignations).
 - **High risk by 2031** (baseline): IT network administration, structural/fire safety
   review (critical, only 2 holders for 3 posts), building law, registration law, public
   order law, leadership (mean holder age 55, 11 of 21 holders 55+), administrative
-  offences, payroll, social assistance law (SGB XII), de-escalation;
+  offences, payroll, social assistance law (SGB XII);
   public procurement (critical) loses most of its holders (87 % knowledge loss) although no
   post formally requires it.
 - Full ranking: `outputs/skill_risk_ranking.csv`; figure `skill_supply_vs_demand.png`.

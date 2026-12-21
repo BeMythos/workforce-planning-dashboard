@@ -62,7 +62,9 @@ def multi_year_backtest(models: dict, panel: pd.DataFrame, features: list[str],
 def run(verbose: bool = True) -> ExitStageResult:
     t0 = time.time()
     panel = data.person_year_panel()
-    features = data.feature_columns()
+    # Production models do not see gender (fairness through unawareness); a model with
+    # gender is only trained for the fairness comparison below.
+    features = data.feature_columns(include_sensitive=False)
     train = panel[panel["year"] < min(config.EXIT_TEST_YEARS)]
     test = panel[panel["year"].isin(config.EXIT_TEST_YEARS)]
     _log(f"panel {panel.shape}, train {len(train)}, test {len(test)}")
@@ -115,12 +117,12 @@ def run(verbose: bool = True) -> ExitStageResult:
     bt_summary.to_csv(config.METRICS_DIR / "exit_backtest_summary.csv", index=False)
 
     # 4. fairness check for the chosen model, with and without the gender feature
-    features_ng = data.feature_columns(include_sensitive=False)
-    model_ng = em.make_model(chosen, features_ng, **tuning[chosen].best_params).fit(
-        train[features_ng], train["y"])
+    features_g = data.feature_columns(include_sensitive=True)
+    model_g = em.make_model(chosen, features_g, **tuning[chosen].best_params).fit(
+        train[features_g], train["y"])
     fair_rows = []
-    for variant, m, f in (("with_gender", fitted[chosen], features),
-                          ("without_gender", model_ng, features_ng)):
+    for variant, m, f in (("without_gender", fitted[chosen], features),
+                          ("with_gender", model_g, features_g)):
         p = em.predict_proba(m, test[f])
         df = test.assign(p_retire=p[:, 1], p_other=p[:, 2], y_retire=(test["y"] == 1).astype(int),
                          y_other=(test["y"] == 2).astype(int),
@@ -133,7 +135,7 @@ def run(verbose: bool = True) -> ExitStageResult:
                     variant=variant, target=target, threshold=thr))
     fairness = pd.concat(fair_rows, ignore_index=True)
     fairness.to_csv(config.METRICS_DIR / "exit_fairness.csv", index=False)
-    ng_metrics = ev.classification_metrics(y_test, em.predict_proba(model_ng, test[features_ng]))
+    g_metrics = ev.classification_metrics(y_test, em.predict_proba(model_g, test[features_g]))
 
     # 5. explainability (SHAP) for the chosen model on the test set
     shap_imp = explain.shap_importance(fitted[chosen], test[features], "exit", chosen)
@@ -153,7 +155,7 @@ def run(verbose: bool = True) -> ExitStageResult:
         "best_params": {n: t.best_params for n, t in tuning.items()},
         "cv_log_loss": {n: float(t.table["cv_log_loss"].iloc[0]) for n, t in tuning.items()},
         "test": test_metrics.reset_index().to_dict(orient="records"),
-        "test_without_gender": ng_metrics,
+        "test_with_gender": g_metrics,
         "backtest_summary": bt_summary.to_dict(orient="records"),
         "shap_top": shap_imp.head(8).to_dict(orient="records"),
         "n_train": int(len(train)), "n_test": int(len(test)),
@@ -196,16 +198,20 @@ def write_forecasts(base: pd.DataFrame, hazards: np.ndarray, rule_hz: np.ndarray
                              "mean": v, "p10": v, "p50": v, "p90": v})
     pd.DataFrame(rows).to_csv(config.OUTPUT_DIR / "exit_forecast.csv", index=False)
 
-    # per-employee risk (pseudonymous id only) for key-position succession planning
+    # Retirement windows of key and leadership posts for succession planning. Only post-level
+    # information is written (no employee id, age or personal data), and probabilities are
+    # banded, so the dashboard cannot be used to single out individuals.
     year_idx, kind = simulate_exits(hazards[:, :, 1], hazards[:, :, 2])
-    risk = base[["employee_id", "org_unit", "position_code", "title", "is_key_position",
-                 "is_leadership", "age", "fte"]].copy()
-    risk["age"] = risk["age"].round(1)
-    risk["p_retire_1y"] = hazards[:, 0, 1].round(3)
-    for h in (3, 5):
-        risk[f"p_retire_{h}y"] = ((year_idx < h) & (kind == 1)).mean(axis=0).round(3)
-        risk[f"p_exit_{h}y"] = (year_idx < h).mean(axis=0).round(3)
-    risk["expected_exit_year"] = np.where(
-        (year_idx < config.FORECAST_YEARS).mean(axis=0) >= 0.5,
-        config.FORECAST_FIRST_YEAR + np.median(year_idx, axis=0).astype(int), np.nan)
-    risk.to_csv(config.OUTPUT_DIR / "exit_risk_by_employee.csv", index=False)
+    p_ret_5 = ((year_idx < 5) & (kind == 1)).mean(axis=0)
+    p_exit_5 = (year_idx < 5).mean(axis=0)
+    sel = ((base["is_key_position"] == 1) | (base["is_leadership"] == 1)).to_numpy()
+    band = lambda p: np.select([p >= 0.6, p >= 0.25], ["high", "medium"], "low")  # noqa: E731
+    first_year = np.where((year_idx < config.FORECAST_YEARS).mean(axis=0) >= 0.5,
+                          config.FORECAST_FIRST_YEAR + np.quantile(year_idx, 0.25, axis=0).astype(int),
+                          np.nan)
+    kp = base.loc[sel, ["position_code", "title", "org_unit", "is_key_position", "is_leadership"]].copy()
+    kp["retirement_risk_5y"] = band(p_ret_5[sel])
+    kp["exit_risk_5y"] = band(p_exit_5[sel])
+    kp["likely_from_year"] = first_year[sel]
+    kp.sort_values(["retirement_risk_5y", "position_code"]).to_csv(
+        config.OUTPUT_DIR / "key_position_risk.csv", index=False)

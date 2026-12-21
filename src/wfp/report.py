@@ -36,7 +36,7 @@ def write_results() -> None:
     fair_tbl = fair[(fair["target"] == "retirement")][
         ["variant", "group_var", "group", "n", "events", "observed_rate", "mean_predicted",
          "calibration_ratio", "roc_auc", "tpr", "fpr"]]
-    fair_o = fair[(fair["target"] == "other_exit") & (fair["variant"] == "with_gender")][
+    fair_o = fair[(fair["target"] == "other_exit") & (fair["variant"] == "without_gender")][
         ["group_var", "group", "n", "events", "observed_rate", "mean_predicted",
          "calibration_ratio", "roc_auc"]]
     shap = pd.read_csv(M / "exit_shap_importance.csv").groupby("target").head(6)
@@ -90,7 +90,7 @@ Best parameters: `{json.dumps(ex['best_params'])}`
 
 {_md(fair_tbl)}
 
-Other exits (threshold 0.1, model with gender):
+Other exits (threshold 0.1, production model without gender):
 
 {_md(fair_o)}
 

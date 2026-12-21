@@ -30,7 +30,7 @@ Snapshot 30 Nov 2026, event history since 1 Jan 2012.
 | leadership post, key position, temporary surge post | post characteristics |
 | promotions since 2012 | career progress (only visible since 2012) |
 | office (one-hot) | organisational differences |
-| female | **sensitive attribute**, kept only to run the fairness comparison (note 08) |
+| female | **sensitive attribute**, not used by the production models; only in a comparison model for the fairness check (note 08) |
 
 Birth years after 1995 are outside the rule table and get the latest rule (67 / 65).
 

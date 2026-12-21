@@ -20,6 +20,8 @@ limitations for 10.4.
 | D11 | Skill shortage bottom-up via the exit model, not a decision tree | no usable history of shortage labels (note 06) |
 | D12 | Shortage threshold 85 % coverage | "holders < posts" is already true for every skill today |
 | D13 | Outputs as CSV in `outputs/` | the Streamlit dashboard can read them without re-running models |
+| D14 | Gender removed from the production models | no accuracy loss (fairness comparison), matches the mock-up's ethics promise |
+| D15 | No per-person outputs; key posts get risk bands only | avoids individual-level algorithmic management (chapter 9), GDPR data minimisation |
 
 ## Rejected or not pursued
 

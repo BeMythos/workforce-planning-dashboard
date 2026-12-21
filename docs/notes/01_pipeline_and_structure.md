@@ -21,6 +21,7 @@ outputs/                  forecast tables for the dashboard (CSV)
 reports/figures/          PNG figures for the report
 reports/metrics/          evaluation tables (CSV/JSON)
 reports/results.md        generated summary of all results
+app/app.py, app/texts.py  Streamlit dashboard (German/English), reads outputs/ only
 tests/                    unit tests (pytest)
 ```
 
@@ -52,7 +53,7 @@ Fixed seeds make the results reproducible.
 | File | Content |
 |---|---|
 | `exit_forecast.csv` | Retirements / other exits / all exits per year (2027-2036), office, scenario; headcount and FTE; mean, P10, P50, P90; plus the rule-based projection |
-| `exit_risk_by_employee.csv` | Per employee (pseudonymous id), post, key-position flag: P(retire within 1/3/5 years), P(exit within 3/5 years). Only for key-position / succession views with access control |
+| `key_position_risk.csv` | Key and leadership posts only: retirement and exit risk within five years as bands (high/medium/low), likely start year. No employee id or personal data |
 | `workload_forecast_case_types.csv` | 24-month forecasts for every case type and every model (dashboard can show the comparison) |
 | `workload_forecast_offices.csv` | FTE demand per office and month from the chosen model |
 | `workload_history_offices.csv` | History since 2012: cases, backlog, FTE demand, effective FTE, utilisation |

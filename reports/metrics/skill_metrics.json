@@ -4,11 +4,11 @@
     {
       "model": "random_forest",
       "skills": 26.0,
-      "mae": 1.0613269230769236,
-      "bias": -0.11409615384615408,
-      "coverage_80": 0.9230769230769231,
+      "mae": 1.0922692307692308,
+      "bias": -0.09653846153846118,
+      "coverage_80": 0.8846153846153846,
       "actual_total": 540.0,
-      "forecast_total": 537.0335
+      "forecast_total": 537.49
     },
     {
       "model": "rule_based",
@@ -30,8 +30,7 @@
     "ADMIN_OFFENCES",
     "PAYROLL_TVOD",
     "SOCIAL_LAW_SGB12",
-    "DEESCALATION",
     "PUBLIC_PROCUREMENT"
   ],
-  "runtime_s": 4.4
+  "runtime_s": 4.3
 }

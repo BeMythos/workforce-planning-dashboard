@@ -32,26 +32,26 @@ validate on t, t = 2017-2022), criterion mean multiclass log loss. Grids in
 `exit_model.PARAM_GRIDS`, full tables in `reports/metrics/exit_tuning_*.csv`.
 
 **Model selection**: lowest CV log loss, decided *before* looking at the test years. This
-picked **Random Forest** (CV log loss 0.202 vs. LightGBM 0.208, logit 0.205).
+picked **Random Forest** (CV log loss 0.2038 vs. logit 0.2043 and LightGBM 0.2075; the differences are small).
 
 **Test**: temporal hold-out 2023-2025 (1,252 person-years, 35 retirements, 55 other exits).
 
 ## Results (see results.md 1.1-1.5)
 
-- Retirement within 12 months: ROC-AUC 0.994 (RF) and 0.994 (LightGBM) vs. 0.988 (logit)
-  and 0.857 (rule). The bigger difference is in **PR-AUC 0.88 (RF/LightGBM) vs. 0.76
+- Retirement within 12 months: ROC-AUC 0.994 (RF) and 0.994 (LightGBM) vs. 0.989 (logit)
+  and 0.857 (rule). The bigger difference is in **PR-AUC 0.89 (RF/LightGBM) vs. 0.78
   (logit) and 0.72 (rule)** and in the Brier score (0.008 vs. 0.013): the tree models
   capture the thresholds of the pension rules (eligible at 63 with 45 contribution years,
   at the statutory age otherwise), which a logistic model with linear terms cannot.
-- Expected number of retirements in the test years: RF 36.2, LightGBM 34.8, logit 33.7,
+- Expected number of retirements in the test years: RF 36.3, LightGBM 34.9, logit 33.4,
   rule 25 vs. 35 observed. **The rule-based projection misses about a third of retirements
   because it ignores early retirement.**
-- Other exits (resignation etc.) are much harder: ROC-AUC 0.63-0.70 for all models. The
+- Other exits (resignation etc.) are much harder: ROC-AUC 0.62-0.69 for all models. The
   logit is on par here; resignations in the generator are mostly random hazards that depend
   smoothly on age, so there is little nonlinearity to learn. This is an honest finding for
   10.1: ML helps most where rules create nonlinearity.
 - Three-year backtest from January 2023 (forecast per office and year, Monte Carlo): mean
-  absolute error per office-year 0.79 retirements (RF), 0.73 (LightGBM), 1.01 (logit);
+  absolute error per office-year 0.79 retirements (RF), 0.73 (LightGBM), 0.99 (logit);
   80 % intervals covered 94 % of office-year cells (nominally 80 %; with small integer counts
   the intervals are conservative). The rule projection has a smaller MAE per cell (0.61)
   but no uncertainty information (coverage 50 %) and underestimates the total (30 vs. 35).
@@ -62,11 +62,17 @@ picked **Random Forest** (CV log loss 0.202 vs. LightGBM 0.208, logit 0.205).
   then falling; 56 retirements and 124 exits in total expected within five years
   (2027-2031) among today's staff.
 
+## Gender is not a model feature
+
+The production models are trained without gender ("fairness through unawareness"). A
+comparison model with gender is trained only for the fairness check; it gives practically
+the same results (note 08), so leaving gender out costs no accuracy.
+
 ## Explainability (SHAP)
 
 TreeSHAP (Lundberg & Lee, 2017; Lundberg et al., 2020) on the Random Forest, test set.
 For retirement the top features are months to statutory retirement age, age and months to
-the long-insured age, then tenure. Gender, office and contract hardly matter. That is the
+the long-insured age, then tenure. Office and contract hardly matter. That is the
 desired behaviour: the model reasons like the pension rules. For other exits tenure, age and
 fixed-term contracts dominate. Figures: `exit_shap_beeswarm_*.png`,
 `exit_shap_importance_*.png`. SHAP values of the Random Forest are on the probability

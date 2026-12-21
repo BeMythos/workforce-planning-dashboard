@@ -3,6 +3,51 @@
 Prototype of an AI-supported predictive workforce planning system for a German municipal
 administration (university project, ITSP WS 26/27).
 
+## Dashboard starten (Mac, Schritt für Schritt)
+
+Das Dashboard zeigt die fertigen Prognosen aus `outputs/`. Zum Ansehen muss nichts neu
+berechnet werden.
+
+**1. Python installieren (einmalig).** Auf <https://www.python.org/downloads/> die aktuelle
+Version für macOS herunterladen und das Installationsprogramm durchklicken. Danach im
+Programme-Ordner unter „Python 3.x" einmal `Install Certificates.command` doppelklicken.
+
+**2. Projekt herunterladen.** Auf GitHub (eingeloggt) das Repository öffnen, oben links den
+richtigen Branch wählen, dann **Code → Download ZIP**. Die ZIP-Datei im Finder doppelklicken,
+sie wird zu einem Ordner entpackt. Wer Git nutzt, kann stattdessen klonen:
+`git clone https://github.com/BeMythos/workforce-planning-dashboard.git`
+
+**3. Dashboard starten.** Zwei Wege:
+
+- *Einfach:* Im Projektordner `start_dashboard.command` mit **Rechtsklick → Öffnen**
+  starten (beim ersten Mal fragt macOS nach, weil die Datei aus dem Internet kommt). Der
+  erste Start richtet alles ein (1–2 Minuten), danach öffnet sich der Browser.
+- *Im Terminal:* Programm **Terminal** öffnen (Spotlight: `Cmd + Leertaste`, „Terminal").
+  `cd ` tippen (mit Leerzeichen), den Projektordner aus dem Finder ins Terminal-Fenster
+  ziehen und Enter drücken. Dann nacheinander:
+
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -r requirements-app.txt
+  streamlit run app/app.py
+  ```
+
+Der Browser öffnet sich unter <http://localhost:8501>. Das Terminal-Fenster offen lassen;
+`Ctrl + C` beendet das Dashboard. Beim nächsten Mal reichen
+`source .venv/bin/activate` und `streamlit run app/app.py` (oder wieder der Doppelklick).
+
+In der Seitenleiste wählt man Sprache (Deutsch/Englisch), Amt und Szenario; oben gibt es
+die Reiter Übersicht, Renteneintritte, Arbeitslast, Kompetenzen sowie Modell und Ethik.
+
+**Optional: Modelle neu berechnen** (z. B. nach Änderungen an Daten oder Code, dauert
+etwa 4 Minuten):
+
+```bash
+pip install -e ".[dev]"
+python -m wfp.pipeline
+```
+
 ## Forecasting models
 
 The package in `src/wfp` implements the forecasting pipeline on top of the database:
@@ -24,6 +69,7 @@ python -m wfp.pipeline     # about 4 minutes; writes outputs/, reports/figures/,
 pytest
 ```
 
+- `app/app.py`: Streamlit dashboard (`streamlit run app/app.py`)
 - `outputs/`: forecast tables for the dashboard
 - `reports/results.md`: all results (generated)
 - `docs/notes/`: modelling notes, decisions and limitations for writing the report

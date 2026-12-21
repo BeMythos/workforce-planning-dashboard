@@ -14,17 +14,16 @@
 
 Groups: gender, civil servant vs. public employee, full-time vs. part-time. Per group:
 observed rate, mean predicted probability (calibration-in-the-large), ROC-AUC, true- and
-false-positive rate at a threshold. The model was also trained **without the gender
-feature** to see whether "fairness through unawareness" changes anything.
+false-positive rate at a threshold. The production model does **not** use gender; a
+comparison model with gender shows whether "fairness through unawareness" costs anything.
 
 Results (results.md 1.3):
 
 - Retirement: discrimination is equally high in all groups (AUC 0.99). Calibration ratios
   0.87 (men) to 1.19 (women); with 17-18 events per group this is within sampling noise.
-  Removing gender changes nothing because gender has almost no SHAP importance; the model
-  uses age and pension rules.
-- Other exits: the model **over-predicts exits of civil servants (ratio 4.3, but only 2
-  events)** and under-predicts men (0.67). Group differences in base rates are real in the
+  Adding gender changes nothing; the model uses age and pension rules.
+- Other exits: the model **over-predicts exits of civil servants (only 2 events in the
+  test years)** and under-predicts men (see results.md 1.3 for the current ratios). Group differences in base rates are real in the
   data (civil servants rarely resign), but the small numbers make this the area where a
   fairness review is most needed.
 - Discussion for chapter 9: predictions about individuals' exits could influence
@@ -39,6 +38,9 @@ Results (results.md 1.3):
 
 ## Explainability
 
+- The dashboard follows this: no per-person output exists any more. For key and leadership
+  posts the pipeline writes only post-level risk bands (`outputs/key_position_risk.csv`:
+  high / medium / low, no employee id, no age).
 - SHAP (Lundberg & Lee, 2017) for the exit model: global importance and beeswarm plots in
   `reports/figures/`. The dashboard can show "why" for an office forecast (e.g. "11 staff
   reach the statutory age in 2030").
