@@ -3,6 +3,31 @@
 Prototype of an AI-supported predictive workforce planning system for a German municipal
 administration (university project, ITSP WS 26/27).
 
+## Forecasting models
+
+The package in `src/wfp` implements the forecasting pipeline on top of the database:
+
+| Task | Models compared | Chosen | Uncertainty |
+|---|---|---|---|
+| Retirements and other exits (per person and year) | statutory-age rule, logistic regression, **Random Forest**, LightGBM | Random Forest (lowest CV log loss) | Monte Carlo over individual hazard curves |
+| Workload (cases per case type and month) | seasonal naive, SARIMA, Prophet, global LightGBM, **SARIMA + LightGBM ensemble** | ensemble (lowest backtest WAPE) | model intervals, conformalised quantile regression |
+| Staffing gap per office | demand forecast vs. simulated capacity (exits, time-to-fill, onboarding) | | Monte Carlo, P(overload) |
+| Skill shortages | skill inventory x exit-model Monte Carlo, with and without replacement | | Monte Carlo, P(shortage) |
+
+Evaluation uses temporal hold-outs and rolling-origin backtests, interval coverage, a
+group fairness check and SHAP explanations. Four scenarios (baseline, more early retirement,
+labour shortage, demand surge) are computed for the dashboard.
+
+```bash
+pip install -e ".[dev]"
+python -m wfp.pipeline     # about 4 minutes; writes outputs/, reports/figures/, reports/metrics/
+pytest
+```
+
+- `outputs/`: forecast tables for the dashboard
+- `reports/results.md`: all results (generated)
+- `docs/notes/`: modelling notes, decisions and limitations for writing the report
+
 ## Synthetic HR database
 
 `data/musterstadt_hr.db` is a SQLite database with fully synthetic data for the fictional

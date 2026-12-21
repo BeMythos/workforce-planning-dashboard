@@ -1,0 +1,43 @@
+feature,mean_abs_shap,target
+Tenure (years),0.006678754329803341,other_exit
+Age,0.005236913409780653,other_exit
+Months to statutory retirement age,0.005077320375116618,other_exit
+Fixed-term contract,0.0041399979656854165,other_exit
+Months to 'long-insured' age (45 years),0.0038246504626312855,other_exit
+Civil servant,0.003289080913965586,other_exit
+Career track (eD..hD),0.0030193478284272954,other_exit
+Age at hire,0.0028440208308952723,other_exit
+Office 34,0.0027204276790100514,other_exit
+FTE,0.0016197220078808443,other_exit
+Office 10,0.0013249529697678846,other_exit
+Female,0.000987711550767723,other_exit
+Office 50,0.0008170498348464008,other_exit
+Office 33,0.0006977831182092695,other_exit
+Temporary surge post,0.0006762062491538424,other_exit
+Leadership post,0.0006510876969357134,other_exit
+Office 32,0.0006446382474136859,other_exit
+Part-time,0.000605473283573973,other_exit
+Office 63,0.0005120729006243908,other_exit
+Promotions since 2012,0.0004515423748970014,other_exit
+Key position,0.00027350416465101465,other_exit
+Months to statutory retirement age,0.015134346399731652,retirement
+Age,0.012831360539591366,retirement
+Months to 'long-insured' age (45 years),0.012550155232866992,retirement
+Tenure (years),0.004981987551864177,retirement
+Age at hire,0.0011069892809393792,retirement
+Civil servant,0.0006333549527483145,retirement
+Office 32,0.00028677794174752924,retirement
+FTE,0.00023381318812293678,retirement
+Career track (eD..hD),0.00022667184097173757,retirement
+Office 10,0.00018046975280274134,retirement
+Part-time,0.00017491433358854058,retirement
+Office 33,0.0001551788529164159,retirement
+Office 63,0.00013618207783248798,retirement
+Office 34,0.00011823454121528444,retirement
+Female,0.00011392514882481153,retirement
+Promotions since 2012,0.00010601484752319306,retirement
+Leadership post,8.215480744297217e-05,retirement
+Fixed-term contract,7.99679675029165e-05,retirement
+Office 50,7.520930240464092e-05,retirement
+Temporary surge post,7.263650042440017e-05,retirement
+Key position,3.085622278173372e-05,retirement

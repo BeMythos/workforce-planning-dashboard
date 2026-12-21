@@ -1,0 +1,426 @@
+employee_id,org_unit,position_code,title,is_key_position,is_leadership,age,fte,p_retire_1y,p_retire_3y,p_exit_3y,p_retire_5y,p_exit_5y,expected_exit_year
+1,10,10.0.001,Head of Office,1,1,58.3,1.0,0.001,0.002,0.015,0.005,0.038,2035.0
+3,10,10.1.008,HR Officer (Personnel Administration & Payroll),0,0,59.6,1.0,0.001,0.01,0.079,0.16,0.262,2032.0
+4,10,10.1.004,HR Officer (Personnel Administration & Payroll),0,0,41.3,0.75,0.0,0.0,0.025,0.0,0.032,
+5,32,32.1.002,"Division Head (Trade, Public Order, Enforcement)",1,1,48.1,1.0,0.001,0.001,0.084,0.003,0.138,
+9,10,10.1.009,HR Officer (Personnel Administration & Payroll),0,0,63.8,1.0,0.122,0.54,0.568,0.97,0.998,2029.0
+11,34,34.1.067,Immigration Case Officer,0,0,53.7,1.0,0.0,0.0,0.02,0.0,0.068,
+14,10,10.1.005,HR Officer (Personnel Administration & Payroll),0,0,57.8,1.0,0.0,0.0,0.014,0.002,0.03,2035.0
+15,10,10.1.015,HR Officer (Personnel Administration & Payroll),0,0,61.9,1.0,0.001,0.136,0.182,0.559,0.628,2031.0
+16,10,10.1.016,HR Officer (Personnel Administration & Payroll),0,0,63.4,1.0,0.033,0.371,0.392,0.978,1.0,2030.0
+17,34,34.2.061,Naturalisation Officer,0,0,53.5,0.8,0.0,0.0,0.042,0.003,0.071,
+19,10,10.1.019,HR Assistant,0,0,49.7,1.0,0.0,0.0,0.07,0.0,0.095,
+21,10,10.1.021,HR Assistant,0,0,58.4,0.75,0.0,0.002,0.044,0.01,0.089,2035.0
+22,10,10.1.022,HR Assistant,0,0,59.3,1.0,0.004,0.058,0.141,0.212,0.356,2032.0
+25,10,10.1.025,HR Assistant,0,0,56.5,1.0,0.0,0.0,0.04,0.002,0.051,
+38,10,10.2.038,IT Support Technician,0,0,61.0,1.0,0.018,0.173,0.276,0.505,0.631,2031.0
+49,10,10.3.050,Mail & Messenger Service,0,0,62.9,1.0,0.032,0.322,0.345,0.946,0.974,2030.0
+50,10,10.3.051,Mail & Messenger Service,0,0,59.0,1.0,0.009,0.077,0.168,0.218,0.378,2032.0
+51,10,10.3.052,Mail & Messenger Service,0,0,64.5,1.0,0.081,0.958,0.974,0.984,1.0,2029.0
+53,10,10.3.054,Mail & Messenger Service,0,0,62.7,1.0,0.007,0.18,0.197,0.955,0.975,2031.0
+54,32,32.0.001,Head of Office,1,1,62.2,1.0,0.004,0.174,0.23,0.836,0.896,2031.0
+62,32,32.1.009,Public Order Case Officer,0,0,58.0,1.0,0.0,0.001,0.108,0.009,0.182,2034.0
+63,32,32.1.011,Public Order Case Officer,0,0,65.1,1.0,0.322,0.986,0.996,0.99,1.0,2028.0
+64,32,32.1.012,Public Order Case Officer,0,0,55.3,1.0,0.0,0.0,0.04,0.002,0.072,
+65,32,32.1.013,Public Order Case Officer,0,0,63.5,1.0,0.121,0.525,0.58,0.943,0.998,2029.0
+72,32,32.2.022,Fines Administration Officer,0,0,40.1,1.0,0.0,0.0,0.05,0.0,0.06,
+77,32,32.2.027,Fines Administration Officer,0,0,56.7,1.0,0.0,0.0,0.112,0.0,0.144,2036.0
+82,32,32.2.032,Fines Administration Officer,0,0,58.2,1.0,0.0,0.0,0.094,0.004,0.16,2034.0
+84,32,32.2.034,Fines Administration Officer,0,0,60.5,1.0,0.001,0.006,0.083,0.168,0.276,2032.0
+86,32,32.2.036,Fines Administration Officer,0,0,59.3,1.0,0.006,0.052,0.234,0.168,0.454,2032.0
+87,32,32.2.037,Fines Administration Officer,0,0,44.5,1.0,0.0,0.0,0.032,0.001,0.056,
+94,32,32.2.044,Fines Administration Officer,0,0,52.3,0.6,0.0,0.0,0.03,0.001,0.048,
+95,32,32.2.045,Fines Administration Officer,0,0,61.5,1.0,0.019,0.145,0.356,0.47,0.693,2030.0
+96,32,32.2.046,Fines Administration Officer,0,0,63.6,1.0,0.138,0.526,0.583,0.94,0.998,2029.0
+97,33,33.1.019,Citizens' Services Officer,0,0,65.5,1.0,0.302,0.992,0.999,0.994,1.0,2028.0
+98,32,32.3.048,Municipal Enforcement Officer (Field Service),0,0,46.3,1.0,0.0,0.0,0.086,0.0,0.181,
+99,33,33.1.013,Citizens' Services Officer,0,0,59.2,1.0,0.001,0.002,0.072,0.042,0.173,2033.0
+101,32,32.3.051,Municipal Enforcement Officer (Field Service),0,0,56.7,1.0,0.0,0.001,0.175,0.029,0.324,2033.0
+104,32,32.3.054,Municipal Enforcement Officer (Field Service),0,0,42.6,0.8,0.0,0.0,0.033,0.0,0.055,
+105,32,32.2.042,Fines Administration Officer,0,0,61.1,0.5,0.003,0.045,0.154,0.4,0.526,2031.0
+107,10,10.1.024,HR Assistant,0,0,48.7,1.0,0.0,0.001,0.035,0.002,0.062,
+108,32,32.3.058,Municipal Enforcement Officer (Field Service),0,0,63.5,1.0,0.124,0.494,0.568,0.924,0.998,2029.0
+109,32,32.3.059,Municipal Enforcement Officer (Field Service),0,0,41.2,1.0,0.0,0.0,0.074,0.0,0.094,
+110,32,32.3.060,Municipal Enforcement Officer (Field Service),0,0,62.1,1.0,0.004,0.336,0.448,0.75,0.872,2030.0
+112,32,32.3.062,Municipal Enforcement Officer (Field Service),0,0,55.1,1.0,0.0,0.0,0.028,0.001,0.096,
+115,32,32.3.066,Municipal Enforcement Officer (Field Service),0,0,59.9,0.8,0.001,0.004,0.106,0.108,0.258,2033.0
+123,32,32.3.074,Municipal Enforcement Officer (Field Service),0,0,64.5,0.75,0.16,0.956,0.96,0.995,1.0,2029.0
+124,32,32.3.075,Municipal Enforcement Officer (Field Service),0,0,64.0,0.75,0.336,0.938,0.95,0.987,0.999,2028.0
+127,32,32.3.078,Municipal Enforcement Officer (Field Service),0,0,60.8,1.0,0.001,0.036,0.19,0.354,0.534,2031.0
+129,32,32.3.050,Municipal Enforcement Officer (Field Service),0,0,58.0,0.8,0.0,0.001,0.114,0.038,0.261,2033.0
+130,32,32.3.081,Parking Enforcement Officer,0,0,62.1,1.0,0.002,0.267,0.36,0.758,0.859,2030.0
+131,32,32.3.082,Parking Enforcement Officer,0,0,52.5,1.0,0.0,0.0,0.019,0.0,0.044,
+132,32,32.3.083,Parking Enforcement Officer,0,0,59.7,1.0,0.0,0.002,0.096,0.148,0.314,2032.0
+133,32,32.3.084,Parking Enforcement Officer,0,0,59.5,1.0,0.0,0.002,0.088,0.034,0.18,2034.0
+136,32,32.3.087,Parking Enforcement Officer,0,0,62.6,1.0,0.002,0.162,0.222,0.922,0.986,2031.0
+141,32,32.3.092,Parking Enforcement Officer,0,0,58.7,1.0,0.0,0.0,0.094,0.006,0.171,2034.0
+143,32,32.3.094,Parking Enforcement Officer,0,0,57.0,1.0,0.0,0.0,0.105,0.0,0.144,2035.0
+147,33,33.1.002,Team Lead Citizens' Services,0,1,54.4,1.0,0.001,0.004,0.022,0.008,0.036,
+148,33,33.1.003,Team Lead Citizens' Services,0,1,59.9,1.0,0.001,0.004,0.066,0.104,0.2,2033.0
+152,33,33.1.028,Citizens' Services Officer,0,0,62.8,1.0,0.009,0.241,0.28,0.93,0.972,2030.0
+153,33,33.1.008,Citizens' Services Officer,0,0,55.3,0.8,0.0,0.0,0.052,0.0,0.096,
+154,33,33.1.056,Citizens' Services Officer,0,0,63.0,1.0,0.108,0.475,0.549,0.9,0.978,2029.0
+155,33,33.1.011,Citizens' Services Officer,0,0,61.9,1.0,0.002,0.108,0.19,0.478,0.568,2031.0
+156,33,33.1.049,Citizens' Services Officer,0,0,52.5,0.5,0.0,0.0,0.03,0.0,0.068,
+161,33,33.1.017,Citizens' Services Officer,0,0,62.3,1.0,0.005,0.214,0.272,0.9,0.96,2031.0
+170,33,33.1.026,Citizens' Services Officer,0,0,59.3,1.0,0.0,0.006,0.079,0.16,0.294,2032.0
+171,33,33.1.027,Citizens' Services Officer,0,0,53.7,1.0,0.0,0.0,0.028,0.001,0.074,
+175,33,33.1.032,Citizens' Services Officer,0,0,40.5,0.75,0.0,0.001,0.054,0.002,0.088,
+176,33,33.1.033,Citizens' Services Officer,0,0,61.7,1.0,0.004,0.134,0.237,0.522,0.638,2031.0
+178,33,33.1.035,Citizens' Services Officer,0,0,63.1,1.0,0.101,0.638,0.657,0.98,0.998,2029.0
+185,33,33.1.042,Citizens' Services Officer,0,0,60.9,1.0,0.0,0.052,0.129,0.41,0.508,2031.0
+187,33,33.1.044,Citizens' Services Officer,0,0,57.8,1.0,0.001,0.002,0.08,0.032,0.184,2034.0
+190,33,33.1.047,Citizens' Services Officer,0,0,61.5,1.0,0.007,0.176,0.305,0.558,0.696,2030.0
+195,33,33.1.029,Citizens' Services Officer,0,0,62.8,1.0,0.088,0.491,0.566,0.899,0.978,2029.0
+197,33,33.1.054,Citizens' Services Officer,0,0,51.1,0.5,0.0,0.0,0.06,0.0,0.097,
+200,33,33.1.070,Citizens' Services Officer,0,0,59.0,1.0,0.0,0.007,0.081,0.146,0.3,2032.0
+204,33,33.1.004,Team Lead Citizens' Services,0,1,62.3,1.0,0.003,0.181,0.224,0.873,0.922,2031.0
+205,33,33.2.062,Registration & Civil Status Specialist,0,0,58.8,0.5,0.001,0.002,0.084,0.026,0.171,2034.0
+207,33,33.1.034,Citizens' Services Officer,0,0,64.8,1.0,0.228,0.98,0.992,0.988,1.0,2028.0
+208,32,32.3.070,Municipal Enforcement Officer (Field Service),0,0,61.3,1.0,0.0,0.035,0.164,0.423,0.57,2031.0
+209,33,33.1.066,Front Desk & Appointment Service,0,0,43.7,0.5,0.0,0.0,0.072,0.0,0.092,
+213,34,34.0.001,Head of Office,1,1,66.0,1.0,0.919,0.998,1.0,0.998,1.0,2027.0
+215,34,34.1.003,Team Lead Immigration,0,1,64.8,1.0,0.232,0.984,0.994,0.99,1.0,2028.0
+216,34,34.1.002,Team Lead Immigration,0,1,50.1,1.0,0.0,0.0,0.028,0.002,0.036,
+218,34,34.1.006,Immigration Case Officer,0,0,58.8,1.0,0.001,0.002,0.08,0.027,0.158,2033.0
+222,34,34.1.055,Immigration Case Officer,0,0,58.7,1.0,0.0,0.0,0.031,0.006,0.075,2035.0
+223,34,34.1.013,Immigration Case Officer,0,0,54.0,1.0,0.0,0.002,0.011,0.003,0.033,
+228,34,34.1.019,Immigration Case Officer,0,0,52.1,1.0,0.0,0.0,0.02,0.0,0.03,
+229,34,34.1.021,Immigration Case Officer,0,0,61.9,0.5,0.002,0.126,0.238,0.536,0.666,2031.0
+230,34,34.1.022,Immigration Case Officer,0,0,61.7,1.0,0.003,0.098,0.181,0.524,0.624,2031.0
+231,34,34.1.023,Immigration Case Officer,0,0,43.2,1.0,0.0,0.0,0.028,0.0,0.05,
+235,34,34.2.027,Naturalisation Officer,0,0,61.4,1.0,0.004,0.086,0.169,0.49,0.591,2031.0
+236,34,34.2.028,Naturalisation Officer,0,0,42.4,1.0,0.0,0.0,0.034,0.001,0.052,
+243,50,50.0.001,Head of Office,1,1,63.4,1.0,0.027,0.362,0.393,0.953,0.986,2030.0
+244,50,50.1.002,Division Head Social Benefits,0,1,65.1,1.0,0.251,0.983,0.99,0.994,1.0,2028.0
+246,50,50.1.004,Division Head Social Benefits,0,1,66.2,0.5,0.842,0.99,0.994,0.996,1.0,2027.0
+250,50,50.1.008,Social Assistance Officer (SGB XII),0,0,52.8,1.0,0.0,0.0,0.024,0.001,0.063,
+251,50,50.1.009,Social Assistance Officer (SGB XII),0,0,58.5,1.0,0.0,0.002,0.189,0.017,0.288,2033.0
+257,50,50.1.012,Social Assistance Officer (SGB XII),0,0,57.5,1.0,0.0,0.0,0.06,0.01,0.134,2034.0
+258,50,50.1.016,Social Assistance Officer (SGB XII),0,0,66.4,1.0,0.934,1.0,1.0,1.0,1.0,2027.0
+261,50,50.1.019,Social Assistance Officer (SGB XII),0,0,63.5,0.75,0.123,0.572,0.618,0.952,0.998,2029.0
+263,50,50.1.021,Social Assistance Officer (SGB XII),0,0,40.3,0.8,0.0,0.0,0.054,0.0,0.07,
+265,50,50.1.023,Social Assistance Officer (SGB XII),0,0,59.5,1.0,0.0,0.001,0.043,0.041,0.114,2034.0
+269,50,50.1.027,Social Assistance Officer (SGB XII),0,0,62.6,1.0,0.006,0.286,0.346,0.915,0.982,2030.0
+273,50,50.1.005,Division Head Social Benefits,0,1,64.7,1.0,0.185,0.921,0.942,0.98,1.0,2029.0
+276,50,50.1.034,Social Assistance Officer (SGB XII),0,0,55.5,0.75,0.0,0.0,0.044,0.001,0.096,
+279,50,50.1.037,Social Assistance Officer (SGB XII),0,0,65.6,1.0,0.695,0.994,0.998,0.995,1.0,2027.0
+280,50,50.1.038,Social Assistance Officer (SGB XII),0,0,57.4,1.0,0.0,0.0,0.092,0.0,0.135,2035.0
+284,50,50.1.042,Social Assistance Officer (SGB XII),0,0,44.2,0.5,0.0,0.0,0.019,0.0,0.032,
+285,50,50.1.043,Social Assistance Officer (SGB XII),0,0,45.1,0.5,0.0,0.0,0.033,0.0,0.052,
+286,50,50.1.044,Social Assistance Officer (SGB XII),0,0,66.3,1.0,0.976,1.0,1.0,1.0,1.0,2027.0
+287,50,50.1.045,Social Assistance Officer (SGB XII),0,0,60.8,1.0,0.0,0.016,0.11,0.318,0.441,2032.0
+288,34,34.2.026,Naturalisation Officer,0,0,66.2,1.0,0.954,0.998,1.0,0.998,1.0,2027.0
+289,50,50.1.048,Social Assistance Officer (SGB XII),0,0,45.3,1.0,0.0,0.0,0.032,0.0,0.058,
+290,50,50.1.049,Social Assistance Officer (SGB XII),0,0,53.4,0.8,0.0,0.0,0.026,0.0,0.071,
+294,50,50.2.055,Asylum Seeker Benefits Officer (AsylbLG),0,0,63.9,1.0,0.18,0.792,0.808,0.984,0.999,2029.0
+296,50,50.3.059,Housing Benefit Officer (Wohngeld),0,0,58.0,0.75,0.001,0.004,0.168,0.028,0.279,2033.0
+297,50,50.3.060,Housing Benefit Officer (Wohngeld),0,0,40.4,1.0,0.0,0.0,0.116,0.0,0.145,
+299,50,50.3.062,Housing Benefit Officer (Wohngeld),0,0,60.2,1.0,0.0,0.006,0.165,0.268,0.448,2032.0
+304,50,50.1.067,Administrative Assistant,0,0,36.7,1.0,0.0,0.0,0.059,0.001,0.088,
+305,50,50.1.068,Administrative Assistant,0,0,63.1,1.0,0.036,0.486,0.507,0.976,0.997,2029.0
+313,50,50.1.078,Administrative Assistant,0,0,52.8,1.0,0.0,0.0,0.07,0.0,0.143,
+315,50,50.1.071,Administrative Assistant,0,0,46.3,1.0,0.0,0.0,0.05,0.0,0.076,
+319,63,63.1.002,Division Head Building Control,1,1,55.5,1.0,0.0,0.002,0.142,0.002,0.214,
+320,63,63.1.003,Division Head Building Control,1,1,61.8,1.0,0.001,0.056,0.188,0.39,0.53,2031.0
+323,63,63.1.008,Building Control Engineer,0,0,63.8,1.0,0.074,0.437,0.476,0.955,0.997,2030.0
+326,63,63.1.011,Building Control Engineer,0,0,44.1,1.0,0.0,0.0,0.039,0.0,0.08,
+333,63,63.1.019,Building Control Engineer,0,0,49.6,1.0,0.0,0.0,0.081,0.0,0.118,
+335,63,63.1.051,Building Control Engineer,0,0,62.8,1.0,0.021,0.341,0.386,0.931,0.987,2030.0
+341,63,63.2.028,Building Law Officer,0,0,59.5,1.0,0.001,0.007,0.094,0.053,0.194,2034.0
+342,63,63.1.007,Building Control Engineer,0,0,50.2,0.75,0.0,0.0,0.046,0.0,0.086,
+343,63,63.2.030,Building Law Officer,0,0,65.1,1.0,0.302,0.982,0.996,0.986,1.0,2028.0
+344,63,63.1.009,Building Control Engineer,0,0,59.4,1.0,0.0,0.002,0.084,0.042,0.168,2033.0
+347,63,63.2.034,Building Law Officer,0,0,63.0,1.0,0.045,0.5,0.538,0.96,0.997,2029.0
+348,63,63.1.004,Building Control Engineer,0,0,38.6,1.0,0.0,0.0,0.068,0.002,0.106,
+349,63,63.2.036,Building Law Officer,0,0,61.7,0.8,0.002,0.107,0.192,0.522,0.628,2031.0
+350,63,63.1.037,Technical Draughtsperson,0,0,61.5,0.8,0.001,0.041,0.164,0.376,0.508,2031.0
+352,63,63.1.039,Technical Draughtsperson,0,0,45.7,1.0,0.0,0.0,0.036,0.0,0.062,
+353,63,63.1.040,Technical Draughtsperson,0,0,38.8,1.0,0.0,0.001,0.09,0.002,0.144,
+354,63,63.1.041,Technical Draughtsperson,0,0,56.0,1.0,0.0,0.0,0.07,0.0,0.098,2035.0
+355,63,63.1.042,Technical Draughtsperson,0,0,63.1,1.0,0.035,0.424,0.448,0.975,0.999,2030.0
+357,63,63.1.046,Administrative Assistant,0,0,65.8,0.8,0.875,0.998,0.999,1.0,1.0,2027.0
+360,63,63.1.047,Administrative Assistant,0,0,61.5,1.0,0.001,0.059,0.146,0.466,0.57,2031.0
+362,63,63.1.049,Administrative Assistant,0,0,63.2,1.0,0.035,0.401,0.42,0.98,1.0,2030.0
+363,33,33.1.009,Citizens' Services Officer,0,0,52.0,1.0,0.0,0.0,0.06,0.0,0.072,
+367,50,50.3.098,Housing Benefit Officer (Wohngeld),0,0,59.3,1.0,0.001,0.004,0.088,0.036,0.166,2033.0
+368,50,50.1.077,Administrative Assistant,0,0,40.3,1.0,0.0,0.0,0.06,0.0,0.103,
+370,32,32.1.016,Public Order Case Officer,0,0,50.1,1.0,0.0,0.0,0.091,0.0,0.119,
+371,32,32.2.021,Fines Administration Officer,0,0,56.0,1.0,0.0,0.0,0.049,0.0,0.082,
+373,50,50.2.093,Asylum Seeker Benefits Officer (AsylbLG),0,0,39.3,1.0,0.0,0.0,0.114,0.0,0.184,
+375,34,34.1.043,Team Lead Immigration,0,1,36.9,1.0,0.0,0.002,0.07,0.002,0.106,
+378,50,50.1.022,Social Assistance Officer (SGB XII),0,0,38.2,1.0,0.0,0.001,0.1,0.001,0.16,
+379,33,33.1.024,Citizens' Services Officer,0,0,38.1,1.0,0.0,0.0,0.036,0.0,0.064,
+380,50,50.1.025,Social Assistance Officer (SGB XII),0,0,53.1,1.0,0.0,0.0,0.008,0.0,0.018,
+385,32,32.3.064,Municipal Enforcement Officer (Field Service),0,0,55.7,1.0,0.0,0.0,0.061,0.004,0.122,
+387,50,50.1.079,Administrative Assistant,0,0,34.7,1.0,0.0,0.0,0.1,0.0,0.148,
+395,34,34.1.004,Immigration Case Officer,0,0,38.0,1.0,0.0,0.0,0.144,0.001,0.218,
+397,10,10.2.033,IT Systems Administrator,0,0,45.7,1.0,0.0,0.0,0.058,0.0,0.103,
+399,33,33.2.060,Registration & Civil Status Specialist,0,0,36.7,1.0,0.0,0.0,0.061,0.0,0.1,
+400,32,32.2.041,Fines Administration Officer,0,0,43.6,0.9,0.001,0.002,0.076,0.003,0.134,
+401,50,50.1.033,Social Assistance Officer (SGB XII),0,0,37.0,1.0,0.0,0.0,0.048,0.0,0.076,
+402,10,10.1.002,Head of HR Division,1,1,51.1,1.0,0.0,0.0,0.044,0.0,0.062,
+404,34,34.1.015,Immigration Case Officer,0,0,62.2,0.75,0.004,0.21,0.327,0.777,0.904,2030.0
+405,32,32.2.026,Fines Administration Officer,0,0,37.4,1.0,0.0,0.0,0.09,0.0,0.162,
+406,33,33.1.051,Citizens' Services Officer,0,0,64.6,1.0,0.154,0.974,0.984,0.991,1.0,2029.0
+408,10,10.3.049,Organisation & Digitalisation Officer,0,0,39.6,1.0,0.0,0.001,0.096,0.001,0.154,
+409,63,63.1.043,Administrative Assistant,0,0,42.3,0.75,0.0,0.0,0.042,0.0,0.07,
+410,32,32.1.010,Public Order Case Officer,0,0,57.6,1.0,0.0,0.002,0.103,0.005,0.168,2035.0
+411,33,33.1.018,Citizens' Services Officer,0,0,33.9,1.0,0.0,0.0,0.065,0.0,0.104,
+413,63,63.1.006,Building Control Engineer,0,0,40.7,1.0,0.0,0.0,0.075,0.0,0.116,
+414,33,33.1.022,Citizens' Services Officer,0,0,35.4,1.0,0.0,0.0,0.1,0.0,0.162,
+417,33,33.1.005,Team Lead Citizens' Services,0,1,49.6,1.0,0.0,0.0,0.045,0.0,0.056,
+418,50,50.1.080,Administrative Assistant,0,0,36.4,1.0,0.0,0.0,0.09,0.0,0.133,
+422,32,32.3.091,Parking Enforcement Officer,0,0,50.7,0.75,0.0,0.0,0.02,0.0,0.028,
+423,32,32.2.035,Fines Administration Officer,0,0,48.6,1.0,0.0,0.0,0.063,0.0,0.094,
+424,34,34.1.010,Immigration Case Officer,0,0,36.0,1.0,0.0,0.0,0.05,0.002,0.084,
+425,33,33.1.039,Citizens' Services Officer,0,0,31.8,1.0,0.0,0.0,0.077,0.0,0.158,
+426,34,34.1.029,Clerical Assistant,0,0,32.2,0.75,0.0,0.002,0.117,0.002,0.236,
+431,32,32.2.030,Fines Administration Officer,0,0,33.1,1.0,0.0,0.0,0.058,0.0,0.092,
+434,33,33.1.045,Citizens' Services Officer,0,0,34.9,1.0,0.0,0.0,0.117,0.0,0.172,
+436,50,50.2.084,Asylum Seeker Benefits Officer (AsylbLG),0,0,41.8,1.0,0.0,0.0,0.118,0.0,0.178,
+441,50,50.2.083,Asylum Seeker Benefits Officer (AsylbLG),0,0,48.2,1.0,0.0,0.0,0.193,0.0,0.294,
+442,34,34.1.042,Immigration Case Officer,0,0,35.8,1.0,0.0,0.0,0.161,0.0,0.246,
+448,34,34.1.039,Immigration Case Officer,0,0,33.7,1.0,0.0,0.001,0.198,0.002,0.284,
+449,10,10.3.066,Organisation & Digitalisation Officer,0,0,41.3,1.0,0.0,0.0,0.027,0.0,0.036,
+450,32,32.3.080,Municipal Enforcement Officer (Field Service),0,0,32.7,1.0,0.0,0.0,0.08,0.0,0.154,
+454,34,34.1.046,Clerical Assistant,0,0,40.2,1.0,0.0,0.0,0.094,0.0,0.132,
+455,50,50.3.058,Housing Benefit Officer (Wohngeld),0,0,41.6,1.0,0.0,0.0,0.12,0.0,0.175,
+457,32,32.3.085,Parking Enforcement Officer,0,0,32.6,1.0,0.0,0.0,0.042,0.0,0.119,
+458,33,33.1.016,Citizens' Services Officer,0,0,34.9,1.0,0.0,0.0,0.13,0.0,0.168,
+459,33,33.1.043,Citizens' Services Officer,0,0,31.8,0.5,0.0,0.0,0.09,0.0,0.166,
+463,33,33.1.012,Citizens' Services Officer,0,0,56.3,1.0,0.0,0.0,0.07,0.001,0.125,2036.0
+467,63,63.1.018,Building Control Engineer,0,0,62.1,1.0,0.003,0.18,0.291,0.76,0.878,2030.0
+468,33,33.1.055,Citizens' Services Officer,0,0,33.6,1.0,0.0,0.0,0.136,0.0,0.197,
+472,50,50.3.057,Housing Benefit Officer (Wohngeld),0,0,42.1,0.5,0.0,0.0,0.036,0.0,0.052,
+473,32,32.3.095,Parking Enforcement Officer,0,0,42.9,1.0,0.0,0.0,0.063,0.0,0.127,
+476,33,33.1.041,Citizens' Services Officer,0,0,30.9,1.0,0.0,0.0,0.057,0.0,0.092,
+477,32,32.1.018,Public Order Case Officer,0,0,31.1,1.0,0.0,0.0,0.16,0.0,0.242,
+478,10,10.2.036,IT Systems Administrator,0,0,41.1,1.0,0.0,0.0,0.071,0.001,0.1,
+480,50,50.1.032,Social Assistance Officer (SGB XII),0,0,36.3,0.6,0.0,0.0,0.064,0.0,0.104,
+482,34,34.1.031,Clerical Assistant,0,0,31.0,1.0,0.0,0.001,0.072,0.002,0.106,
+483,10,10.1.006,HR Officer (Personnel Administration & Payroll),0,0,33.1,1.0,0.0,0.0,0.06,0.0,0.08,
+487,10,10.3.048,Organisation & Digitalisation Officer,0,0,43.2,1.0,0.0,0.0,0.038,0.0,0.062,
+492,32,32.3.052,Municipal Enforcement Officer (Field Service),0,0,30.4,0.8,0.0,0.0,0.096,0.0,0.136,
+494,32,32.3.101,Municipal Enforcement Officer (Field Service),0,0,33.7,0.5,0.0,0.0,0.084,0.0,0.17,
+495,33,33.1.068,Front Desk & Appointment Service,0,0,32.8,1.0,0.0,0.0,0.1,0.0,0.168,
+498,32,32.3.063,Municipal Enforcement Officer (Field Service),0,0,33.5,1.0,0.0,0.0,0.076,0.0,0.122,
+500,63,63.1.021,Building Control Engineer,0,0,40.4,1.0,0.0,0.0,0.057,0.0,0.088,
+501,32,32.3.096,Parking Enforcement Officer,0,0,30.7,1.0,0.0,0.0,0.12,0.0,0.17,
+503,34,34.1.017,Immigration Case Officer,0,0,48.7,0.5,0.0,0.0,0.034,0.0,0.066,
+504,32,32.2.031,Fines Administration Officer,0,0,45.1,0.5,0.0,0.0,0.052,0.0,0.08,
+505,34,34.1.016,Immigration Case Officer,0,0,39.6,1.0,0.0,0.0,0.05,0.0,0.068,
+506,32,32.3.098,Municipal Enforcement Officer (Field Service),0,0,45.0,0.8,0.0,0.0,0.048,0.0,0.086,
+511,50,50.2.054,Asylum Seeker Benefits Officer (AsylbLG),0,0,37.4,1.0,0.0,0.0,0.042,0.0,0.09,
+512,50,50.1.035,Social Assistance Officer (SGB XII),0,0,63.2,1.0,0.032,0.421,0.474,0.946,0.998,2030.0
+514,50,50.1.089,Social Assistance Officer (SGB XII),0,0,43.2,1.0,0.0,0.0,0.126,0.0,0.191,
+518,63,63.1.017,Building Control Engineer,0,0,30.5,1.0,0.0,0.0,0.274,0.0,0.398,2036.0
+519,32,32.3.102,Municipal Enforcement Officer (Field Service),0,0,32.4,1.0,0.0,0.0,0.08,0.0,0.131,
+521,10,10.2.045,IT Support Technician,0,0,51.4,1.0,0.001,0.001,0.076,0.002,0.114,
+522,10,10.2.055,IT Systems Administrator,0,0,32.2,1.0,0.0,0.0,0.23,0.0,0.299,
+523,10,10.1.010,HR Officer (Personnel Administration & Payroll),0,0,33.6,0.5,0.0,0.0,0.15,0.0,0.219,
+524,33,33.1.046,Citizens' Services Officer,0,0,31.2,1.0,0.0,0.0,0.106,0.001,0.176,
+526,50,50.1.010,Social Assistance Officer (SGB XII),0,0,32.1,1.0,0.0,0.0,0.261,0.0,0.322,
+528,32,32.2.043,Fines Administration Officer,0,0,38.9,1.0,0.0,0.0,0.036,0.0,0.054,
+529,63,63.2.029,Building Law Officer,0,0,36.8,1.0,0.0,0.0,0.094,0.0,0.174,
+532,32,32.1.003,"Division Head (Trade, Public Order, Enforcement)",1,1,34.5,1.0,0.0,0.0,0.046,0.0,0.078,
+533,32,32.3.056,Municipal Enforcement Officer (Field Service),0,0,43.9,0.75,0.0,0.0,0.051,0.0,0.074,
+534,50,50.1.041,Social Assistance Officer (SGB XII),0,0,41.4,1.0,0.0,0.0,0.111,0.001,0.188,
+536,34,34.1.033,Clerical Assistant,0,0,49.6,1.0,0.0,0.002,0.124,0.002,0.158,
+537,50,50.1.081,Administrative Assistant,0,0,28.2,1.0,0.0,0.0,0.112,0.0,0.158,
+538,33,33.2.063,Registration & Civil Status Specialist,0,0,38.3,1.0,0.0,0.0,0.091,0.0,0.146,
+540,32,32.3.053,Municipal Enforcement Officer (Field Service),0,0,36.4,1.0,0.0,0.0,0.086,0.0,0.104,
+542,10,10.2.057,IT Systems Administrator,0,0,40.5,0.5,0.0,0.0,0.099,0.0,0.116,
+543,10,10.3.058,Organisation & Digitalisation Officer,0,0,30.5,1.0,0.0,0.0,0.206,0.0,0.28,
+545,33,33.2.059,Registration & Civil Status Specialist,0,0,29.9,1.0,0.0,0.0,0.083,0.0,0.146,
+546,10,10.2.035,IT Systems Administrator,0,0,60.4,1.0,0.001,0.006,0.116,0.169,0.316,2032.0
+548,10,10.1.060,HR Officer (Personnel Administration & Payroll),0,0,55.7,1.0,0.0,0.0,0.047,0.0,0.097,
+549,10,10.2.034,IT Systems Administrator,0,0,47.2,1.0,0.0,0.0,0.094,0.0,0.147,
+551,63,63.1.013,Building Control Engineer,0,0,42.8,1.0,0.0,0.0,0.07,0.0,0.121,
+554,32,32.3.049,Municipal Enforcement Officer (Field Service),0,0,30.2,0.5,0.0,0.0,0.144,0.0,0.215,
+555,10,10.1.061,HR Officer (Personnel Administration & Payroll),0,0,29.6,1.0,0.0,0.0,0.121,0.0,0.164,
+556,34,34.1.054,Immigration Case Officer,0,0,36.7,0.85,0.0,0.0,0.139,0.0,0.235,
+558,50,50.1.031,Social Assistance Officer (SGB XII),0,0,41.3,1.0,0.0,0.0,0.058,0.0,0.101,
+559,50,50.1.070,Administrative Assistant,0,0,30.8,0.5,0.0,0.0,0.061,0.0,0.098,
+562,10,10.2.041,IT Support Technician,0,0,29.9,1.0,0.0,0.0,0.23,0.0,0.319,
+563,32,32.3.089,Parking Enforcement Officer,0,0,44.8,1.0,0.0,0.0,0.084,0.0,0.16,
+565,32,32.1.004,"Division Head (Trade, Public Order, Enforcement)",1,1,42.7,1.0,0.0,0.0,0.076,0.001,0.14,
+567,50,50.1.015,Social Assistance Officer (SGB XII),0,0,37.7,0.6,0.0,0.0,0.033,0.0,0.052,
+574,32,32.2.039,Fines Administration Officer,0,0,46.3,1.0,0.0,0.0,0.129,0.0,0.203,
+575,63,63.2.035,Building Law Officer,0,0,34.1,1.0,0.0,0.0,0.092,0.001,0.136,
+576,34,34.1.014,Immigration Case Officer,0,0,36.6,1.0,0.0,0.0,0.138,0.0,0.218,
+578,10,10.1.018,HR Officer (Personnel Administration & Payroll),0,0,36.0,1.0,0.0,0.0,0.118,0.0,0.165,
+580,33,33.0.001,Head of Office,1,1,54.2,0.75,0.001,0.008,0.088,0.009,0.161,
+582,32,32.2.040,Fines Administration Officer,0,0,45.3,0.8,0.0,0.0,0.072,0.0,0.126,
+584,10,10.2.032,IT Systems Administrator,0,0,48.7,1.0,0.0,0.0,0.085,0.0,0.131,
+585,50,50.1.040,Social Assistance Officer (SGB XII),0,0,31.1,0.75,0.0,0.0,0.146,0.0,0.204,
+586,33,33.1.071,Citizens' Services Officer,0,0,26.1,1.0,0.0,0.0,0.053,0.0,0.075,
+588,50,50.1.028,Social Assistance Officer (SGB XII),0,0,42.0,1.0,0.0,0.001,0.108,0.001,0.198,
+589,10,10.2.063,IT Support Technician,0,0,44.4,1.0,0.0,0.0,0.057,0.0,0.102,
+591,32,32.2.033,Fines Administration Officer,0,0,52.5,0.8,0.001,0.004,0.038,0.004,0.064,
+593,32,32.3.076,Municipal Enforcement Officer (Field Service),0,0,27.9,1.0,0.0,0.0,0.102,0.0,0.16,
+594,50,50.3.065,Housing Benefit Officer (Wohngeld),0,0,36.7,1.0,0.0,0.0,0.057,0.0,0.095,
+596,33,33.1.057,Citizens' Services Officer,0,0,42.3,0.75,0.0,0.0,0.042,0.0,0.063,
+601,10,10.2.027,IT Systems Administrator,0,0,46.5,0.8,0.0,0.0,0.07,0.0,0.112,
+602,34,34.1.034,Clerical Assistant,0,0,53.8,1.0,0.0,0.0,0.056,0.0,0.108,
+603,63,63.2.032,Building Law Officer,0,0,50.9,1.0,0.0,0.0,0.076,0.0,0.13,
+605,10,10.2.065,IT Systems Administrator,0,0,29.1,1.0,0.0,0.0,0.326,0.002,0.466,2032.0
+606,32,32.3.073,Municipal Enforcement Officer (Field Service),0,0,26.4,1.0,0.0,0.0,0.093,0.0,0.174,
+607,50,50.2.052,Asylum Seeker Benefits Officer (AsylbLG),0,0,56.6,1.0,0.0,0.0,0.106,0.005,0.181,2036.0
+608,32,32.1.014,Public Order Case Officer,0,0,39.4,1.0,0.0,0.0,0.104,0.0,0.163,
+609,33,33.1.038,Citizens' Services Officer,0,0,41.1,0.75,0.0,0.0,0.046,0.0,0.076,
+611,10,10.2.044,IT Support Technician,0,0,26.1,1.0,0.0,0.0,0.152,0.0,0.292,
+612,33,33.1.036,Citizens' Services Officer,0,0,46.5,0.75,0.0,0.0,0.09,0.0,0.136,
+613,63,63.2.031,Building Law Officer,0,0,28.6,1.0,0.0,0.0,0.249,0.0,0.361,2036.0
+614,33,33.1.021,Citizens' Services Officer,0,0,49.3,1.0,0.0,0.0,0.112,0.0,0.165,
+615,33,33.2.058,Registration & Civil Status Specialist,0,0,55.6,1.0,0.0,0.0,0.072,0.0,0.148,
+616,50,50.1.029,Social Assistance Officer (SGB XII),0,0,47.3,1.0,0.0,0.0,0.14,0.0,0.18,
+619,50,50.1.024,Social Assistance Officer (SGB XII),0,0,51.7,1.0,0.001,0.004,0.041,0.007,0.062,
+620,63,63.1.020,Building Control Engineer,0,0,32.8,1.0,0.0,0.0,0.235,0.0,0.295,
+621,32,32.1.020,Public Order Case Officer,0,0,36.2,0.8,0.0,0.0,0.131,0.0,0.189,
+623,50,50.3.066,Housing Benefit Officer (Wohngeld),0,0,31.5,1.0,0.0,0.0,0.18,0.0,0.248,
+624,50,50.1.074,Administrative Assistant,0,0,34.4,1.0,0.0,0.0,0.148,0.0,0.189,
+625,32,32.2.029,Fines Administration Officer,0,0,34.1,0.75,0.0,0.0,0.116,0.0,0.166,
+628,34,34.1.032,Clerical Assistant,0,0,33.2,1.0,0.0,0.0,0.156,0.002,0.222,
+630,50,50.3.064,Housing Benefit Officer (Wohngeld),0,0,31.6,0.75,0.0,0.0,0.1,0.0,0.176,
+631,10,10.2.037,IT Systems Administrator,0,0,45.1,1.0,0.0,0.0,0.088,0.0,0.146,
+632,10,10.3.067,Organisation & Digitalisation Officer,0,0,40.6,1.0,0.0,0.0,0.046,0.0,0.07,
+633,63,63.1.048,Administrative Assistant,0,0,26.1,1.0,0.0,0.0,0.147,0.0,0.226,
+634,50,50.1.069,Administrative Assistant,0,0,34.9,1.0,0.0,0.0,0.26,0.0,0.296,
+635,63,63.1.014,Building Control Engineer,0,0,40.1,0.75,0.0,0.0,0.112,0.0,0.142,
+637,34,34.1.008,Immigration Case Officer,0,0,30.6,1.0,0.0,0.0,0.128,0.0,0.218,
+639,34,34.1.005,Immigration Case Officer,0,0,33.9,0.6,0.0,0.0,0.091,0.0,0.162,
+642,50,50.1.090,Social Assistance Officer (SGB XII),0,0,26.4,0.75,0.0,0.0,0.117,0.0,0.24,
+645,33,33.1.069,Front Desk & Appointment Service,0,0,42.3,0.75,0.0,0.0,0.046,0.0,0.076,
+646,63,63.1.005,Building Control Engineer,0,0,28.3,1.0,0.0,0.0,0.264,0.0,0.411,2032.0
+647,32,32.3.077,Municipal Enforcement Officer (Field Service),0,0,28.8,1.0,0.0,0.0,0.174,0.0,0.224,
+648,34,34.1.045,Clerical Assistant,0,0,38.9,1.0,0.0,0.002,0.146,0.003,0.21,
+649,34,34.1.025,Immigration Case Officer,0,0,26.5,1.0,0.0,0.0,0.228,0.0,0.406,2033.0
+650,34,34.2.069,Naturalisation Officer,0,0,32.3,0.75,0.0,0.0,0.064,0.0,0.116,
+651,34,34.1.050,Immigration Case Officer,0,0,30.0,0.8,0.0,0.002,0.208,0.002,0.32,
+652,34,34.1.066,Immigration Case Officer,0,0,28.1,1.0,0.0,0.0,0.31,0.0,0.401,2035.0
+655,10,10.3.047,Organisation & Digitalisation Officer,0,0,42.7,1.0,0.0,0.0,0.029,0.0,0.048,
+656,34,34.1.007,Immigration Case Officer,0,0,29.5,1.0,0.0,0.0,0.188,0.001,0.302,
+657,33,33.1.067,Front Desk & Appointment Service,0,0,50.3,1.0,0.0,0.001,0.084,0.001,0.128,
+658,34,34.1.047,Immigration Case Officer,0,0,29.1,1.0,0.0,0.0,0.24,0.0,0.318,
+660,50,50.1.003,Division Head Social Benefits,0,1,51.4,1.0,0.001,0.004,0.048,0.006,0.063,
+663,63,63.1.010,Building Control Engineer,0,0,34.6,1.0,0.0,0.0,0.183,0.0,0.239,
+664,50,50.1.006,Social Assistance Officer (SGB XII),0,0,37.0,0.75,0.0,0.0,0.056,0.0,0.12,
+666,63,63.2.024,Senior Structural & Fire Safety Engineer,1,0,44.8,1.0,0.0,0.0,0.112,0.0,0.204,
+667,63,63.1.023,Building Control Engineer,0,0,27.7,1.0,0.0,0.0,0.271,0.0,0.375,2035.0
+669,50,50.3.102,Housing Benefit Officer (Wohngeld),0,0,34.5,0.6,0.0,0.0,0.103,0.0,0.142,
+670,34,34.1.053,Immigration Case Officer,0,0,36.0,1.0,0.0,0.0,0.156,0.0,0.207,
+671,10,10.2.026,Head of IT Division,1,1,37.5,1.0,0.0,0.0,0.092,0.0,0.154,
+672,50,50.1.011,Social Assistance Officer (SGB XII),0,0,27.8,1.0,0.0,0.0,0.276,0.0,0.408,2035.0
+673,50,50.3.097,Housing Benefit Officer (Wohngeld),0,0,40.8,0.75,0.0,0.0,0.087,0.001,0.132,
+674,50,50.3.099,Housing Benefit Officer (Wohngeld),0,0,29.7,1.0,0.0,0.0,0.198,0.0,0.276,
+675,50,50.3.101,Housing Benefit Officer (Wohngeld),0,0,52.5,1.0,0.0,0.0,0.066,0.001,0.107,
+676,34,34.1.048,Immigration Case Officer,0,0,43.7,1.0,0.0,0.0,0.146,0.0,0.218,
+677,10,10.1.020,HR Assistant,0,0,26.0,1.0,0.0,0.0,0.2,0.0,0.306,
+678,50,50.3.096,Housing Benefit Officer (Wohngeld),0,0,30.4,1.0,0.0,0.0,0.178,0.0,0.29,
+679,50,50.3.061,Housing Benefit Officer (Wohngeld),0,0,36.3,1.0,0.0,0.0,0.094,0.0,0.124,
+681,50,50.3.100,Housing Benefit Officer (Wohngeld),0,0,42.3,1.0,0.0,0.0,0.135,0.0,0.229,
+682,63,63.2.027,Building Law Officer,0,0,30.9,1.0,0.0,0.001,0.116,0.001,0.178,
+683,32,32.3.057,Municipal Enforcement Officer (Field Service),0,0,35.0,1.0,0.0,0.0,0.258,0.0,0.288,
+684,50,50.1.082,Administrative Assistant,0,0,24.5,0.5,0.0,0.0,0.236,0.0,0.303,
+686,10,10.2.062,IT Support Technician,0,0,43.1,1.0,0.0,0.0,0.061,0.0,0.098,
+687,33,33.1.025,Citizens' Services Officer,0,0,45.8,0.75,0.0,0.0,0.06,0.001,0.122,
+688,50,50.1.020,Social Assistance Officer (SGB XII),0,0,34.2,1.0,0.0,0.0,0.189,0.0,0.223,
+689,34,34.1.056,Immigration Case Officer,0,0,35.1,1.0,0.0,0.0,0.215,0.0,0.282,
+690,34,34.1.059,Immigration Case Officer,0,0,44.9,0.75,0.0,0.001,0.044,0.002,0.073,
+691,33,33.1.010,Citizens' Services Officer,0,0,35.1,0.8,0.0,0.0,0.096,0.0,0.129,
+692,34,34.1.024,Immigration Case Officer,0,0,28.7,1.0,0.0,0.0,0.222,0.0,0.295,
+693,34,34.1.058,Immigration Case Officer,0,0,39.4,0.75,0.0,0.0,0.184,0.0,0.246,
+694,34,34.1.060,Immigration Case Officer,0,0,27.5,1.0,0.0,0.0,0.182,0.0,0.236,
+695,34,34.1.057,Immigration Case Officer,0,0,27.0,1.0,0.0,0.0,0.151,0.0,0.19,
+697,50,50.3.105,Housing Benefit Officer (Wohngeld),0,0,28.3,0.75,0.0,0.0,0.112,0.0,0.152,
+698,50,50.1.036,Social Assistance Officer (SGB XII),0,0,28.0,1.0,0.0,0.0,0.26,0.0,0.356,
+700,33,33.1.072,Citizens' Services Officer,0,0,23.4,0.85,0.0,0.0,0.22,0.001,0.272,
+702,10,10.2.029,IT Systems Administrator,0,0,43.8,1.0,0.0,0.0,0.086,0.0,0.15,
+703,50,50.3.103,Housing Benefit Officer (Wohngeld),0,0,29.9,0.75,0.0,0.0,0.112,0.0,0.19,
+704,50,50.2.056,Asylum Seeker Benefits Officer (AsylbLG),0,0,29.1,0.6,0.0,0.0,0.136,0.0,0.194,
+705,63,63.2.025,Senior Structural & Fire Safety Engineer,1,0,32.6,1.0,0.0,0.0,0.186,0.0,0.28,
+706,34,34.1.030,Clerical Assistant,0,0,27.6,1.0,0.0,0.0,0.245,0.002,0.308,
+707,10,10.2.064,IT Systems Administrator,0,0,26.5,1.0,0.0,0.0,0.168,0.001,0.356,2034.0
+708,50,50.3.104,Housing Benefit Officer (Wohngeld),0,0,37.1,0.5,0.0,0.0,0.072,0.0,0.172,
+709,50,50.3.063,Housing Benefit Officer (Wohngeld),0,0,38.2,1.0,0.0,0.002,0.072,0.002,0.131,
+710,33,33.1.007,Citizens' Services Officer,0,0,26.0,1.0,0.0,0.0,0.1,0.0,0.158,
+711,33,33.1.040,Citizens' Services Officer,0,0,23.9,0.75,0.0,0.0,0.168,0.0,0.236,
+712,34,34.1.011,Immigration Case Officer,0,0,26.7,1.0,0.0,0.0,0.314,0.0,0.452,2033.0
+713,33,33.1.050,Citizens' Services Officer,0,0,52.8,0.9,0.0,0.001,0.082,0.002,0.138,
+716,10,10.1.014,HR Officer (Personnel Administration & Payroll),0,0,54.9,1.0,0.0,0.0,0.058,0.001,0.114,
+717,10,10.2.043,IT Support Technician,0,0,51.7,1.0,0.0,0.0,0.065,0.0,0.105,
+718,63,63.1.050,Building Control Engineer,0,0,32.3,1.0,0.0,0.001,0.136,0.001,0.196,
+719,34,34.1.020,Immigration Case Officer,0,0,32.6,1.0,0.0,0.0,0.11,0.0,0.196,
+720,32,32.1.005,Public Order Case Officer,0,0,46.3,1.0,0.0,0.0,0.134,0.001,0.214,
+721,10,10.2.028,IT Systems Administrator,0,0,33.0,1.0,0.0,0.0,0.228,0.0,0.306,
+722,50,50.1.050,Social Assistance Officer (SGB XII),0,0,37.3,0.9,0.0,0.0,0.102,0.0,0.133,
+723,34,34.1.018,Immigration Case Officer,0,0,27.1,1.0,0.0,0.0,0.177,0.0,0.25,
+724,32,32.3.047,Municipal Enforcement Officer (Field Service),0,0,47.8,0.9,0.001,0.002,0.166,0.004,0.216,
+725,33,33.1.030,Citizens' Services Officer,0,0,24.1,0.6,0.0,0.0,0.15,0.0,0.194,
+726,34,34.1.044,Clerical Assistant,0,0,43.3,1.0,0.0,0.0,0.112,0.001,0.197,
+727,50,50.1.030,Social Assistance Officer (SGB XII),0,0,40.2,1.0,0.0,0.001,0.072,0.001,0.118,
+728,50,50.1.073,Administrative Assistant,0,0,47.6,0.9,0.0,0.0,0.136,0.0,0.173,
+729,63,63.2.033,Building Law Officer,0,0,24.3,1.0,0.0,0.0,0.303,0.0,0.377,2034.0
+730,10,10.2.042,IT Support Technician,0,0,23.4,1.0,0.0,0.001,0.252,0.002,0.297,
+732,50,50.1.046,Social Assistance Officer (SGB XII),0,0,27.6,0.5,0.0,0.0,0.14,0.0,0.228,
+734,50,50.1.014,Social Assistance Officer (SGB XII),0,0,27.3,0.75,0.0,0.0,0.107,0.0,0.212,
+735,63,63.1.022,Building Control Engineer,0,0,23.8,0.75,0.0,0.0,0.158,0.0,0.224,
+736,32,32.3.079,Municipal Enforcement Officer (Field Service),0,0,40.9,1.0,0.0,0.0,0.111,0.0,0.139,
+737,50,50.1.007,Social Assistance Officer (SGB XII),0,0,38.7,0.75,0.0,0.0,0.091,0.0,0.126,
+738,32,32.2.038,Fines Administration Officer,0,0,43.2,1.0,0.0,0.0,0.088,0.0,0.134,
+739,50,50.1.051,Social Assistance Officer (SGB XII),0,0,52.2,1.0,0.0,0.002,0.078,0.004,0.112,
+740,32,32.3.086,Parking Enforcement Officer,0,0,35.4,1.0,0.0,0.0,0.202,0.0,0.224,
+741,10,10.3.053,Mail & Messenger Service,0,0,46.7,0.8,0.0,0.0,0.085,0.0,0.108,
+742,32,32.1.019,Public Order Case Officer,0,0,28.6,1.0,0.0,0.001,0.238,0.002,0.298,
+744,10,10.1.007,HR Officer (Personnel Administration & Payroll),0,0,24.4,0.9,0.0,0.0,0.302,0.0,0.372,2034.0
+745,34,34.2.062,Naturalisation Officer,0,0,27.6,1.0,0.0,0.0,0.146,0.0,0.18,
+746,34,34.2.063,Naturalisation Officer,0,0,26.3,1.0,0.0,0.0,0.223,0.0,0.36,2035.0
+747,34,34.2.064,Naturalisation Officer,0,0,39.4,1.0,0.0,0.0,0.145,0.0,0.196,
+748,32,32.3.072,Municipal Enforcement Officer (Field Service),0,0,22.5,1.0,0.0,0.0,0.372,0.0,0.446,2034.0
+749,32,32.3.099,Municipal Enforcement Officer (Field Service),0,0,23.9,1.0,0.0,0.0,0.279,0.0,0.342,
+750,32,32.1.006,Public Order Case Officer,0,0,25.4,1.0,0.0,0.0,0.182,0.0,0.324,2035.0
+751,34,34.1.065,Immigration Case Officer,0,0,25.7,0.5,0.0,0.0,0.214,0.0,0.32,
+752,50,50.1.092,Social Assistance Officer (SGB XII),0,0,25.8,1.0,0.0,0.0,0.204,0.0,0.368,2034.0
+753,63,63.1.044,Administrative Assistant,0,0,34.7,1.0,0.0,0.0,0.678,0.0,0.819,2028.0
+754,34,34.1.009,Immigration Case Officer,0,0,27.5,0.6,0.0,0.0,0.125,0.001,0.2,
+755,32,32.3.061,Municipal Enforcement Officer (Field Service),0,0,41.3,1.0,0.0,0.0,0.097,0.0,0.125,
+756,34,34.1.052,Immigration Case Officer,0,0,39.6,1.0,0.0,0.0,0.156,0.0,0.205,
+758,33,33.1.037,Citizens' Services Officer,0,0,30.4,1.0,0.0,0.0,0.144,0.0,0.24,
+760,50,50.2.053,Asylum Seeker Benefits Officer (AsylbLG),0,0,34.0,0.75,0.0,0.0,0.11,0.0,0.152,
+762,34,34.2.068,Naturalisation Officer,0,0,50.4,1.0,0.0,0.0,0.1,0.0,0.146,
+763,50,50.1.039,Social Assistance Officer (SGB XII),0,0,30.8,1.0,0.0,0.0,0.15,0.0,0.214,
+764,10,10.2.031,IT Systems Administrator,0,0,26.2,1.0,0.0,0.0,0.632,0.0,0.8,2029.0
+765,10,10.1.017,HR Officer (Personnel Administration & Payroll),0,0,25.2,1.0,0.0,0.0,0.15,0.0,0.25,
+766,33,33.1.015,Citizens' Services Officer,0,0,41.6,1.0,0.0,0.0,0.088,0.001,0.135,
+767,34,34.2.070,Naturalisation Officer,0,0,30.1,0.5,0.0,0.0,0.126,0.0,0.205,
+769,50,50.1.013,Social Assistance Officer (SGB XII),0,0,53.2,1.0,0.0,0.0,0.073,0.0,0.099,
+770,10,10.3.059,Organisation & Digitalisation Officer,0,0,23.3,1.0,0.0,0.0,0.324,0.0,0.408,2034.0
+771,10,10.2.056,IT Systems Administrator,0,0,32.2,1.0,0.0,0.0,0.207,0.0,0.294,
+772,10,10.1.011,HR Officer (Personnel Administration & Payroll),0,0,23.6,1.0,0.0,0.001,0.605,0.001,0.792,2029.0
+774,32,32.3.067,Municipal Enforcement Officer (Field Service),0,0,39.7,1.0,0.0,0.0,0.186,0.0,0.226,
+775,34,34.1.012,Immigration Case Officer,0,0,31.9,1.0,0.0,0.0,0.142,0.0,0.236,
+776,63,63.1.045,Administrative Assistant,0,0,43.8,1.0,0.0,0.0,0.184,0.0,0.241,
+777,32,32.2.024,Fines Administration Officer,0,0,22.0,0.5,0.0,0.0,0.308,0.0,0.414,2035.0
+778,32,32.3.090,Parking Enforcement Officer,0,0,30.8,1.0,0.0,0.0,0.254,0.0,0.365,
+780,33,33.1.006,Citizens' Services Officer,0,0,40.2,0.6,0.0,0.0,0.084,0.0,0.108,
+781,63,63.1.012,Building Control Engineer,0,0,34.4,1.0,0.0,0.0,0.24,0.0,0.288,
+782,34,34.1.049,Immigration Case Officer,0,0,32.2,0.8,0.0,0.0,0.1,0.0,0.184,
+783,34,34.1.051,Immigration Case Officer,0,0,33.8,1.0,0.0,0.0,0.209,0.0,0.309,
+784,50,50.1.075,Administrative Assistant,0,0,35.9,1.0,0.0,0.0,0.202,0.0,0.243,
+785,63,63.1.016,Building Control Engineer,0,0,24.9,1.0,0.0,0.001,0.179,0.001,0.272,
+786,32,32.3.100,Municipal Enforcement Officer (Field Service),0,0,22.5,1.0,0.0,0.0,0.284,0.0,0.339,
+787,32,32.2.023,Fines Administration Officer,0,0,23.1,1.0,0.0,0.0,0.583,0.0,0.768,2029.0
+788,32,32.1.008,Public Order Case Officer,0,0,25.1,1.0,0.0,0.0,0.232,0.0,0.335,2035.0
+789,10,10.2.046,IT Support Technician,0,0,22.6,1.0,0.0,0.0,0.264,0.0,0.333,2036.0
+790,32,32.3.097,Municipal Enforcement Officer (Field Service),0,0,21.7,0.75,0.0,0.0,0.25,0.0,0.375,
+791,32,32.2.025,Fines Administration Officer,0,0,37.5,1.0,0.0,0.0,0.124,0.0,0.178,
+792,32,32.1.015,Public Order Case Officer,0,0,53.5,1.0,0.0,0.0,0.104,0.001,0.15,
+793,33,33.1.031,Citizens' Services Officer,0,0,41.5,1.0,0.0,0.0,0.165,0.0,0.224,
+794,32,32.2.028,Fines Administration Officer,0,0,23.2,1.0,0.0,0.0,0.302,0.0,0.374,2036.0
+795,33,33.1.052,Citizens' Services Officer,0,0,21.5,1.0,0.0,0.0,0.157,0.0,0.284,
+796,50,50.1.047,Social Assistance Officer (SGB XII),0,0,43.8,1.0,0.0,0.0,0.204,0.0,0.274,
+797,50,50.1.018,Social Assistance Officer (SGB XII),0,0,36.6,0.8,0.0,0.0,0.116,0.0,0.175,
+798,33,33.1.020,Citizens' Services Officer,0,0,38.1,0.75,0.0,0.0,0.539,0.0,0.698,2029.0
+799,63,63.1.015,Building Control Engineer,0,0,34.6,1.0,0.0,0.0,0.276,0.0,0.328,
+800,10,10.2.040,IT Support Technician,0,0,34.6,1.0,0.0,0.0,0.249,0.0,0.298,
