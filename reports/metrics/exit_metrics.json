@@ -1,0 +1,213 @@
+{
+  "chosen_model": "random_forest",
+  "best_params": {
+    "logit": {
+      "C": 1.0
+    },
+    "random_forest": {
+      "min_samples_leaf": 10,
+      "max_features": "sqrt"
+    },
+    "lightgbm": {
+      "num_leaves": 7,
+      "n_estimators": 150,
+      "min_child_samples": 10
+    }
+  },
+  "cv_log_loss": {
+    "logit": 0.20434572923703517,
+    "random_forest": 0.20381393968635828,
+    "lightgbm": 0.2075086491349549
+  },
+  "test": [
+    {
+      "model": "logit",
+      "n": 1252.0,
+      "log_loss": 0.2151810948791795,
+      "brier_multiclass": 0.1098251411566444,
+      "retirement_events": 35.0,
+      "retirement_roc_auc": 0.9894823336072309,
+      "retirement_pr_auc": 0.779140771562378,
+      "retirement_brier": 0.01265470281583048,
+      "retirement_expected": 33.40769535910198,
+      "other_exit_events": 55.0,
+      "other_exit_roc_auc": 0.69156223893066,
+      "other_exit_pr_auc": 0.07507606150431792,
+      "other_exit_brier": 0.042297204459077455,
+      "other_exit_expected": 47.548561248073426
+    },
+    {
+      "model": "random_forest",
+      "n": 1252.0,
+      "log_loss": 0.2109994935127963,
+      "brier_multiclass": 0.10155135267112779,
+      "retirement_events": 35.0,
+      "retirement_roc_auc": 0.9937081817114685,
+      "retirement_pr_auc": 0.8903344356769435,
+      "retirement_brier": 0.00812312180244173,
+      "retirement_expected": 36.318432529584186,
+      "other_exit_events": 55.0,
+      "other_exit_roc_auc": 0.6238171185539606,
+      "other_exit_pr_auc": 0.06264516931624003,
+      "other_exit_brier": 0.042591659449652014,
+      "other_exit_expected": 52.290159005869164
+    },
+    {
+      "model": "lightgbm",
+      "n": 1252.0,
+      "log_loss": 0.20648256011927668,
+      "brier_multiclass": 0.1009076398278913,
+      "retirement_events": 35.0,
+      "retirement_roc_auc": 0.9935907970419062,
+      "retirement_pr_auc": 0.8878953522758574,
+      "retirement_brier": 0.007784563860799102,
+      "retirement_expected": 34.88492274087641,
+      "other_exit_events": 55.0,
+      "other_exit_roc_auc": 0.6859725070251386,
+      "other_exit_pr_auc": 0.07222725364737811,
+      "other_exit_brier": 0.04267421488371913,
+      "other_exit_expected": 50.345614694025436
+    },
+    {
+      "model": "rule_based",
+      "n": 1252.0,
+      "log_loss": 0.7172589347185925,
+      "brier_multiclass": 0.10383386581469649,
+      "retirement_events": 35.0,
+      "retirement_roc_auc": 0.8571428571428572,
+      "retirement_pr_auc": 0.7222729347329987,
+      "retirement_brier": 0.007987220447284345,
+      "retirement_expected": 25.0,
+      "other_exit_events": 55.0,
+      "other_exit_roc_auc": 0.5,
+      "other_exit_pr_auc": 0.0439297124600639,
+      "other_exit_brier": 0.0439297124600639,
+      "other_exit_expected": 0.0
+    }
+  ],
+  "test_with_gender": {
+    "n": 1252,
+    "log_loss": 0.20912756804184288,
+    "brier_multiclass": 0.10136615219808708,
+    "retirement_events": 35,
+    "retirement_roc_auc": 0.9935438431740815,
+    "retirement_pr_auc": 0.8824216516270261,
+    "retirement_brier": 0.00816952029453045,
+    "retirement_expected": 36.16148414274511,
+    "other_exit_events": 55,
+    "other_exit_roc_auc": 0.6317612212349055,
+    "other_exit_pr_auc": 0.06389211422424264,
+    "other_exit_brier": 0.04246212544639095,
+    "other_exit_expected": 52.42742980840396
+  },
+  "backtest_summary": [
+    {
+      "model": "lightgbm",
+      "kind": "other_exit",
+      "mae_per_unit_year": 0.9213888888888889,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 43,
+      "forecast_total": 39.848
+    },
+    {
+      "model": "lightgbm",
+      "kind": "retirement",
+      "mae_per_unit_year": 0.7341666666666666,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 35,
+      "forecast_total": 35.763999999999996
+    },
+    {
+      "model": "logit",
+      "kind": "other_exit",
+      "mae_per_unit_year": 1.036722222222222,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 43,
+      "forecast_total": 38.257
+    },
+    {
+      "model": "logit",
+      "kind": "retirement",
+      "mae_per_unit_year": 0.9862777777777778,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 35,
+      "forecast_total": 36.725
+    },
+    {
+      "model": "random_forest",
+      "kind": "other_exit",
+      "mae_per_unit_year": 0.9260833333333333,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 43,
+      "forecast_total": 41.0125
+    },
+    {
+      "model": "random_forest",
+      "kind": "retirement",
+      "mae_per_unit_year": 0.7868888888888889,
+      "coverage_80": 0.9444444444444444,
+      "cells": 18,
+      "actual_total": 35,
+      "forecast_total": 37.147
+    },
+    {
+      "model": "rule_based",
+      "kind": "retirement",
+      "mae_per_unit_year": 0.6111111111111112,
+      "coverage_80": 0.5,
+      "cells": 18,
+      "actual_total": 35,
+      "forecast_total": 30.0
+    }
+  ],
+  "shap_top": [
+    {
+      "feature": "Tenure (years)",
+      "mean_abs_shap": 0.00666105251533236,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.0051805094119769255,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Months to statutory retirement age",
+      "mean_abs_shap": 0.005133904085659707,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Fixed-term contract",
+      "mean_abs_shap": 0.004347445343860696,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Months to 'long-insured' age (45 years)",
+      "mean_abs_shap": 0.004263738360193916,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Civil servant",
+      "mean_abs_shap": 0.003516432598868532,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Age at hire",
+      "mean_abs_shap": 0.0029443479681780303,
+      "target": "other_exit"
+    },
+    {
+      "feature": "Office 34",
+      "mean_abs_shap": 0.0029194772012110866,
+      "target": "other_exit"
+    }
+  ],
+  "n_train": 4236,
+  "n_test": 1252,
+  "runtime_s": 128.8
+}

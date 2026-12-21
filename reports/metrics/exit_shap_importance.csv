@@ -1,0 +1,41 @@
+feature,mean_abs_shap,target
+Tenure (years),0.00666105251533236,other_exit
+Age,0.0051805094119769255,other_exit
+Months to statutory retirement age,0.005133904085659707,other_exit
+Fixed-term contract,0.004347445343860696,other_exit
+Months to 'long-insured' age (45 years),0.004263738360193916,other_exit
+Civil servant,0.003516432598868532,other_exit
+Age at hire,0.0029443479681780303,other_exit
+Office 34,0.0029194772012110866,other_exit
+Career track (eD..hD),0.0027196955304546835,other_exit
+FTE,0.001524067009582783,other_exit
+Office 10,0.0012951442507000387,other_exit
+Office 50,0.0009035639147792775,other_exit
+Part-time,0.0007443084047702122,other_exit
+Office 32,0.000708343535943604,other_exit
+Office 33,0.0006775429197164487,other_exit
+Leadership post,0.0006160149828440737,other_exit
+Temporary surge post,0.0005855931612532933,other_exit
+Office 63,0.0005173663213433769,other_exit
+Promotions since 2012,0.00042723322473557364,other_exit
+Key position,0.00028097276545168483,other_exit
+Months to statutory retirement age,0.015685382324860775,retirement
+Months to 'long-insured' age (45 years),0.012466173969337043,retirement
+Age,0.012425370919511949,retirement
+Tenure (years),0.005210535047533766,retirement
+Age at hire,0.0010901664132387204,retirement
+Civil servant,0.000660632116812517,retirement
+Office 32,0.00036726986427028754,retirement
+Part-time,0.0002539972724215918,retirement
+Career track (eD..hD),0.0002394239141686442,retirement
+FTE,0.00018898434420095038,retirement
+Office 33,0.00017972614375967594,retirement
+Office 34,0.00013936070943570657,retirement
+Office 63,0.00013604513393246012,retirement
+Office 50,0.0001099076548489339,retirement
+Office 10,0.00010868998524417843,retirement
+Promotions since 2012,0.0001066473602741799,retirement
+Fixed-term contract,8.125403509807686e-05,retirement
+Leadership post,7.689901070148113e-05,retirement
+Temporary surge post,6.189870335848785e-05,retirement
+Key position,1.3670856340269728e-05,retirement

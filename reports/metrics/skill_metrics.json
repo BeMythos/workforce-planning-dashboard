@@ -1,0 +1,36 @@
+{
+  "horizon_year": 2031,
+  "backtest": [
+    {
+      "model": "random_forest",
+      "skills": 26.0,
+      "mae": 1.0922692307692308,
+      "bias": -0.09653846153846118,
+      "coverage_80": 0.8846153846153846,
+      "actual_total": 540.0,
+      "forecast_total": 537.49
+    },
+    {
+      "model": "rule_based",
+      "skills": 26.0,
+      "mae": 2.8461538461538463,
+      "bias": 2.8461538461538463,
+      "coverage_80": 0.3076923076923077,
+      "actual_total": 540.0,
+      "forecast_total": 614.0
+    }
+  ],
+  "high_risk_skills": [
+    "IT_NETWORK",
+    "STRUCTURAL_REVIEW",
+    "BUILDING_LAW",
+    "REG_LAW",
+    "POLICE_ORDER_LAW",
+    "LEADERSHIP",
+    "ADMIN_OFFENCES",
+    "PAYROLL_TVOD",
+    "SOCIAL_LAW_SGB12",
+    "PUBLIC_PROCUREMENT"
+  ],
+  "runtime_s": 4.3
+}

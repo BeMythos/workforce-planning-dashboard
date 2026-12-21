@@ -1,0 +1,27 @@
+code,name,category,is_critical,required_posts,current_holders,current_coverage_ratio,holders_55_plus,mean_holder_age,coverage_ratio_p50,p_shortage,expected_holders_with_replacement,expected_holders_of_today_remaining,knowledge_loss_share,risk_level
+IT_NETWORK,Network and server administration,it,0,28,23,0.821,2,40.6,0.786,1.0,21.62,17.44,0.242,high
+STRUCTURAL_REVIEW,Structural and fire safety review,technical,1,3,2,0.667,0,41.2,0.667,1.0,1.74,1.59,0.205,high
+BUILDING_LAW,"Building law (BauO NRW, BauGB)",domain,0,38,34,0.895,10,43.9,0.789,0.939,30.13,22.66,0.334,high
+REG_LAW,"Registration and identity document law (PAuswG, PassG, BMG)",domain,0,66,58,0.879,22,47.2,0.818,0.927,53.98,40.44,0.303,high
+POLICE_ORDER_LAW,Public order law (OBG NRW),domain,0,60,54,0.9,20,45.5,0.817,0.74,49.31,37.3,0.309,high
+LEADERSHIP,Leadership and personnel management,methodical,0,24,21,0.875,11,55.4,0.833,0.696,19.96,12.12,0.423,high
+ADMIN_OFFENCES,Administrative offences procedure (OWiG),domain,0,42,38,0.905,15,48.7,0.833,0.652,34.87,29.08,0.235,high
+PAYROLL_TVOD,"Payroll, TVöD and civil service pay law",domain,0,26,24,0.923,9,47.7,0.846,0.649,21.91,18.14,0.244,high
+SOCIAL_LAW_SGB12,Social assistance law (SGB XII),domain,0,55,50,0.909,17,47.2,0.836,0.544,46.16,32.78,0.344,high
+DEESCALATION,Conflict management and de-escalation,methodical,0,40,37,0.925,14,45.4,0.85,0.462,33.55,25.6,0.308,medium
+NATIONALITY_LAW,Nationality law and naturalisation (StAG),domain,1,10,9,0.9,2,44.4,0.9,0.453,8.45,6.27,0.303,medium
+RESIDENCE_LAW,Residence law (AufenthG),domain,0,45,43,0.956,7,40.3,0.889,0.266,39.5,31.03,0.278,medium
+TRADE_LAW,Trade law (GewO),domain,0,16,15,0.938,5,45.0,0.875,0.261,14.01,10.74,0.284,medium
+CIVIL_STATUS,Civil status law (PStG),domain,1,6,7,1.167,3,48.0,1.0,0.212,5.81,5.36,0.234,medium
+E_FILE,Electronic records management (E-Akte),digital,0,7,6,0.857,0,39.7,0.857,0.144,5.85,5.3,0.117,low
+PROJECT_MGMT,Project and change management,methodical,0,7,6,0.857,0,39.7,0.857,0.144,5.85,5.3,0.117,low
+ASYLUM_BENEFITS_LAW,Asylum seekers' benefits law (AsylbLG),domain,0,8,10,1.25,3,44.7,1.125,0.015,8.85,7.49,0.251,low
+HOUSING_BENEFIT_LAW,Housing benefit law (WoGG),domain,0,20,22,1.1,3,40.1,1.05,0.002,20.53,18.11,0.177,low
+PUBLIC_PROCUREMENT,"Public procurement law (GWB, UVgO)",domain,1,0,3,,3,63.3,,0.0,0.4,0.4,0.867,high
+SAP_HCM,SAP HCM system administration and payroll configuration,it,1,0,2,,2,60.7,,0.0,1.11,1.11,0.445,medium
+SPECIALIST_SOFTWARE,"Administration of specialist software (VOIS, ADVIS)",it,1,0,4,,3,54.1,,0.0,2.49,2.49,0.377,medium
+LANG_TURKISH,Turkish,language,0,0,17,,6,44.5,,0.0,10.66,10.66,0.373,medium
+LANG_ENGLISH,English (business level),language,0,0,146,,43,44.6,,0.0,98.82,98.82,0.323,low
+LANG_ARABIC,Arabic,language,0,0,26,,5,44.7,,0.0,19.32,19.32,0.257,low
+LANG_UKRAINIAN_RUSSIAN,Ukrainian / Russian,language,0,0,17,,4,38.3,,0.0,13.23,13.23,0.222,low
+IT_SECURITY,Information security management (BSI IT-Grundschutz),it,1,0,2,,1,53.0,,0.0,1.6,1.6,0.2,low
