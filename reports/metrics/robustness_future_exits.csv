@@ -1,0 +1,3 @@
+quantity,forecast,p10,p90,generator_mean,generator_p10,generator_p90,share_inside_80
+retirement 2027-2031,56.462,53.0,60.0,53.6,51.0,56.0,0.775
+all_exits 2027-2031,123.942,114.0,133.0,124.75,118.9,132.1,0.9

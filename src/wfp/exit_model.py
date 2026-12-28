@@ -7,6 +7,7 @@ curve per person, which the Monte Carlo simulation turns into forecast distribut
 
 Models compared (RQ1):
 * ``rule_based``     statutory retirement age only (classic HR projection, retirement only)
+* ``rule_extended``  same, but people hired by age 22 leave at the "45 contribution years" age
 * ``logit``          multinomial logistic regression (statistical baseline)
 * ``random_forest``  Random Forest (Breiman, 2001)
 * ``lightgbm``       gradient-boosted trees (Ke et al., 2017)
@@ -31,6 +32,10 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from . import config, data
 
 ML_MODELS = ("logit", "random_forest", "lightgbm")
+RULE_MODELS = ("rule_based", "rule_extended")
+# Assumption of the extended rule: contribution years are not in the HR data. Whoever was hired
+# by this age is assumed to reach 45 years (vocational training counts) at the long-insured age.
+EARLY_CAREER_HIRE_AGE = 22
 
 _LOGIT_PARAMS = inspect.signature(LogisticRegression).parameters
 
@@ -85,10 +90,19 @@ def predict_proba(model: Pipeline, X: pd.DataFrame) -> np.ndarray:
     return out / out.sum(axis=1, keepdims=True)
 
 
-def rule_based_proba(df: pd.DataFrame) -> np.ndarray:
-    """Retirement exactly at the statutory regular age; other exits not modelled."""
+def rule_based_proba(df: pd.DataFrame, variant: str = "rule_based") -> np.ndarray:
+    """Deterministic retirement at a rule age; other exits not modelled.
+
+    ``rule_based`` uses the statutory regular age for everybody. ``rule_extended`` is the
+    fairer benchmark an HR office could build without machine learning: early-career hires
+    leave at the long-insured age (45 contribution years) instead.
+    """
+    months = df["months_to_regular_age"]
+    if variant == "rule_extended":
+        months = months.where(df["age_at_hire"] > EARLY_CAREER_HIRE_AGE,
+                              df["months_to_long_insured_age"])
     p = np.zeros((len(df), 3))
-    p[:, config.CLASS_RETIRE] = (df["months_to_regular_age"] <= 12).astype(float).to_numpy()
+    p[:, config.CLASS_RETIRE] = (months <= 12).astype(float).to_numpy()
     p[:, config.CLASS_STAY] = 1 - p[:, config.CLASS_RETIRE]
     return p
 
@@ -139,8 +153,8 @@ def hazard_curves(model, base: pd.DataFrame, features: list[str], n_years: int) 
     out = np.zeros((len(base), n_years, 3))
     for k in range(n_years):
         f = aged_features(base, k)
-        out[:, k, :] = rule_based_proba(f) if model == "rule_based" else predict_proba(
-            model, f[features])
+        out[:, k, :] = (rule_based_proba(f, model) if isinstance(model, str)
+                        else predict_proba(model, f[features]))
     return out
 
 

@@ -42,14 +42,14 @@ def render(C) -> None:
     left, right = st.columns([1.15, 1], gap="large")
     with left:
         st.markdown(f"### {T['md_compare']}")
-        models = ["rule_based", "logit", "lightgbm", "random_forest"]
+        models = ["rule_based", "rule_extended", "logit", "lightgbm", "random_forest"]
         vals = [et.loc[m, "retirement_pr_auc"] for m in models]
         fig = go.Figure(go.Bar(
             x=vals, y=[T["md_models"][m] for m in models], orientation="h",
-            marker=dict(color=[ui.GREY, ui.GREY, ui.BLUE, ui.BLUE], cornerradius=4),
+            marker=dict(color=[ui.GREY, ui.GREY, ui.GREY, ui.BLUE, ui.BLUE], cornerradius=4),
             text=[C.fmt(v, 2) for v in vals], textposition="outside",
             hovertemplate="PR-AUC %{x:.2f}<extra></extra>"))
-        fig = ui.style(fig, 260, None, C.lang, hovermode="closest")
+        fig = ui.style(fig, 300, None, C.lang, hovermode="closest")
         fig.update_xaxes(range=[0, 1.05], title="PR-AUC", showgrid=True, gridcolor="#edf1f4")
         fig.update_yaxes(showgrid=False)
         st.plotly_chart(fig, width="stretch", config=ui.PLOTLY_CONFIG)

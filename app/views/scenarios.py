@@ -21,7 +21,8 @@ def render(C) -> None:
         status = store.office_status(D, sc)
         status = status[status["org_unit_id"].isin(C.offices)]
         g = D["gap"][(D["gap"]["scenario"] == sc) & D["gap"]["org_unit_id"].isin(C.offices)]
-        gap = g.groupby("month")["gap_fte_p50"].sum().clip(lower=0).mean()
+        # spare capacity in one office does not fill a gap in another, so clip before summing
+        gap = g["gap_fte_p50"].clip(lower=0).groupby(g["month"]).sum().mean()
         skills = int((store.skill_risk(D, sc)["risk"] == "high").sum())
         rows.append({"scen": sc, "ret": r, "ret_rng": C.rng(r_lo, r_hi), "exit": e, "exit_rng": C.rng(e_lo, e_hi),
                      "over": int((status["status"] == "crit").sum()), "gap": gap, "skills": skills})

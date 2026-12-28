@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from wfp import config, data, exit_model as em, workload_model as wm
+from wfp import config, data, exit_model as em, gap, workload_model as wm
 from wfp.uncertainty import SCENARIO_BY_NAME, conformal_margin, coverage, simulate_exits
 
 
@@ -53,3 +53,54 @@ def test_aged_features_shift_time_dependent_columns():
     np.testing.assert_allclose(aged["age"] - base["age"], 3)
     np.testing.assert_allclose(base["months_to_regular_age"] - aged["months_to_regular_age"], 36)
     assert (aged["org_unit"] == base["org_unit"]).all()
+
+
+def _capacity(hazard: float, months=24):
+    base = em.forecast_base("2027-01-01")
+    hz = np.zeros((len(base), config.FORECAST_YEARS, 3))
+    hz[:, :, 2] = hazard
+    idx = pd.date_range("2026-12-01", periods=months, freq="MS")
+    return base, gap.simulate_capacity(base, hz, idx, SCENARIO_BY_NAME["baseline"], n_sims=200)
+
+
+def test_capacity_without_exits_grows_to_all_filled_posts():
+    base, cap = _capacity(0.0, months=48)
+    vac = gap.open_vacancies()
+    for unit in data.ORG_UNITS:
+        fte = base.loc[base["org_unit"] == unit, "fte"]
+        full = fte.sum() + (vac["org_unit_id"] == unit).sum() * fte.mean()
+        assert (np.diff(cap[unit], axis=1) >= -1e-9).all()
+        np.testing.assert_allclose(cap[unit][:, -1], full)
+
+
+def test_capacity_starts_near_the_observed_effective_fte():
+    _, cap = _capacity(0.0)
+    eff = data.effective_fte_monthly()
+    now = eff[eff["month"] == eff["month"].max()].set_index("org_unit_id")["effective_fte"]
+    for unit in data.ORG_UNITS:
+        assert abs(cap[unit][:, 0].mean() - now[unit]) < 0.05 * now[unit]
+
+
+def test_open_vacancies_are_not_filled_in_the_past():
+    vac = gap.open_vacancies()
+    first = pd.Timestamp("2026-12-01")
+    arrive = gap.simulate_vacancy_arrivals(vac, first, 200, np.random.default_rng(0))
+    assert (arrive >= 0).all()
+
+
+def test_cumulative_interval_is_narrower_than_the_sum_of_yearly_quantiles():
+    year = pd.read_csv(config.OUTPUT_DIR / "exit_forecast.csv")
+    cum = pd.read_csv(config.OUTPUT_DIR / "exit_forecast_cumulative.csv")
+    sel = lambda d: d[(d["scenario"] == "baseline") & (d["org_unit"] == "all")  # noqa: E731
+                      & (d["kind"] == "retirement") & (d["measure"] == "headcount")]
+    y = sel(year[year["method"] == "ml"])
+    y, c = y[y["year"] <= 2031], sel(cum[cum["until_year"] == 2031]).iloc[0]
+    np.testing.assert_allclose(c["mean"], y["mean"].sum(), atol=0.01)
+    assert c["p90"] - c["p10"] < y["p90"].sum() - y["p10"].sum()
+
+
+def test_extended_rule_lets_early_career_hires_leave_earlier():
+    df = pd.DataFrame({"months_to_regular_age": [30, 30], "months_to_long_insured_age": [6, 6],
+                       "age_at_hire": [18.0, 40.0]})
+    assert em.rule_based_proba(df)[:, 1].tolist() == [0, 0]
+    assert em.rule_based_proba(df, "rule_extended")[:, 1].tolist() == [1, 0]

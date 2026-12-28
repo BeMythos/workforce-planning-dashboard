@@ -60,10 +60,12 @@ Fixed seeds make the results reproducible.
 | File | Content |
 |---|---|
 | `exit_forecast.csv` | Retirements / other exits / all exits per year (2027-2036), office, scenario; headcount and FTE; mean, P10, P50, P90; plus the rule-based projection |
-| `key_position_risk.csv` | Key and leadership posts only: retirement and exit risk within five years as bands (high/medium/low), likely start year. No employee id or personal data |
+| `exit_forecast_cumulative.csv` | Totals from 2027 up to each year with their own P10/P50/P90 |
+| `key_position_risk.csv` | Key and leadership posts only: retirement and exit risk within five years as bands (high/medium/low), likely start year. No employee id, but each post has one holder, so treat it as personal data |
 | `workload_forecast_case_types.csv` | 24-month forecasts for every case type and every model (dashboard can show the comparison) |
 | `workload_forecast_offices.csv` | FTE demand per office and month from the chosen model |
 | `workload_history_offices.csv` | History since 2012: cases, backlog, FTE demand, effective FTE, utilisation |
 | `capacity_gap_forecast.csv` | Demand, capacity, gap and utilisation (P10/P50/P90) and P(overload) per office, month and scenario |
+| `capacity_gap_total.csv` | The same for the whole administration, summed per simulation run |
 | `skill_forecast.csv` | Qualified holders per skill and year (P10/P50/P90), coverage ratio, P(shortage), with and without replacement, per scenario |
 | `skill_risk_ranking.csv` | One row per skill with risk level for the five-year view |

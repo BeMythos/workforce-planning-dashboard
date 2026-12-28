@@ -42,12 +42,19 @@ coverage and relative width, WAPE of office FTE demand, peak detection
 - LightGBM alone is about as accurate as SARIMA but has **much sharper intervals** (width
   0.31 vs. 0.56) with almost exactly nominal coverage (81 %): this is where conformal
   calibration pays off.
-- Prophet is worst here and its intervals are too narrow (61 % coverage). It reacts too
+- Prophet (default settings, only one changepoint prior tried) is worst here and its intervals are too narrow (61 % coverage). It reacts too
   strongly to level shifts (e.g. Skilled Worker Entry, naturalisations after the 2024
   reform). Mention in 3.5 as tried and rejected.
 - 2021 and 2022 origins are hardest for every model (Ukraine 2022, Wohngeld-Plus reform
   2023): structural breaks that no univariate model can foresee. Housing benefit has
   MASE > 3 for all models. Discussion point: such shocks need human input (scenarios).
+- **Why MASE is above 1:** MASE divides by the average seasonal-naive error of the *whole* history,
+  which is mostly calm. In the same test years the seasonal naive itself scores 1.39, so the
+  ensemble (1.09) beats it. Say "about 23 % lower error than last year's value" (WAPE 0.059
+  vs. 0.077), not "MASE below 1".
+- Compared with the generator's noise-free demand for the next 24 months, office demand is within
+  about 3 % except offices 34 (+7 %) and 50 (+5 %). The largest single error is skilled worker
+  entry (+47 %): the models continue a steep trend that the generator stops at the end of 2026.
 - Peaks: the ensemble flags peaks with precision 0.71 and recall 0.46 using the point
   forecast; using the upper bound (P90) as the alarm rule catches all peaks (recall 1.0)
   at the price of more false alarms. Suggest in the dashboard: "peak warning when P90

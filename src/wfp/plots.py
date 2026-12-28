@@ -13,10 +13,11 @@ from . import config  # noqa: E402
 
 BLUE, ORANGE, AQUA, YELLOW, GREY = "#257de0", "#f47230", "#00b894", "#f2a600", "#8c8c8c"
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
-MODEL_COLORS = {"rule_based": GREY, "logit": ORANGE, "random_forest": BLUE, "lightgbm": AQUA,
+MODEL_COLORS = {"rule_based": GREY, "rule_extended": YELLOW, "logit": ORANGE, "random_forest": BLUE, "lightgbm": AQUA,
                 "seasonal_naive": GREY, "sarima": ORANGE, "prophet": YELLOW,
                 "ensemble": BLUE}
-MODEL_LABELS = {"rule_based": "Rule-based (statutory age)", "logit": "Logistic regression",
+MODEL_LABELS = {"rule_based": "Rule-based (statutory age)",
+                "rule_extended": "Extended rule (with 45-year pension)", "logit": "Logistic regression",
                 "random_forest": "Random Forest", "lightgbm": "LightGBM",
                 "seasonal_naive": "Seasonal naive", "sarima": "SARIMA", "prophet": "Prophet",
                 "ensemble": "Ensemble (SARIMA + LightGBM)"}
@@ -70,8 +71,8 @@ def bar_h(series: pd.Series, name: str, title: str, xlabel: str, color=BLUE) -> 
 
 
 def grouped_bars(df: pd.DataFrame, name: str, title: str, ylabel: str) -> None:
-    """``df``: index = categories, columns = series (max. four, fixed colour order)."""
-    colors = [MODEL_COLORS.get(c, c_) for c, c_ in zip(df.columns, (BLUE, ORANGE, AQUA, GREY))]
+    """``df``: index = categories, columns = series (max. five, fixed colour order)."""
+    colors = [MODEL_COLORS.get(c, c_) for c, c_ in zip(df.columns, (BLUE, ORANGE, AQUA, GREY, YELLOW))]
     n = len(df.columns)
     width = 0.8 / n
     x = np.arange(len(df))
@@ -82,5 +83,5 @@ def grouped_bars(df: pd.DataFrame, name: str, title: str, ylabel: str) -> None:
     ax.set_xticks(x, df.index, rotation=0)
     ax.grid(axis="x", visible=False)
     ax.set(ylabel=ylabel, title=title)
-    ax.legend()
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncols=2, fontsize=8.5)
     save(fig, name)

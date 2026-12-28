@@ -43,10 +43,10 @@ Aus den aktuellen Prognosen berechnet (`python -m wfp.usability` schreibt ihn au
 
 | Nr. | Aufgabe | Wo im Dashboard | Erwartete Antwort |
 |---|---|---|---|
-| 1 | Renteneintritte 2027–2031, Gesamtverwaltung, mit Spanne | Übersicht (Kennzahl) oder Renteneintritte | 56 (Spanne 40–74) |
+| 1 | Renteneintritte 2027–2031, Gesamtverwaltung, mit Spanne | Übersicht (Kennzahl) oder Renteneintritte | 56 (Spanne 53–60) |
 | 2 | Amt mit höchster Auslastung 2027 (Basisszenario) | Übersicht, Amtskacheln | Amt 50 Amt für Soziales (129 %) |
-| 3 | Abgänge bis 2031 im Szenario Fachkräftemangel | Seitenleiste → Szenario, dann Übersicht | 141 (Spanne 110–171) |
-| 4 | Baurecht 2031: erwartet und benötigt | Kompetenzen (Grafik oder Tabelle) | 30 erwartet (28–32), 38 benötigt |
+| 3 | Abgänge bis 2031 im Szenario Fachkräftemangel | Seitenleiste → Szenario, dann Übersicht | 141 (Spanne 131–151) |
+| 4 | Baurecht 2031: erwartet und benötigt | Kompetenzen (Grafik oder Tabelle) | 34 erwartet (31–36), 38 benötigt |
 | 5 | Ab wann wird die Leitung des Amts für Soziales frei? | Renteneintritte → Schlüsselstellen | 2029 |
 | 6 | Fehler der empfohlenen Arbeitslastprognose | Arbeitslast (Tabelle unten) oder Modell und Ethik | 5,9 % |
 

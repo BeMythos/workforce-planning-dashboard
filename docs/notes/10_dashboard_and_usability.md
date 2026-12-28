@@ -21,7 +21,7 @@ Design principles, each with where it shows up:
 | Plain language for non-experts | guide box (💡) at the top of every page, "So lesen Sie das Dashboard" glossary, help tooltips in tables |
 | Traffic lights only for status | red/amber/green reserved for status (critical/watch/stable); series colours fixed blue/orange/aqua/yellow |
 | Comparison with the classic method | grey line "Regelaltersgrenze" in the retirement chart; model comparison on "Modell und Ethik" |
-| Privacy by design | no person-level output; key posts get a risk band, age groups < 5 suppressed |
+| Privacy by design | totals only; key posts get a risk band (personal data, restricted access), age groups < 5 suppressed |
 | Bilingual | German default, English switch; selection kept when switching |
 
 Pages: Übersicht, Renteneintritte, Arbeitslast, Kompetenzen, Szenarien vergleichen, Modell und
@@ -49,7 +49,7 @@ gone without replacement); medium if P(shortage) ≥ 20 % or knowledge loss ≥ 
 
 ## Technical quality
 
-- `pytest`: 7 model tests + 32 dashboard tests (every page in DE/EN and four scenario/office
+- `pytest`: 12 model tests + 32 dashboard tests (every page in DE/EN and four scenario/office
   combinations renders without an exception; SUS scoring; report generation).
 - `tests/e2e/dashboard.e2e.js` (Playwright): fills and saves the questionnaire, switches
   scenario and language, opens every page and checks that no error is shown.

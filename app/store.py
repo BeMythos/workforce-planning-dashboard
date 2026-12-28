@@ -21,6 +21,8 @@ FIVE_YEAR_END = 2031
 def load() -> dict:
     d = {
         "exit": pd.read_csv(OUT / "exit_forecast.csv"),
+        "exit_cum": pd.read_csv(OUT / "exit_forecast_cumulative.csv"),
+        "gap_total": pd.read_csv(OUT / "capacity_gap_total.csv", parse_dates=["month"]),
         "keypos": pd.read_csv(OUT / "key_position_risk.csv"),
         "gap": pd.read_csv(OUT / "capacity_gap_forecast.csv", parse_dates=["month"]),
         "hist": pd.read_csv(OUT / "workload_history_offices.csv", parse_dates=["month"]),
@@ -54,11 +56,11 @@ def exit_scenario(scen: str) -> str:
 
 def exits_total(d: dict, scen: str, org_key: str, kind: str, measure: str = "headcount",
                 until: int = FIVE_YEAR_END) -> tuple[float, float, float]:
-    """Sum of yearly means and an approximate interval (sum of yearly quantiles) up to ``until``."""
-    e = d["exit"]
-    f = e[(e["scenario"] == exit_scenario(scen)) & (e["method"] == "ml") & (e["org_unit"] == org_key)
-          & (e["kind"] == kind) & (e["measure"] == measure) & (e["year"] <= until)]
-    return float(f["mean"].sum()), float(f["p10"].sum()), float(f["p90"].sum())
+    """Expected total from 2027 to ``until`` and its 80 % interval over the simulation runs."""
+    e = d["exit_cum"]
+    f = e[(e["scenario"] == exit_scenario(scen)) & (e["org_unit"] == org_key) & (e["kind"] == kind)
+          & (e["measure"] == measure) & (e["until_year"] == until)].iloc[0]
+    return float(f["mean"]), float(f["p10"]), float(f["p90"])
 
 
 def office_status(d: dict, scen: str) -> pd.DataFrame:

@@ -23,6 +23,7 @@ Why this design:
 | Model | Role | Settings |
 |---|---|---|
 | Rule-based | classic HR practice: everybody retires at the statutory age | no fitting |
+| Extended rule | fairer benchmark: people hired by age 22 leave at the 45-year pension age, all others at the statutory age | no fitting; the age limit is an assumption because contribution years are not in the data |
 | Multinomial logistic regression | statistical baseline (outline v2) | standardised features, L2, C tuned |
 | Random Forest | ML model | 500 trees, `min_samples_leaf` and `max_features` tuned |
 | LightGBM | ML model (gradient boosting) | learning rate 0.03, subsampling 0.8, `num_leaves`, `n_estimators`, `min_child_samples` tuned |
@@ -44,8 +45,18 @@ picked **Random Forest** (CV log loss 0.2038 vs. logit 0.2043 and LightGBM 0.207
   capture the thresholds of the pension rules (eligible at 63 with 45 contribution years,
   at the statutory age otherwise), which a logistic model with linear terms cannot.
 - Expected number of retirements in the test years: RF 36.3, LightGBM 34.9, logit 33.4,
-  rule 25 vs. 35 observed. **The rule-based projection misses about a third of retirements
-  because it ignores early retirement.**
+  rule 25 vs. 35 observed. The statutory-age rule misses about a third of retirements
+  because it ignores early retirement. **This is a weakness of that simple rule, not proof that
+  ML is needed:** the extended rule also expects 35.0 (27 of its 35 persons are correct).
+- **What ML adds is ranking and probabilities.** The extended rule has the right total but a PR-AUC
+  of only 0.60, because it cannot say who is likely and who is not. Note that PR-AUC treats rules
+  harshly: a yes/no rule has only one operating point.
+- **Sampling error** (reports/robustness.md): with 35 events the 95 % bootstrap interval of the RF
+  PR-AUC is 0.81-0.96. RF minus logit is +0.11 (0.04 to 0.21), so that difference is real. RF minus
+  LightGBM is 0.00 (-0.02 to 0.02): **the two are equally good**, do not claim RF is better.
+- **Replication** in 12 other synthetic cities: mean PR-AUC RF 0.81, LightGBM 0.82, logit 0.73,
+  rule 0.62. RF beats logit in 12 of 12 cities, LightGBM only in 2 of 12. The 0.89 of our city is at
+  the upper end; quote 0.81 as the typical value.
 - Other exits (resignation etc.) are much harder: ROC-AUC 0.62-0.69 for all models. The
   logit is on par here; resignations in the generator are mostly random hazards that depend
   smoothly on age, so there is little nonlinearity to learn. This is an honest finding for
@@ -53,14 +64,16 @@ picked **Random Forest** (CV log loss 0.2038 vs. logit 0.2043 and LightGBM 0.207
 - Three-year backtest from January 2023 (forecast per office and year, Monte Carlo): mean
   absolute error per office-year 0.79 retirements (RF), 0.73 (LightGBM), 0.99 (logit);
   80 % intervals covered 94 % of office-year cells (nominally 80 %; with small integer counts
-  the intervals are conservative). The rule projection has a smaller MAE per cell (0.61)
-  but no uncertainty information (coverage 50 %) and underestimates the total (30 vs. 35).
-  Worth discussing: at office level with only 0-5 retirements per year, deterministic
-  rules are competitive on point accuracy; the value of the ML model lies in calibrated
-  probabilities, intervals and early retirement.
+  the intervals are conservative). **Both rules have a smaller MAE per cell** (statutory
+  age 0.61, extended rule 0.56). The statutory rule underestimates the total (30 vs. 35), the
+  extended rule hits it (35). Conclusion for RQ1: for plain head counts per office a good rule is
+  as accurate as ML; the ML model is needed for probabilities, intervals, other exits and skills.
+  The extended rule was added in the final review by someone who knew the data generator, so its
+  result is an optimistic benchmark.
 - Forecast 2027-2036 (all offices, baseline): about 10-13 retirements a year until 2032,
-  then falling; 56 retirements and 124 exits in total expected within five years
-  (2027-2031) among today's staff.
+  then falling; 56 retirements (80 % interval 53-60) and 124
+  exits (114-133) expected within five years (2027-2031) among today's staff. Letting the data
+  generator run on gives 54 retirements and 125 exits on average (reports/robustness.md).
 
 ## Gender is not a model feature
 

@@ -21,10 +21,13 @@ limitations for 10.4.
 | D12 | Shortage threshold 85 % coverage | "holders < posts" is already true for every skill today |
 | D13 | Outputs as CSV in `outputs/` | the Streamlit dashboard can read them without re-running models |
 | D14 | Gender removed from the production models | no accuracy loss (fairness comparison), matches the mock-up's ethics promise |
-| D15 | No per-person outputs; key posts get risk bands only | avoids individual-level algorithmic management (chapter 9), GDPR data minimisation |
+| D15 | No per-person outputs except risk bands for key posts (personal data, see note 08) | avoids individual-level algorithmic management (chapter 9), GDPR data minimisation |
 | D16 | Dashboard as Streamlit multipage app with top navigation, global filters in the sidebar | one place for filters; pages follow the planning questions (who leaves, is there enough capacity, which skills, how robust) |
 | D17 | Plain-language guide box, KPI cards with ranges and traffic lights on every page | target users are HR planners and heads of office, not data scientists; uncertainty shown as "Spanne" everywhere |
 | D18 | Usability test built into the dashboard (6 tasks + SEQ + SUS), evaluation script with answer key | standardised, comparable instrument (SUS benchmark 68); answers stored with participant codes only |
+| D19 | Extended retirement rule added as a second benchmark (final review) | the statutory-age rule alone was too weak an opponent |
+| D20 | Open vacancies and running onboarding included in capacity and skill projections (final review) | without them shortages were built into the model (notes 05, 06) |
+| D21 | Totals over several years use quantiles of simulated totals (final review) | sums of yearly quantiles are far too wide |
 
 ## Rejected or not pursued
 
@@ -49,8 +52,12 @@ limitations for 10.4.
 ## Limitations to discuss (10.4)
 
 - Synthetic data generated from known rules; real data would be noisier, especially
-  resignations, and would need data-protection review before modelling.
-- Small numbers: about 10-17 retirements a year in the whole administration.
+  resignations, and would need data-protection review before modelling. The good results are partly circular: the
+  models rediscover rules that the generator contains. They show that the method works, not how
+  accurate it would be in a real city.
+- The generator applies the 45-year pension at 63 from 2012, although it only exists since July
+  2014 (6 early retirements before that date).
+- Small numbers: 4-17 retirements a year in the whole administration.
 - Workload backtest was also used for development decisions (D8, D9) -> slightly optimistic.
 - Gap model ignores new posts, reorganisations and overtime.
 - Model uncertainty of the exit classifier is not in the Monte Carlo intervals.
