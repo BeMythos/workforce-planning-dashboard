@@ -1,0 +1,26 @@
+position_code,title,org_unit,is_key_position,is_leadership,retirement_risk_5y,exit_risk_5y,likely_from_year
+32.0.001,Head of Office,32,1,1,high,high,2030.0
+33.1.004,Team Lead Citizens' Services,33,0,1,high,high,2030.0
+34.0.001,Head of Office,34,1,1,high,high,2027.0
+34.1.003,Team Lead Immigration,34,0,1,high,high,2027.0
+50.0.001,Head of Office,50,1,1,high,high,2029.0
+50.1.002,Division Head Social Benefits,50,0,1,high,high,2028.0
+50.1.004,Division Head Social Benefits,50,0,1,high,high,2027.0
+50.1.005,Division Head Social Benefits,50,0,1,high,high,2028.0
+10.0.001,Head of Office,10,1,1,low,low,2034.0
+10.1.002,Head of HR Division,10,1,1,low,low,
+10.2.026,Head of IT Division,10,1,1,low,low,
+32.1.002,"Division Head (Trade, Public Order, Enforcement)",32,1,1,low,low,
+32.1.003,"Division Head (Trade, Public Order, Enforcement)",32,1,1,low,low,
+32.1.004,"Division Head (Trade, Public Order, Enforcement)",32,1,1,low,low,
+33.0.001,Head of Office,33,1,1,low,low,
+33.1.002,Team Lead Citizens' Services,33,0,1,low,low,
+33.1.003,Team Lead Citizens' Services,33,0,1,low,low,2032.0
+33.1.005,Team Lead Citizens' Services,33,0,1,low,low,
+34.1.002,Team Lead Immigration,34,0,1,low,low,
+34.1.043,Team Lead Immigration,34,0,1,low,low,
+50.1.003,Division Head Social Benefits,50,0,1,low,low,
+63.1.002,Division Head Building Control,63,1,1,low,low,
+63.2.024,Senior Structural & Fire Safety Engineer,63,1,0,low,low,
+63.2.025,Senior Structural & Fire Safety Engineer,63,1,0,low,medium,
+63.1.003,Division Head Building Control,63,1,1,medium,medium,2030.0

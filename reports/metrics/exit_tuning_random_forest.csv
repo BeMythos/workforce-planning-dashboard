@@ -1,0 +1,7 @@
+min_samples_leaf,max_features,cv_log_loss,model
+10,sqrt,0.20381393968635828,random_forest
+10,0.5,0.2074819923062965,random_forest
+3,sqrt,0.21014488714999632,random_forest
+25,sqrt,0.21083704414379986,random_forest
+25,0.5,0.21337503342611555,random_forest
+3,0.5,0.24258306955080358,random_forest

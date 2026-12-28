@@ -3,6 +3,112 @@
 Prototype of an AI-supported predictive workforce planning system for a German municipal
 administration (university project, ITSP WS 26/27).
 
+## Dashboard starten (Mac, Schritt für Schritt)
+
+Das Dashboard zeigt die fertigen Prognosen aus `outputs/`. Zum Ansehen muss nichts neu
+berechnet werden.
+
+**1. Python installieren (einmalig).** Auf <https://www.python.org/downloads/> die aktuelle
+Version für macOS herunterladen und das Installationsprogramm durchklicken. Danach im
+Programme-Ordner unter „Python 3.x" einmal `Install Certificates.command` doppelklicken.
+
+**2. Projekt herunterladen.** Auf GitHub (eingeloggt) das Repository öffnen, oben links den
+richtigen Branch wählen, dann **Code → Download ZIP**. Die ZIP-Datei im Finder doppelklicken,
+sie wird zu einem Ordner entpackt. Wer Git nutzt, kann stattdessen klonen:
+`git clone https://github.com/BeMythos/workforce-planning-dashboard.git`
+
+**3. Dashboard starten.** Zwei Wege:
+
+- *Einfach:* Terminal öffnen, `cd ` tippen, den Projektordner ins Fenster ziehen, Enter,
+  dann `bash start_dashboard.command`. Der erste Start richtet alles ein (1–2 Minuten),
+  danach öffnet sich der Browser. Ein Doppelklick auf `start_dashboard.command` blockiert
+  macOS bei Dateien aus dem Internet („nicht geöffnet“): dann **Fertig** klicken (nicht
+  Papierkorb) und einmalig unter **Systemeinstellungen → Datenschutz & Sicherheit →
+  Trotzdem öffnen** erlauben.
+- *Im Terminal:* Programm **Terminal** öffnen (Spotlight: `Cmd + Leertaste`, „Terminal").
+  `cd ` tippen (mit Leerzeichen), den Projektordner aus dem Finder ins Terminal-Fenster
+  ziehen und Enter drücken. Dann nacheinander:
+
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -r requirements-app.txt
+  streamlit run app/app.py
+  ```
+
+Der Browser öffnet sich unter <http://localhost:8501>. Das Terminal-Fenster offen lassen;
+`Ctrl + C` beendet das Dashboard. Beim nächsten Mal reichen
+`source .venv/bin/activate` und `streamlit run app/app.py` (oder wieder der Doppelklick).
+
+**Falls nur eine leere Seite erscheint:** im Terminal prüfen, ob eine rote Fehlermeldung steht,
+und die Adresse <http://localhost:8501> in Chrome oder Firefox öffnen. Safari zeigt Streamlit
+gelegentlich erst nach einem Neuladen (`Cmd + R`) an.
+
+**Aufbau.** Links wählt man Sprache (Deutsch/Englisch), Organisationseinheit und Szenario; die
+Auswahl gilt für alle Seiten. Oben stehen die Seiten:
+
+| Seite | Inhalt |
+|---|---|
+| Übersicht | Kennzahlen, „Das Wichtigste in Kürze“, Bedarf vs. Kapazität, Ampel je Amt |
+| Renteneintritte | Abgänge je Jahr mit Spanne vs. klassischem Verfahren, Altersstruktur, Schlüsselstellen |
+| Arbeitslast | Bedarf vs. Kapazität, Überlastungswahrscheinlichkeit je Monat, Fallzahlprognosen, Genauigkeit |
+| Kompetenzen | Qualifizierte Beschäftigte je Kompetenz vs. Bedarf, Risikotabelle, Verlauf |
+| Szenarien vergleichen | Alle vier Szenarien nebeneinander |
+| Modell und Ethik | Prozessdiagramm, Modellgüte, Steckbrief, Fairness, SHAP, Ethik-Grundsätze |
+| Usability-Test | Sechs Testaufgaben und SUS-Fragebogen; speichert in `usability/responses.csv` |
+
+Screenshots aller Seiten (Deutsch und Englisch) liegen in `reports/dashboard_screenshots/`.
+
+## Usability-Test durchführen
+
+1. Ablauf und Lösungsschlüssel: [`docs/usability/moderator_guide.md`](docs/usability/moderator_guide.md).
+2. Jede Testperson bearbeitet im Dashboard die Seite **Usability-Test** und speichert.
+3. Auswertung (SUS-Score, Konfidenzintervall, Note, Aufgabenerfolg, Grafiken):
+
+   ```bash
+   pip install -e .
+   python -m wfp.usability     # schreibt reports/usability/results.md und PNGs
+   ```
+
+**Optional: Modelle neu berechnen** (z. B. nach Änderungen an Daten oder Code, dauert
+etwa 4 Minuten):
+
+```bash
+pip install -e ".[dev]"
+python -m wfp.pipeline
+```
+
+## Forecasting models
+
+The package in `src/wfp` implements the forecasting pipeline on top of the database:
+
+| Task | Models compared | Chosen | Uncertainty |
+|---|---|---|---|
+| Retirements and other exits (per person and year) | statutory-age rule, logistic regression, **Random Forest**, LightGBM | Random Forest (lowest CV log loss) | Monte Carlo over individual hazard curves |
+| Workload (cases per case type and month) | seasonal naive, SARIMA, Prophet, global LightGBM, **SARIMA + LightGBM ensemble** | ensemble (lowest backtest WAPE) | model intervals, conformalised quantile regression |
+| Staffing gap per office | demand forecast vs. simulated capacity (exits, time-to-fill, onboarding) | | Monte Carlo, P(overload) |
+| Skill shortages | skill inventory x exit-model Monte Carlo, with and without replacement | | Monte Carlo, P(shortage) |
+
+Evaluation uses temporal hold-outs and rolling-origin backtests, interval coverage, a
+group fairness check and SHAP explanations. Four scenarios (baseline, more early retirement,
+labour shortage, demand surge) are computed for the dashboard.
+
+```bash
+pip install -e ".[dev]"
+python -m wfp.pipeline     # about 4 minutes; writes outputs/, reports/figures/, reports/metrics/
+pip install -e ".[dev,app]"
+pytest                     # model tests and dashboard smoke tests (every page, DE/EN, all scenarios)
+# optional browser test with Playwright while the dashboard runs:
+node tests/e2e/dashboard.e2e.js
+```
+
+- `app/app.py`: Streamlit dashboard entry point; pages in `app/views/`, layout in `app/ui.py`,
+  data access in `app/store.py`, texts (DE/EN) in `app/texts.py`, process diagram in `app/flow.py`
+- `src/wfp/usability.py`: SUS scoring and the usability evaluation report
+- `outputs/`: forecast tables for the dashboard
+- `reports/results.md`: all results (generated)
+- `docs/notes/`: modelling notes, decisions and limitations for writing the report
+
 ## Synthetic HR database
 
 `data/musterstadt_hr.db` is a SQLite database with fully synthetic data for the fictional
