@@ -2,7 +2,7 @@
 
 These notes are kept while building. They record what was built, why, with which
 parameters, what went wrong and what the results mean, so chapters 3.3-3.5 and 5-8 can be
-written from them later. All numbers come from `reports/results.md`, which the pipeline
+written from them later. All numbers come from `reports/results.md` and `reports/robustness.md`, which the pipeline
 regenerates; if a number here and there differ, `results.md` is right.
 
 | Note | Report chapter |

@@ -46,7 +46,7 @@ def multi_year_backtest(models: dict, panel: pd.DataFrame, features: list[str],
             for org in data.ORG_UNITS + ("all",):
                 m = np.ones(len(base), bool) if org == "all" else (base["org_unit"] == org).to_numpy()
                 for c, cname in ((1, "retirement"), (2, "other_exit")):
-                    if name == "rule_based" and c == 2:
+                    if name in em.RULE_MODELS and c == 2:
                         continue
                     sims = ((year_idx[:, m] == k) & (kind[:, m] == c)).sum(axis=1)
                     reasons = config.RETIREMENT_REASONS
@@ -84,7 +84,7 @@ def run(verbose: bool = True) -> ExitStageResult:
     # 2. test-set metrics
     y_test = test["y"].to_numpy()
     probas = {n: em.predict_proba(m, test[features]) for n, m in fitted.items()}
-    probas["rule_based"] = em.rule_based_proba(test)
+    probas.update({r: em.rule_based_proba(test, r) for r in em.RULE_MODELS})
     test_metrics = pd.DataFrame({n: ev.classification_metrics(y_test, p) for n, p in probas.items()}).T
     test_metrics.index.name = "model"
     test_metrics.to_csv(config.METRICS_DIR / "exit_test_metrics.csv")
@@ -96,13 +96,13 @@ def run(verbose: bool = True) -> ExitStageResult:
     plots.calibration_plot(cal, "exit_calibration_retirement",
                            "Retirement within 12 months: calibration (test 2023-2025)")
     plots.grouped_bars(
-        test_metrics.loc[["rule_based", "logit", "random_forest", "lightgbm"],
+        test_metrics.loc[[*em.RULE_MODELS, "logit", "random_forest", "lightgbm"],
                          ["retirement_roc_auc", "retirement_pr_auc"]].T.rename(
             index={"retirement_roc_auc": "ROC-AUC", "retirement_pr_auc": "PR-AUC"}),
         "exit_model_comparison", "Retirement within 12 months (test 2023-2025)", "Score")
 
     # 3. multi-year backtest from January 2023 with Monte Carlo intervals
-    bt_models = {"rule_based": "rule_based", **fitted}
+    bt_models = {**{r: r for r in em.RULE_MODELS}, **fitted}
     bt = multi_year_backtest(bt_models, panel[panel["year"] <= 2025], features)
     bt.to_csv(config.METRICS_DIR / "exit_backtest_2023.csv", index=False)
     cells = bt[bt["org_unit"] != "all"]
@@ -170,22 +170,30 @@ def write_forecasts(base: pd.DataFrame, hazards: np.ndarray, rule_hz: np.ndarray
     years = np.arange(config.FORECAST_FIRST_YEAR, config.FORECAST_FIRST_YEAR + config.FORECAST_YEARS)
     org = base["org_unit"].to_numpy()
     fte = base["fte"].to_numpy()
-    rows = []
+    rows, cumulative = [], []
     for sc in SCENARIOS:
         if sc.retire_factor == 1.0 and sc.other_exit_factor == 1.0 and sc.name != "baseline":
             continue  # scenario does not change exits
         year_idx, kind = simulate_exits(hazards[:, :, 1], hazards[:, :, 2], scenario=sc)
-        for k, year in enumerate(years):
-            for unit in data.ORG_UNITS + ("all",):
-                m = np.ones(len(base), bool) if unit == "all" else org == unit
-                for c, cname in ((1, "retirement"), (2, "other_exit"), (0, "all_exits")):
-                    hit = (year_idx[:, m] == k) & ((kind[:, m] == c) if c else (kind[:, m] > 0))
-                    for measure, w in (("headcount", None), ("fte", fte[m])):
+        for unit in data.ORG_UNITS + ("all",):
+            m = np.ones(len(base), bool) if unit == "all" else org == unit
+            for c, cname in ((1, "retirement"), (2, "other_exit"), (0, "all_exits")):
+                of_kind = (kind[:, m] == c) if c else (kind[:, m] > 0)
+                for measure, w in (("headcount", None), ("fte", fte[m])):
+                    total = np.zeros(len(year_idx))
+                    for k, year in enumerate(years):
+                        hit = (year_idx[:, m] == k) & of_kind
                         sims = hit.sum(axis=1) if w is None else (hit * w).sum(axis=1)
-                        iv = interval(sims)
-                        rows.append({"scenario": sc.name, "method": "ml", "year": int(year),
-                                     "org_unit": str(unit), "kind": cname, "measure": measure,
-                                     **{k_: round(float(v), 3) for k_, v in iv.items()}})
+                        total = total + sims
+                        key = {"scenario": sc.name, "method": "ml", "year": int(year),
+                               "org_unit": str(unit), "kind": cname, "measure": measure}
+                        rows.append({**key, **{k_: round(float(v), 3) for k_, v in interval(sims).items()}})
+                        # Quantiles of a multi-year total must come from the simulated totals:
+                        # adding up yearly P10/P90 would assume every year is extreme at once.
+                        cumulative.append({**key, **{k_: round(float(v), 3)
+                                                     for k_, v in interval(total).items()}})
+    pd.DataFrame(cumulative).drop(columns="method").rename(columns={"year": "until_year"}).to_csv(
+        config.OUTPUT_DIR / "exit_forecast_cumulative.csv", index=False)
     # deterministic rule-based projection for comparison
     retire_year = rule_hz[:, :, 1].argmax(axis=1)
     has = rule_hz[:, :, 1].max(axis=1) > 0
@@ -198,9 +206,9 @@ def write_forecasts(base: pd.DataFrame, hazards: np.ndarray, rule_hz: np.ndarray
                              "mean": v, "p10": v, "p50": v, "p90": v})
     pd.DataFrame(rows).to_csv(config.OUTPUT_DIR / "exit_forecast.csv", index=False)
 
-    # Retirement windows of key and leadership posts for succession planning. Only post-level
-    # information is written (no employee id, age or personal data), and probabilities are
-    # banded, so the dashboard cannot be used to single out individuals.
+    # Retirement windows of key and leadership posts for succession planning. No employee id
+    # or age is written and probabilities are banded. Each post has one holder, though, so the
+    # table can still be linked to a person and needs restricted access.
     year_idx, kind = simulate_exits(hazards[:, :, 1], hazards[:, :, 2])
     p_ret_5 = ((year_idx < 5) & (kind == 1)).mean(axis=0)
     p_exit_5 = (year_idx < 5).mean(axis=0)

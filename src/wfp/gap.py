@@ -1,7 +1,8 @@
 """Staffing gap: forecast FTE demand versus projected effective capacity per office.
 
-Capacity starts from the effective FTE at the snapshot. Simulated exits (from the exit
-model) remove the leaver's FTE; the post is refilled after a time-to-fill drawn from the
+Capacity starts from the staff at the snapshot. People still in onboarding become fully
+productive when their onboarding ends, and vacancies already open at the snapshot are filled
+after the rest of their time-to-fill. Simulated exits (from the exit model) remove the leaver's FTE; the post is refilled after a time-to-fill drawn from the
 office's recent vacancies, and the new hire works at reduced productivity during the
 post's onboarding period. Posts flagged ``kw`` (abolished when vacated) are not refilled.
 Demand comes from the workload forecast. Both are combined per simulation run, so the
@@ -29,9 +30,46 @@ def time_to_fill_samples() -> dict[int, np.ndarray]:
     return {org: ttf[rec["org_unit_id"] == org].to_numpy() for org in data.ORG_UNITS}
 
 
-def simulate_capacity(base: pd.DataFrame, hazards: np.ndarray, start_capacity: dict[int, float],
-                      months: pd.DatetimeIndex, scenario: Scenario, n_sims: int = 1000,
-                      seed: int = config.SEED) -> dict[int, np.ndarray]:
+def month_offset(dates, first_month: pd.Timestamp) -> np.ndarray:
+    """Whole months between ``first_month`` and each date (negative for the past)."""
+    d = pd.DatetimeIndex(pd.to_datetime(dates))
+    return ((d.year - first_month.year) * 12 + d.month - first_month.month).to_numpy()
+
+
+def open_vacancies() -> pd.DataFrame:
+    """Posts vacant at the snapshot with office, vacancy date and onboarding months."""
+    rec = data.load_table("recruitments")
+    pos = data.load_table("positions")[["position_id", "org_unit_id", "training_months"]]
+    return (rec.loc[rec["status"] == "OPEN", ["position_id", "vacancy_date"]]
+            .merge(pos, on="position_id").reset_index(drop=True))
+
+
+def simulate_vacancy_arrivals(vac: pd.DataFrame, first_month: pd.Timestamp, n_sims: int,
+                              rng: np.random.Generator, extra_months: float = 0.0) -> np.ndarray:
+    """Month offset at which each open vacancy is filled, shape (n_sims, n_vacancies).
+
+    Time-to-fill is drawn from the office's past vacancies, given that it already exceeds the
+    months the post has been vacant. Posts vacant for longer than any past case are assumed
+    to be filled within the next three months.
+    """
+    pool = time_to_fill_samples()
+    start = month_offset(vac["vacancy_date"], first_month)
+    out = np.zeros((n_sims, len(vac)))
+    for j, (unit, s) in enumerate(zip(vac["org_unit_id"], start)):
+        possible = pool[unit][pool[unit] + s >= 0]
+        out[:, j] = s + rng.choice(possible, n_sims) if len(possible) else rng.integers(0, 3, n_sims)
+    return out + extra_months
+
+
+def onboarding_end(base: pd.DataFrame) -> pd.Series:
+    """End of onboarding on the current post for each person in ``base``."""
+    asg = data.load_table("assignments")
+    current = asg[asg["end_date"].isna()].set_index("employee_id")["onboarding_end_date"]
+    return base["employee_id"].map(current)
+
+
+def simulate_capacity(base: pd.DataFrame, hazards: np.ndarray, months: pd.DatetimeIndex, scenario: Scenario,
+                      n_sims: int = 1000, seed: int = config.SEED) -> dict[int, np.ndarray]:
     """Effective FTE per office and month, shape (n_sims, n_months) per office."""
     rng = np.random.default_rng(seed + 1)
     onboarding = float(data.planning_parameters()["onboarding_productivity"])
@@ -51,12 +89,19 @@ def simulate_capacity(base: pd.DataFrame, hazards: np.ndarray, start_capacity: d
     refill = base["kw_flag"].fillna(0).to_numpy() == 0
     n_m = len(months)
     m_idx = np.arange(n_m)[None, None, :]
+    # productivity of today's staff while they are employed (onboarding ends on a known date)
+    ob_end = month_offset(onboarding_end(base), months[0])
+    own = np.where(np.arange(n_m)[None, :] >= ob_end[:, None], 1.0, onboarding)
+    vac = open_vacancies()
+    vac_arrive = simulate_vacancy_arrivals(vac, months[0], n_sims, rng,
+                                           scenario.extra_time_to_fill_months)
+    vac_ramp = vac_arrive + vac["training_months"].to_numpy()[None, :]
     out = {}
     for unit in data.ORG_UNITS:
         sel = org == unit
         e = exit_m[:, sel][:, :, None]
         gone = (~stays[:, sel])[:, :, None] & (m_idx > e)
-        lost = (gone * fte[sel][None, :, None]).sum(axis=1)
+        staff = (~gone * own[sel][None, :, :] * fte[sel][None, :, None]).sum(axis=1)
         pool = ttf[unit] if len(ttf[unit]) else np.array([6.0])
         delay = rng.choice(pool, size=(n_sims, sel.sum())) + scenario.extra_time_to_fill_months
         arrive = e[:, :, 0] + 1 + delay
@@ -64,7 +109,10 @@ def simulate_capacity(base: pd.DataFrame, hazards: np.ndarray, start_capacity: d
         a, r_ = arrive[:, :, None], ramp_end[:, :, None]
         productivity = np.where(m_idx >= r_, 1.0, np.where(m_idx >= a, onboarding, 0.0))
         gained = (gone * productivity * (fte[sel] * refill[sel])[None, :, None]).sum(axis=1)
-        out[unit] = start_capacity[unit] - lost + gained
+        v = (vac["org_unit_id"] == unit).to_numpy()
+        va, vr = vac_arrive[:, v, None], vac_ramp[:, v, None]
+        filled = np.where(m_idx >= vr, 1.0, np.where(m_idx >= va, onboarding, 0.0)).sum(axis=1)
+        out[unit] = staff + gained + filled * fte[sel].mean()   # new hires: average FTE of the office
     return out
 
 
@@ -88,9 +136,15 @@ def demand_samples(office_fc: pd.DataFrame, n_sims: int, scenario: Scenario,
     return out
 
 
-def gap_table(capacity: dict, demand: dict, months: pd.DatetimeIndex, scenario: str) -> pd.DataFrame:
+def add_total(samples: dict[int, np.ndarray]) -> dict:
+    """Add the whole administration ("all") as the run-wise sum over the offices."""
+    return {**samples, "all": sum(samples[u] for u in data.ORG_UNITS)}
+
+
+def gap_table(capacity: dict, demand: dict, months: pd.DatetimeIndex, scenario: str,
+              units=data.ORG_UNITS) -> pd.DataFrame:
     rows = []
-    for unit in data.ORG_UNITS:
+    for unit in units:
         cap, dem = capacity[unit], demand[unit]
         util = dem / np.maximum(cap, 1e-6)
         ivc, ivd, ivg, ivu = interval(cap), interval(dem), interval(dem - cap), interval(util)

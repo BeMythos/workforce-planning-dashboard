@@ -1,0 +1,8 @@
+quantity,pr_auc,ci95_low,ci95_high
+rule_based,0.7223,0.5596,0.8586
+rule_extended,0.6015,0.4229,0.7771
+logit,0.7791,0.6416,0.8822
+random_forest,0.8903,0.8115,0.961
+lightgbm,0.8879,0.807,0.9572
+random_forest minus logit,0.1112,0.0392,0.21
+random_forest minus lightgbm,0.0024,-0.0172,0.0218

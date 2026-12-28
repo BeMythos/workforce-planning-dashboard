@@ -33,7 +33,7 @@ def backtest(exit_result, origin_year: int = 2023, years: int = 3) -> pd.DataFra
     end = pd.Timestamp(f"{origin_year + years}-01-01")
     still = (base["exit_date"].isna() | (base["exit_date"] >= end)).to_numpy()
     rows = []
-    for name, m in ((chosen, model), ("rule_based", "rule_based")):
+    for name, m in ((chosen, model), *((r, r) for r in em.RULE_MODELS)):
         hz = em.hazard_curves(m, base, features, years)
         year_idx, _ = simulate_exits(hz[:, :, 1], hz[:, :, 2])
         present = (year_idx >= years).astype(np.int32)        # still employed after `years`
@@ -59,7 +59,7 @@ def run(exit_result) -> dict:
     for sc in SCENARIOS:
         if sc.name == "demand_surge":
             continue  # case demand does not change the skill inventory
-        sims = sm.simulate_holders(base, exit_result.hazards, holds, post_req, sc)
+        sims = sm.simulate_holders(base, exit_result.hazards, holds, post_req, skills, sc)
         frames.append(sm.summarise(skills, holds, sims, demand, base, sc.name, config.FORECAST_FIRST_YEAR))
     summary = pd.concat(frames, ignore_index=True)
     summary.to_csv(config.OUTPUT_DIR / "skill_forecast.csv", index=False)

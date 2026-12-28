@@ -18,19 +18,19 @@
       "coverage_80": 0.3076923076923077,
       "actual_total": 540.0,
       "forecast_total": 614.0
+    },
+    {
+      "model": "rule_extended",
+      "skills": 26.0,
+      "mae": 2.6153846153846154,
+      "bias": 2.6153846153846154,
+      "coverage_80": 0.3076923076923077,
+      "actual_total": 540.0,
+      "forecast_total": 608.0
     }
   ],
   "high_risk_skills": [
-    "IT_NETWORK",
-    "STRUCTURAL_REVIEW",
-    "BUILDING_LAW",
-    "REG_LAW",
-    "POLICE_ORDER_LAW",
-    "LEADERSHIP",
-    "ADMIN_OFFENCES",
-    "PAYROLL_TVOD",
-    "SOCIAL_LAW_SGB12",
     "PUBLIC_PROCUREMENT"
   ],
-  "runtime_s": 4.3
+  "runtime_s": 5.0
 }

@@ -74,10 +74,10 @@ def mean_ci(x: pd.Series, level: float = 0.95) -> tuple[float, float, float]:
 def answer_key() -> list[dict]:
     """Expected answers for the six test tasks, computed from the current pipeline outputs."""
     out = ROOT / "outputs"
-    e = pd.read_csv(out / "exit_forecast.csv")
-    ml = e[(e["method"] == "ml") & (e["org_unit"] == "all") & (e["measure"] == "headcount") & (e["year"] <= 2031)]
-    ret = ml[(ml["scenario"] == "baseline") & (ml["kind"] == "retirement")]
-    exits = ml[(ml["scenario"] == "labour_shortage") & (ml["kind"] == "all_exits")]
+    e = pd.read_csv(out / "exit_forecast_cumulative.csv")
+    ml = e[(e["org_unit"] == "all") & (e["measure"] == "headcount") & (e["until_year"] == 2031)]
+    ret = ml[(ml["scenario"] == "baseline") & (ml["kind"] == "retirement")].iloc[0]
+    exits = ml[(ml["scenario"] == "labour_shortage") & (ml["kind"] == "all_exits")].iloc[0]
     gap = pd.read_csv(out / "capacity_gap_forecast.csv", parse_dates=["month"])
     util = (gap[(gap["scenario"] == "baseline") & (gap["month"].dt.year == 2027)]
             .groupby("org_unit_id")["utilisation_p50"].median())
@@ -89,11 +89,11 @@ def answer_key() -> list[dict]:
     wl = pd.read_csv(ROOT / "reports" / "metrics" / "workload_backtest_summary.csv").set_index("model")
     return [
         {"task": 1, "page": "Übersicht / Renteneintritte",
-         "answer": f"{ret['mean'].sum():.0f} (Spanne {ret['p10'].sum():.0f}–{ret['p90'].sum():.0f})"},
+         "answer": f"{ret['mean']:.0f} (Spanne {ret['p10']:.0f}–{ret['p90']:.0f})"},
         {"task": 2, "page": "Übersicht (Amtskacheln)",
          "answer": f"Amt {util.idxmax()} ({util.max() * 100:.0f} %)"},
         {"task": 3, "page": "Seitenleiste + Übersicht",
-         "answer": f"{exits['mean'].sum():.0f} (Spanne {exits['p10'].sum():.0f}–{exits['p90'].sum():.0f})"},
+         "answer": f"{exits['mean']:.0f} (Spanne {exits['p10']:.0f}–{exits['p90']:.0f})"},
         {"task": 4, "page": "Kompetenzen",
          "answer": f"{b['holders_p50']:.0f} erwartet ({b['holders_p10']:.0f}–{b['holders_p90']:.0f}), "
                    f"{b['required_posts']:.0f} benötigt"},

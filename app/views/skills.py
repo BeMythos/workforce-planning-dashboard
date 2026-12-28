@@ -71,7 +71,8 @@ def render(C) -> None:
                                  zip(tbl["holders_p50"], tbl["holders_p10"], tbl["holders_p90"])],
         T["c_need"]: tbl["required_posts"].astype(int),
         T["c_cover"]: (tbl["coverage"] * 100).clip(upper=150),
-        T["c_short"]: tbl["p_shortage"] * 100,
+        # without a post that requires the skill there is no demand to fall short of
+        T["c_short"]: (tbl["p_shortage"] * 100).where(tbl["required_posts"] > 0),
     })
     st.dataframe(table, hide_index=True, width="stretch", height=420, column_config={
         T["c_cover"]: st.column_config.ProgressColumn(format="%.0f %%", min_value=0, max_value=150,

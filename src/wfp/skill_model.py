@@ -9,7 +9,8 @@ holders and the probability that fewer qualified staff remain than posts require
 Two replacement assumptions are reported:
 * ``no_replacement``   knowledge-loss view: how many of today's holders are still here
 * ``with_replacement`` a successor on a post that requires the skill becomes qualified after
-                       time-to-fill plus the post's onboarding period
+                       time-to-fill plus a learning period. The same holds for vacancies already
+                       open today, and staff still learning today qualify when theirs ends
 """
 
 from __future__ import annotations
@@ -18,13 +19,16 @@ import numpy as np
 import pandas as pd
 
 from . import config, data
-from .gap import time_to_fill_samples
+from .gap import month_offset, open_vacancies, simulate_vacancy_arrivals, time_to_fill_samples
 from .uncertainty import Scenario, interval, simulate_exits
 
 # A skill counts as short when qualified holders cover less than this share of the posts
 # that require it. Today most skills sit between 0.85 and 0.95 because of vacancies and
 # staff still in onboarding, so "fewer holders than posts" would flag every skill.
 SHORTAGE_COVERAGE = 0.85
+# Level 2 is reached with the end of onboarding; in the skill table nobody holds level 3 on the
+# post's own skill with less than 36 months of experience.
+LEVEL_3_MONTHS = 36
 
 
 def skill_inventory(date) -> pd.DataFrame:
@@ -53,8 +57,31 @@ def holder_matrix(base: pd.DataFrame, date) -> tuple[pd.DataFrame, np.ndarray, n
     return skills, holds, post_req
 
 
+def min_required_level(skills: pd.DataFrame) -> np.ndarray:
+    req = data.load_table("position_skill_requirements")
+    return skills["skill_id"].map(req.groupby("skill_id")["required_level"].min()).fillna(2).to_numpy()
+
+
+def learning_months(training: np.ndarray, level: int) -> np.ndarray:
+    return np.maximum(training, LEVEL_3_MONTHS) if level >= 3 else training
+
+
+def new_staff_exit_rate(max_tenure: float = 5.0) -> float:
+    """Observed annual exit probability of staff in their first years (person-year panel)."""
+    panel = data.person_year_panel()
+    return float((panel.loc[panel["tenure"] < max_tenure, "y"] != config.CLASS_STAY).mean())
+
+
+def availability(learn, exit_rate: float, time_to_fill: float):
+    """Long-run share of time a refilled post has a qualified holder (renewal argument).
+
+    Successors leave as well: each departure costs the time-to-fill plus the learning period.
+    """
+    return 1.0 / (1.0 + exit_rate * (time_to_fill + learn) / 12)
+
+
 def simulate_holders(base: pd.DataFrame, hazards: np.ndarray, holds: np.ndarray,
-                     post_req: np.ndarray, scenario: Scenario, n_sims: int = config.N_SIMULATIONS,
+                     post_req: np.ndarray, skills: pd.DataFrame, scenario: Scenario, n_sims: int = config.N_SIMULATIONS,
                      seed: int = config.SEED) -> dict[str, np.ndarray]:
     """Qualified holders per simulation, skill and year end: arrays (n_sims, n_skills, n_years)."""
     n_years = hazards.shape[1]
@@ -69,17 +96,45 @@ def simulate_holders(base: pd.DataFrame, hazards: np.ndarray, holds: np.ndarray,
         sel = org == unit
         pool = ttf[unit] if len(ttf[unit]) else np.array([6.0])
         delay[:, sel] = rng.choice(pool, size=(n_sims, sel.sum()))
-    competent_at = exit_month + delay + scenario.extra_time_to_fill_months + \
-        base["training_months"].fillna(6).to_numpy()[None, :]
+    training = base["training_months"].fillna(6).to_numpy(float)
+    arrive = exit_month + delay + scenario.extra_time_to_fill_months
     refill = (base["kw_flag"].fillna(0).to_numpy() == 0)[None, :]
 
     year_end = 12 * (np.arange(n_years) + 1)                                 # months from origin
     present = exit_month[:, :, None] >= year_end[None, None, :]              # (sims, persons, years)
-    successor = (~present) & refill[:, :, None] & (competent_at[:, :, None] <= year_end[None, None, :])
     h = holds.astype(np.int32)
     no_rep = np.einsum("kp,spy->sky", h, present.astype(np.int32))
-    succ = np.einsum("kp,spy->sky", (holds & post_req).astype(np.int32), successor.astype(np.int32))
-    return {"no_replacement": no_rep, "with_replacement": no_rep + succ}
+
+    origin = pd.Timestamp(f"{config.FORECAST_FIRST_YEAR}-01-01")
+    asg = data.load_table("assignments")
+    since = month_offset(base["employee_id"].map(
+        asg[asg["end_date"].isna()].set_index("employee_id")["start_date"]), origin)
+    vac = open_vacancies()
+    vac_arrive = simulate_vacancy_arrivals(vac, origin, n_sims, rng, scenario.extra_time_to_fill_months)
+    req = data.load_table("position_skill_requirements")
+    with_rep = no_rep.copy()
+    exit_rate = new_staff_exit_rate()
+    mean_ttf = float(np.mean(np.concatenate(list(ttf.values())))) + scenario.extra_time_to_fill_months
+    for i, (sid, level) in enumerate(zip(skills["skill_id"], min_required_level(skills))):
+        on_post = post_req[i]
+        if not on_post.any():
+            continue
+        learn = learning_months(training, level)
+        # successors of everybody whose post requires the skill
+        ok = refill & (arrive + learn[None, :] <= year_end[:, None, None])       # (years, sims, persons)
+        new = (ok & ~present.transpose(2, 0, 1))[:, :, on_post].sum(axis=2).T
+        # today's staff on such a post who have not reached the level yet
+        learner = on_post & ~holds[i]
+        ready = (since + learn)[None, None, :] <= year_end[:, None, None]
+        with_rep[:, i, :] += (ready & present.transpose(2, 0, 1))[:, :, learner].sum(axis=2).T
+        # vacancies already open at the snapshot
+        v = vac["position_id"].isin(req.loc[req["skill_id"] == sid, "position_id"]).to_numpy()
+        v_learn = learning_months(vac["training_months"].to_numpy(float), level)
+        v_ok = vac_arrive + v_learn[None, :] <= year_end[:, None, None]
+        new += v_ok[:, :, v].sum(axis=2).T
+        # some of the new holders have left again and are being replaced themselves
+        with_rep[:, i, :] += rng.binomial(new, availability(learn[on_post].mean(), exit_rate, mean_ttf))
+    return {"no_replacement": no_rep, "with_replacement": with_rep}
 
 
 def summarise(skills: pd.DataFrame, holds: np.ndarray, sims: dict, demand: pd.DataFrame,

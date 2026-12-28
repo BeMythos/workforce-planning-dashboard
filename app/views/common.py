@@ -14,14 +14,10 @@ def gap_rows(C, scen: str | None = None):
 
 
 def demand_capacity_chart(C, since: str = "2022-01-01", height: int = 420) -> None:
-    """Actual and forecast demand vs. capacity (FTE) with 80 % bands, summed over the chosen offices.
-
-    Summing office quantiles assumes perfectly correlated offices, so the band is conservative.
-    """
+    """Actual and forecast demand vs. capacity (FTE) with 80 % bands for the chosen unit."""
     T = C.T
-    rows = gap_rows(C)
-    cols = [c for c in rows.columns if c.startswith(("demand_fte", "capacity_fte"))]
-    agg = rows.groupby("month")[cols].sum().reset_index()
+    total = C.data["gap_total"]
+    agg = total[total["scenario"] == C.scen] if C.org == "all" else gap_rows(C)
     h = C.data["hist"]
     h = h[h["org_unit_id"].isin(C.offices) & (h["month"] >= since)]
     h = h.groupby("month")[["demand_fte", "effective_fte"]].sum().reset_index()

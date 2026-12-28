@@ -20,6 +20,7 @@ Best parameters: `{"logit": {"C": 1.0}, "random_forest": {"min_samples_leaf": 10
 | random_forest | 0.211 | 0.994 | 0.890 | 0.008 | 36.318 | 35.000 | 0.624 | 52.290 | 55.000 |
 | lightgbm | 0.206 | 0.994 | 0.888 | 0.008 | 34.885 | 35.000 | 0.686 | 50.346 | 55.000 |
 | rule_based | 0.717 | 0.857 | 0.722 | 0.008 | 25.000 | 35.000 | 0.500 | 0.000 | 55.000 |
+| rule_extended | 0.783 | 0.882 | 0.601 | 0.013 | 35.000 | 35.000 | 0.500 | 0.000 | 55.000 |
 
 ### 1.2 Three-year backtest from January 2023 (Monte Carlo, per office and year)
 
@@ -34,6 +35,7 @@ Best parameters: `{"logit": {"C": 1.0}, "random_forest": {"min_samples_leaf": 10
 | random_forest | other_exit | 0.926 | 0.944 | 18 | 43 | 41.013 |
 | random_forest | retirement | 0.787 | 0.944 | 18 | 35 | 37.147 |
 | rule_based | retirement | 0.611 | 0.500 | 18 | 35 | 30.000 |
+| rule_extended | retirement | 0.556 | 0.556 | 18 | 35 | 35.000 |
 
 ### 1.3 Fairness check (retirement class, threshold 0.5)
 
@@ -95,6 +97,20 @@ Other exits (threshold 0.1, production model without gender):
 | 2035 | 6.5 | 9.0 | 4.0 | 9.0 |
 | 2036 | 5.5 | 8.0 | 3.0 | 8.0 |
 
+Total 2027-2031 with the 80 % interval of the simulated totals (not the sum of yearly quantiles):
+
+| scenario | kind | mean | p10 | p50 | p90 |
+|---|---|---|---|---|---|
+| baseline | retirement | 56.5 | 53.0 | 56.0 | 60.0 |
+| baseline | other_exit | 67.5 | 58.0 | 67.0 | 77.0 |
+| baseline | all_exits | 123.9 | 114.0 | 124.0 | 133.0 |
+| early_retirement | retirement | 59.4 | 56.0 | 59.0 | 63.0 |
+| early_retirement | other_exit | 67.4 | 58.0 | 67.0 | 77.0 |
+| early_retirement | all_exits | 126.8 | 118.0 | 127.0 | 136.0 |
+| labour_shortage | retirement | 55.6 | 52.0 | 56.0 | 60.0 |
+| labour_shortage | other_exit | 84.9 | 75.0 | 85.0 | 95.0 |
+| labour_shortage | all_exits | 140.5 | 131.0 | 140.0 | 151.0 |
+
 ## 2 Workload (cases received per month)
 
 Rolling-origin backtest with origins 2021-11-01, 2022-11-01, 2023-11-01, 2024-11-01, 2025-11-01 and a 12-month
@@ -106,7 +122,7 @@ horizon, 17 case types. WAPE = sum |error| / sum actual. Chosen model (lowest WA
 |---|---|---|---|---|---|---|---|---|---|---|
 | ensemble | 0.059 | 1.090 | 0.884 | 0.434 | 0.062 | 0.903 | 0.712 | 0.462 | 0.560 | 1.000 |
 | lightgbm | 0.064 | 1.144 | 0.809 | 0.312 | 0.065 | 0.875 | 0.588 | 0.330 | 0.423 | 1.000 |
-| prophet | 0.100 | 2.434 | 0.612 | 0.457 | 0.091 | 0.719 | 0.417 | 0.527 | 0.466 | 0.868 |
+| prophet | 0.100 | 2.434 | 0.614 | 0.459 | 0.091 | 0.722 | 0.417 | 0.527 | 0.466 | 0.868 |
 | sarima | 0.065 | 1.172 | 0.859 | 0.557 | 0.065 | 0.911 | 0.627 | 0.571 | 0.598 | 0.989 |
 | seasonal_naive | 0.077 | 1.390 | 0.776 | 0.456 | 0.078 | 0.892 | 0.538 | 0.308 | 0.392 | 0.989 |
 
@@ -126,30 +142,30 @@ Overload = demand FTE / effective FTE > 1.0.
 
 | scenario | org_unit_id | mean_utilisation | months_p_overload_over_50 | max_gap_fte_p50 |
 |---|---|---|---|---|
-| baseline | 10 | 1.17 | 24 | 20.69 |
-| baseline | 32 | 1.09 | 18 | 20.67 |
-| baseline | 33 | 0.87 | 0 | -3.08 |
-| baseline | 34 | 1.37 | 24 | 32.53 |
-| baseline | 50 | 1.36 | 24 | 41.19 |
-| baseline | 63 | 0.86 | 1 | 0.14 |
-| demand_surge | 10 | 1.34 | 24 | 31.90 |
-| demand_surge | 32 | 1.25 | 24 | 35.37 |
-| demand_surge | 33 | 1.00 | 14 | 4.42 |
-| demand_surge | 34 | 1.58 | 24 | 45.50 |
-| demand_surge | 50 | 1.56 | 24 | 59.38 |
-| demand_surge | 63 | 0.98 | 13 | 6.44 |
-| early_retirement | 10 | 1.17 | 24 | 20.71 |
-| early_retirement | 32 | 1.09 | 18 | 20.87 |
-| early_retirement | 33 | 0.87 | 0 | -2.71 |
-| early_retirement | 34 | 1.37 | 24 | 32.61 |
-| early_retirement | 50 | 1.36 | 24 | 41.59 |
-| early_retirement | 63 | 0.86 | 1 | 0.29 |
-| labour_shortage | 10 | 1.19 | 24 | 21.72 |
-| labour_shortage | 32 | 1.11 | 19 | 23.03 |
-| labour_shortage | 33 | 0.88 | 0 | -1.66 |
-| labour_shortage | 34 | 1.41 | 24 | 34.36 |
-| labour_shortage | 50 | 1.39 | 24 | 42.92 |
-| labour_shortage | 63 | 0.87 | 2 | 1.47 |
+| baseline | 10 | 1.05 | 19 | 14.19 |
+| baseline | 32 | 0.99 | 10 | 9.74 |
+| baseline | 33 | 0.79 | 0 | -9.68 |
+| baseline | 34 | 1.34 | 24 | 31.17 |
+| baseline | 50 | 1.32 | 24 | 38.01 |
+| baseline | 63 | 0.80 | 0 | -3.94 |
+| demand_surge | 10 | 1.20 | 24 | 25.06 |
+| demand_surge | 32 | 1.13 | 21 | 24.57 |
+| demand_surge | 33 | 0.90 | 0 | -2.23 |
+| demand_surge | 34 | 1.54 | 24 | 44.16 |
+| demand_surge | 50 | 1.52 | 24 | 56.15 |
+| demand_surge | 63 | 0.91 | 3 | 2.21 |
+| early_retirement | 10 | 1.05 | 20 | 14.19 |
+| early_retirement | 32 | 0.99 | 10 | 9.88 |
+| early_retirement | 33 | 0.79 | 0 | -9.57 |
+| early_retirement | 34 | 1.34 | 24 | 31.11 |
+| early_retirement | 50 | 1.32 | 24 | 38.41 |
+| early_retirement | 63 | 0.80 | 0 | -3.93 |
+| labour_shortage | 10 | 1.08 | 23 | 15.52 |
+| labour_shortage | 32 | 1.02 | 13 | 13.01 |
+| labour_shortage | 33 | 0.81 | 0 | -8.02 |
+| labour_shortage | 34 | 1.37 | 24 | 32.93 |
+| labour_shortage | 50 | 1.36 | 24 | 40.39 |
+| labour_shortage | 63 | 0.82 | 0 | -2.17 |
 
 ## 4 Skills
 
@@ -159,29 +175,30 @@ Backtest: qualified holders on 1 January 2023 still employed on 1 January 2026.
 |---|---|---|---|---|---|---|
 | random_forest | 26.000 | 1.092 | -0.097 | 0.885 | 540.000 | 537.490 |
 | rule_based | 26.000 | 2.846 | 2.846 | 0.308 | 540.000 | 614.000 |
+| rule_extended | 26.000 | 2.615 | 2.615 | 0.308 | 540.000 | 608.000 |
 
 Risk ranking for end of 2031 (baseline scenario):
 
 | code | is_critical | required_posts | current_holders | holders_55_plus | p_shortage | expected_holders_with_replacement | knowledge_loss_share | risk_level |
 |---|---|---|---|---|---|---|---|---|
-| IT_NETWORK | 0 | 28 | 23 | 2 | 1.000 | 21.620 | 0.242 | high |
-| STRUCTURAL_REVIEW | 1 | 3 | 2 | 0 | 1.000 | 1.740 | 0.205 | high |
-| BUILDING_LAW | 0 | 38 | 34 | 10 | 0.939 | 30.130 | 0.334 | high |
-| REG_LAW | 0 | 66 | 58 | 22 | 0.927 | 53.980 | 0.303 | high |
-| POLICE_ORDER_LAW | 0 | 60 | 54 | 20 | 0.740 | 49.310 | 0.309 | high |
-| LEADERSHIP | 0 | 24 | 21 | 11 | 0.696 | 19.960 | 0.423 | high |
-| ADMIN_OFFENCES | 0 | 42 | 38 | 15 | 0.652 | 34.870 | 0.235 | high |
-| PAYROLL_TVOD | 0 | 26 | 24 | 9 | 0.649 | 21.910 | 0.244 | high |
-| SOCIAL_LAW_SGB12 | 0 | 55 | 50 | 17 | 0.544 | 46.160 | 0.344 | high |
-| DEESCALATION | 0 | 40 | 37 | 14 | 0.462 | 33.550 | 0.308 | medium |
-| NATIONALITY_LAW | 1 | 10 | 9 | 2 | 0.453 | 8.450 | 0.303 | medium |
-| RESIDENCE_LAW | 0 | 45 | 43 | 7 | 0.266 | 39.500 | 0.278 | medium |
-| TRADE_LAW | 0 | 16 | 15 | 5 | 0.261 | 14.010 | 0.284 | medium |
-| CIVIL_STATUS | 1 | 6 | 7 | 3 | 0.212 | 5.810 | 0.234 | medium |
-| E_FILE | 0 | 7 | 6 | 0 | 0.144 | 5.850 | 0.117 | low |
-| PROJECT_MGMT | 0 | 7 | 6 | 0 | 0.144 | 5.850 | 0.117 | low |
-| ASYLUM_BENEFITS_LAW | 0 | 8 | 10 | 3 | 0.015 | 8.850 | 0.251 | low |
-| HOUSING_BENEFIT_LAW | 0 | 20 | 22 | 3 | 0.002 | 20.530 | 0.177 | low |
+| BUILDING_LAW | 0 | 38 | 34 | 10 | 0.232 | 33.850 | 0.334 | medium |
+| NATIONALITY_LAW | 1 | 10 | 9 | 2 | 0.201 | 9.130 | 0.303 | medium |
+| STRUCTURAL_REVIEW | 1 | 3 | 2 | 0 | 0.190 | 3.200 | 0.205 | low |
+| LEADERSHIP | 0 | 24 | 21 | 11 | 0.158 | 21.760 | 0.423 | medium |
+| E_FILE | 0 | 7 | 6 | 0 | 0.154 | 6.250 | 0.117 | low |
+| RESIDENCE_LAW | 0 | 45 | 43 | 7 | 0.073 | 41.330 | 0.278 | low |
+| IT_NETWORK | 0 | 28 | 23 | 2 | 0.061 | 25.760 | 0.242 | low |
+| CIVIL_STATUS | 1 | 6 | 7 | 3 | 0.059 | 6.650 | 0.234 | low |
+| REG_LAW | 0 | 66 | 58 | 22 | 0.043 | 60.280 | 0.303 | low |
+| SOCIAL_LAW_SGB12 | 0 | 55 | 50 | 17 | 0.040 | 50.240 | 0.344 | low |
+| PROJECT_MGMT | 0 | 7 | 6 | 0 | 0.033 | 6.690 | 0.117 | low |
+| ASYLUM_BENEFITS_LAW | 0 | 8 | 10 | 3 | 0.023 | 8.700 | 0.251 | low |
+| PAYROLL_TVOD | 0 | 26 | 24 | 9 | 0.022 | 25.890 | 0.244 | low |
+| ADMIN_OFFENCES | 0 | 42 | 38 | 15 | 0.009 | 39.900 | 0.235 | low |
+| TRADE_LAW | 0 | 16 | 15 | 5 | 0.005 | 17.260 | 0.284 | low |
+| HOUSING_BENEFIT_LAW | 0 | 20 | 22 | 3 | 0.005 | 20.260 | 0.177 | low |
+| DEESCALATION | 0 | 40 | 37 | 14 | 0.003 | 39.150 | 0.308 | low |
+| POLICE_ORDER_LAW | 0 | 60 | 54 | 20 | 0.001 | 58.150 | 0.309 | low |
 | PUBLIC_PROCUREMENT | 1 | 0 | 3 | 3 | 0.000 | 0.400 | 0.867 | high |
 | SAP_HCM | 1 | 0 | 2 | 2 | 0.000 | 1.110 | 0.445 | medium |
 | SPECIALIST_SOFTWARE | 1 | 0 | 4 | 3 | 0.000 | 2.490 | 0.377 | medium |

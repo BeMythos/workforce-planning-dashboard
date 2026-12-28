@@ -151,7 +151,7 @@ def run(exit_result) -> dict:
     chosen = summary.sort_values("wape")["model"].iloc[0]
     _log(f"backtest summary:\n{summary.round(3).to_string()}\nchosen: {chosen}")
 
-    plots.grouped_bars(summary.set_index("model").loc[["seasonal_naive", "sarima", "prophet", "lightgbm"], ["wape", "coverage_80"]].T
+    plots.grouped_bars(summary.set_index("model").loc[["seasonal_naive", "sarima", "prophet", "lightgbm", "ensemble"], ["wape", "coverage_80"]].T
                        .rename(index={"wape": "WAPE", "coverage_80": "80 % interval coverage"}),
                        "workload_model_comparison", "Case volume forecasts, rolling-origin backtest",
                        "Value")
@@ -177,12 +177,13 @@ def run(exit_result) -> dict:
 
     # 3. staffing gap per scenario
     months = pd.DatetimeIndex(sorted(office_fc["month"].unique()))
-    start = hist[hist["month"] == hist["month"].max()].set_index("org_unit_id")["effective_fte"].to_dict()
-    gaps = []
+    gaps, totals = [], []
     for sc in SCENARIOS:
-        cap = gap.simulate_capacity(exit_result.base, exit_result.hazards, start, months, sc)
+        cap = gap.simulate_capacity(exit_result.base, exit_result.hazards, months, sc)
         dem = gap.demand_samples(office_fc, n_sims=1000, scenario=sc)
         gaps.append(gap.gap_table(cap, dem, months, sc.name))
+        totals.append(gap.gap_table(gap.add_total(cap), gap.add_total(dem), months, sc.name, ("all",)))
+    pd.concat(totals, ignore_index=True).to_csv(config.OUTPUT_DIR / "capacity_gap_total.csv", index=False)
     gap_df = pd.concat(gaps, ignore_index=True)
     gap_df.to_csv(config.OUTPUT_DIR / "capacity_gap_forecast.csv", index=False)
     _plot_gap(gap_df, hist)

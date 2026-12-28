@@ -21,9 +21,11 @@ Check each reference before citing; page numbers and editions to be completed wh
 - Taylor, S. J., & Letham, B. (2018). Forecasting at scale. *The American Statistician*, 72(1), 37-45.
 - Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer.
 - Yeung, K. (2018). Algorithmic regulation: A critical interrogation. *Regulation & Governance*, 12(4), 505-523.
+- Vogl, T. M., Seidelin, C., Ganesh, B., & Bright, J. (2020). Smart technology and the emergence of algorithmic bureaucracy: Artificial intelligence in UK local authorities. *Public Administration Review*, 80(6), 946-961. (Coins "algorithmic bureaucracy"; Yeung 2018 writes about "algorithmic regulation".)
+- Margetts, H., & Dunleavy, P. (2013). The second wave of digital-era governance: A quasi-paradigm for government on the Web. *Philosophical Transactions of the Royal Society A*, 371(1987), 20120382.
 - Zhao, Y., Hryniewicki, M. K., Cheng, F., Fu, B., & Zhu, X. (2018). Employee turnover prediction with machine learning: A reliable approach. *Intelligent Systems Conference (IntelliSys)*, 737-758.
 - OECD (2021). *Public Employment and Management 2021: The Future of the Public Service*. OECD Publishing.
-- Regulation (EU) 2024/1689 (AI Act), Annex III point 4; Regulation (EU) 2016/679 (GDPR), Art. 13, 14, 22.
+- Regulation (EU) 2024/1689 (AI Act), Art. 6(3) and Annex III point 4, as amended by Regulation (EU) 2026/1744 (application of Annex III duties from 2 December 2027); LPVG NRW section 72(3); Regulation (EU) 2016/679 (GDPR), Art. 13, 14, 22.
 - Bangor, A., Kortum, P., & Miller, J. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies*, 4(3), 114-123.
 - Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In P. W. Jordan et al. (Eds.), *Usability Evaluation in Industry* (pp. 189-194). Taylor & Francis.
 - Few, S. (2006). *Information Dashboard Design*. O'Reilly.

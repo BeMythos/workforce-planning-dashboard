@@ -50,7 +50,7 @@
       "other_exit_roc_auc": 0.6238171185539606,
       "other_exit_pr_auc": 0.06264516931624003,
       "other_exit_brier": 0.042591659449652014,
-      "other_exit_expected": 52.290159005869164
+      "other_exit_expected": 52.29015900586916
     },
     {
       "model": "lightgbm",
@@ -78,6 +78,22 @@
       "retirement_pr_auc": 0.7222729347329987,
       "retirement_brier": 0.007987220447284345,
       "retirement_expected": 25.0,
+      "other_exit_events": 55.0,
+      "other_exit_roc_auc": 0.5,
+      "other_exit_pr_auc": 0.0439297124600639,
+      "other_exit_brier": 0.0439297124600639,
+      "other_exit_expected": 0.0
+    },
+    {
+      "model": "rule_extended",
+      "n": 1252.0,
+      "log_loss": 0.7834674517695395,
+      "brier_multiclass": 0.1134185303514377,
+      "retirement_events": 35.0,
+      "retirement_roc_auc": 0.8824275149665453,
+      "retirement_pr_auc": 0.601491817174154,
+      "retirement_brier": 0.012779552715654952,
+      "retirement_expected": 35.0,
       "other_exit_events": 55.0,
       "other_exit_roc_auc": 0.5,
       "other_exit_pr_auc": 0.0439297124600639,
@@ -163,6 +179,15 @@
       "cells": 18,
       "actual_total": 35,
       "forecast_total": 30.0
+    },
+    {
+      "model": "rule_extended",
+      "kind": "retirement",
+      "mae_per_unit_year": 0.5555555555555556,
+      "coverage_80": 0.5555555555555556,
+      "cells": 18,
+      "actual_total": 35,
+      "forecast_total": 35.0
     }
   ],
   "shap_top": [
@@ -209,5 +234,5 @@
   ],
   "n_train": 4236,
   "n_test": 1252,
-  "runtime_s": 128.8
+  "runtime_s": 120.8
 }

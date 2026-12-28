@@ -62,6 +62,10 @@ def write_results() -> None:
     ret_tbl = ret.pivot_table(index="year", columns="method", values="mean").reset_index()
     ret_tbl = ret_tbl.merge(ret[ret["method"] == "ml"][["year", "p10", "p90"]], on="year")
 
+    cum = pd.read_csv(config.OUTPUT_DIR / "exit_forecast_cumulative.csv")
+    cum_tbl = cum[(cum["org_unit"] == "all") & (cum["measure"] == "headcount") & (cum["until_year"] == 2031)][
+        ["scenario", "kind", "mean", "p10", "p50", "p90"]]
+
     text = f"""# Results (generated)
 
 This file is written by `python -m wfp.pipeline`. Do not edit by hand; numbers change when
@@ -101,6 +105,10 @@ Other exits (threshold 0.1, production model without gender):
 ### 1.5 Retirement forecast, all offices (headcount)
 
 {_md(ret_tbl, '.1f')}
+
+Total 2027-2031 with the 80 % interval of the simulated totals (not the sum of yearly quantiles):
+
+{_md(cum_tbl, '.1f')}
 
 ## 2 Workload (cases received per month)
 

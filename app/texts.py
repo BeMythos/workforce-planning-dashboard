@@ -16,13 +16,14 @@ TEXT = {
                  "labour_shortage": "Fachkräftemangel", "demand_surge": "Nachfrageschub"},
         "scen_help": {
             "baseline": "Die bisherige Entwicklung setzt sich fort.",
-            "early_retirement": "25 % mehr Beschäftigte gehen früher in Rente.",
+            "early_retirement": "Die Wahrscheinlichkeit, in Rente zu gehen, ist in jedem Jahr 25 % höher.",
             "labour_shortage": "30 % mehr Kündigungen und Wechsel, Stellen sind 4 Monate länger unbesetzt.",
             "demand_surge": "15 % mehr Fälle in allen Ämtern."},
         "help_title": "So lesen Sie das Dashboard",
         "help_body": (
             "**Spanne / 80-%-Intervall:** Mit 80 % Wahrscheinlichkeit liegt der echte Wert in diesem "
-            "Bereich. Die Linie oder Zahl in der Mitte ist der wahrscheinlichste Wert.\n\n"
+            "Bereich. Voraussetzung: Die Zusammenhänge der letzten Jahre gelten weiter. Die Linie oder Zahl in der "
+            "Mitte ist der erwartete (mittlere) Wert.\n\n"
             "**VZÄ:** Vollzeitäquivalente. Zwei Halbtagskräfte sind 1 VZÄ.\n\n"
             "**Auslastung:** Personalbedarf aus den Fallzahlen geteilt durch die verfügbare Kapazität. "
             "Über 100 % heißt: mehr Arbeit als Personal.\n\n"
@@ -44,7 +45,7 @@ TEXT = {
         "ins_load": "Arbeitslast", "ins_load_body": "{offices}: In den nächsten 24 Monaten voraussichtlich "
                     "mehr Arbeit als Personal.",
         "ins_load_none": "Kein Amt ist in den nächsten 24 Monaten voraussichtlich überlastet.",
-        "ins_skill": "Kompetenzen", "ins_skill_body": "Höchstes Engpassrisiko bis 2031: {skills}.",
+        "ins_skill": "Kompetenzen", "ins_skill_body": "Höchstes Risiko bis 2031: {skills}.",
         "ov_chart": "Personalbedarf und Kapazität", "fte": "VZÄ",
         "demand_hist": "Bedarf (Ist)", "cap_hist": "Kapazität (Ist)",
         "demand_fc": "Bedarf (Prognose)", "cap_fc": "Kapazität (Prognose)", "interval": "80-%-Spanne",
@@ -55,12 +56,12 @@ TEXT = {
         "st": {"crit": "kritisch", "warn": "beobachten", "ok": "stabil"},
         "o_util": "Auslastung 2027", "o_ret": "Renten bis 2031", "o_months": "Monate mit Risiko",
         "o_gap": "Fehlende VZÄ (Ø)",
-        "ret_guide": "Wie viele Beschäftigte gehen wann? Die Balken zeigen den wahrscheinlichsten Wert, "
+        "ret_guide": "Wie viele Beschäftigte gehen wann? Die Balken zeigen den erwarteten Wert, "
                      "die Striche die Spanne. Die graue Linie zeigt das klassische Verfahren zum Vergleich.",
         "kind": "Art des Abgangs",
         "kinds": {"retirement": "Renteneintritte", "other_exit": "Sonstige Abgänge", "all_exits": "Alle Abgänge"},
         "unit": "Einheit", "units": {"headcount": "Personen", "fte": "VZÄ"},
-        "ret_chart": "Abgänge je Jahr", "ml": "KI-Prognose (wahrscheinlichster Wert)",
+        "ret_chart": "Abgänge je Jahr", "ml": "KI-Prognose (erwarteter Wert)",
         "rule": "Klassisch: Rente mit Regelaltersgrenze",
         "ret_note": "KI-Modell: Random Forest, gelernt aus den Personaldaten 2012–2025. Die Spanne stammt "
                     "aus 2.000 simulierten Verläufen. Das klassische Verfahren kennt keine Frührente und "
@@ -68,8 +69,9 @@ TEXT = {
         "age": "Altersstruktur heute", "persons": "Personen",
         "age_note": "Orange: 55 Jahre und älter. Gruppen unter 5 Personen werden nicht gezeigt.",
         "key": "Schlüssel- und Führungsstellen", "key_guide":
-            "Für diese Stellen lohnt sich frühe Nachfolgeplanung. Gezeigt wird nur die Stelle mit einer "
-            "Risikostufe, keine Person und keine Wahrscheinlichkeit für Einzelne.",
+            "Für diese Stellen lohnt sich frühe Nachfolgeplanung. Gezeigt wird eine "
+            "Risikostufe je Stelle. Weil jede dieser Stellen nur eine Person innehat, ist der Bezug zu ihr "
+            "herstellbar: Diese Tabelle gehört nur in die Hände der Personalplanung.",
         "c_post": "Stelle", "c_title": "Bezeichnung", "c_office": "Amt", "c_ret": "Rentenrisiko (5 Jahre)",
         "c_exit": "Abgangsrisiko (5 Jahre)", "c_from": "Wahrscheinlich ab", "c_action": "Empfehlung",
         "risk": {"high": "hoch", "medium": "mittel", "low": "niedrig"},
@@ -98,8 +100,8 @@ TEXT = {
         "c_skill": "Kompetenz", "c_today": "Heute", "c_exp": "Erwartet", "c_need": "Benötigt (Stellen)",
         "c_cover": "Deckung", "c_short": "Engpass-Wahrscheinlichkeit", "c_risk": "Risiko",
         "critical": "kritisch", "sk_note": "Qualifiziert = erreicht die verlangte Stufe. Engpass = weniger "
-                    "als 85 % der Stellen mit dieser Anforderung sind besetzt. Neue Beschäftigte gelten nach "
-                    "Besetzungsdauer und Einarbeitung als qualifiziert.",
+                    "als 85 % der Stellen mit dieser Anforderung sind besetzt. Offene und frei werdende Stellen "
+                    "zählen wieder, sobald sie besetzt sind und die Einarbeitung abgeschlossen ist.",
         "sk_detail": "Verlauf einer Kompetenz", "sk_pick": "Kompetenz auswählen",
         "need": "Benötigt",
         "sc_guide": "Wie robust ist die Planung? Hier stehen alle Szenarien nebeneinander.",
@@ -120,14 +122,16 @@ TEXT = {
                      "Wahrscheinlichkeit eines Renteneintritts. Entscheidend sind Alter und Rentenregeln.",
         "ethics": "Ethik und Vertrauen",
         "ethics_items": [
-            ("Keine Prognosen über einzelne Personen", "Gezeigt werden Ämter, Jahre und Kompetenzen. "
-             "Schlüsselstellen bekommen nur eine Risikostufe pro Stelle."),
+            ("Sparsamer Umgang mit Personenbezug", "Das Modell schätzt intern Risiken je Person, gezeigt werden "
+             "aber nur Summen. Ausnahme sind Schlüsselstellen: Ihre Risikostufe ist personenbeziehbar und "
+             "braucht beschränkten Zugriff."),
             ("Menschen entscheiden", "Das Dashboard gibt Hinweise. Entscheidungen treffen Personalamt und "
              "Amtsleitungen (DSGVO Art. 22)."),
             ("Transparenz", "Annahmen, Datenstand, Unsicherheit und Genauigkeit stehen bei jedem Ergebnis."),
             ("Fairness", "Das Geschlecht ist kein Modellmerkmal; die Ergebnisse werden je Gruppe geprüft."),
             ("Mitbestimmung", "Einführung nur mit Dienstvereinbarung und Personalrat (LPVG NRW) und nach "
-             "Prüfung gemäß EU-KI-Verordnung."),
+             "Prüfung gemäß EU-KI-Verordnung. Deren Pflichten für Hochrisiko-Systeme im Personalbereich "
+             "gelten ab 2. Dezember 2027."),
         ],
         "us_intro": "Dieser Bereich ist für den Usability-Test. Bitte bearbeiten Sie die Aufgaben der Reihe "
                     "nach im Dashboard und füllen Sie danach den Fragebogen aus. Es gibt keine falschen "
@@ -181,13 +185,13 @@ TEXT = {
                  "labour_shortage": "Labour shortage", "demand_surge": "Demand surge"},
         "scen_help": {
             "baseline": "Current trends continue.",
-            "early_retirement": "25 % more employees retire early.",
+            "early_retirement": "The probability of retiring is 25 % higher in every year.",
             "labour_shortage": "30 % more resignations and transfers; posts stay vacant 4 months longer.",
             "demand_surge": "15 % more cases in all offices."},
         "help_title": "How to read the dashboard",
         "help_body": (
-            "**Range / 80 % interval:** with 80 % probability the true value lies in this range. The line "
-            "or number in the middle is the most likely value.\n\n"
+            "**Range / 80 % interval:** with 80 % probability the true value lies in this range. This assumes "
+            "that past patterns continue. The line or number in the middle is the expected (average) value.\n\n"
             "**FTE:** full-time equivalents. Two half-time staff are 1 FTE.\n\n"
             "**Utilisation:** staffing demand from case volumes divided by available capacity. Above 100 % "
             "means more work than staff.\n\n"
@@ -207,7 +211,7 @@ TEXT = {
                    "would expect only {rule} instead of {ml} for 2027–2029.",
         "ins_load": "Workload", "ins_load_body": "{offices}: likely more work than staff in the next 24 months.",
         "ins_load_none": "No office is likely to be overloaded in the next 24 months.",
-        "ins_skill": "Skills", "ins_skill_body": "Highest shortage risk by 2031: {skills}.",
+        "ins_skill": "Skills", "ins_skill_body": "Highest risk by 2031: {skills}.",
         "ov_chart": "Staffing demand and capacity", "fte": "FTE",
         "demand_hist": "Demand (actual)", "cap_hist": "Capacity (actual)",
         "demand_fc": "Demand (forecast)", "cap_fc": "Capacity (forecast)", "interval": "80 % range",
@@ -217,20 +221,21 @@ TEXT = {
         "st": {"crit": "critical", "warn": "watch", "ok": "stable"},
         "o_util": "Utilisation 2027", "o_ret": "Retirements to 2031", "o_months": "Months at risk",
         "o_gap": "Missing FTE (avg.)",
-        "ret_guide": "How many employees leave, and when? Bars show the most likely value, whiskers the "
+        "ret_guide": "How many employees leave, and when? Bars show the expected value, whiskers the "
                      "range. The grey line shows the classic method for comparison.",
         "kind": "Type of exit",
         "kinds": {"retirement": "Retirements", "other_exit": "Other exits", "all_exits": "All exits"},
         "unit": "Unit", "units": {"headcount": "Persons", "fte": "FTE"},
-        "ret_chart": "Exits per year", "ml": "AI forecast (most likely value)",
+        "ret_chart": "Exits per year", "ml": "AI forecast (expected value)",
         "rule": "Classic: retirement at statutory age",
         "ret_note": "AI model: Random Forest trained on HR data 2012–2025. The range comes from 2,000 "
                     "simulated paths. The classic method knows neither early retirement nor uncertainty.",
         "age": "Age structure today", "persons": "Persons",
         "age_note": "Orange: 55 and older. Groups with fewer than 5 people are not shown.",
         "key": "Key and leadership posts", "key_guide":
-            "Early succession planning pays off for these posts. Only the post and a risk band are shown, "
-            "no person and no individual probability.",
+            "Early succession planning pays off for these posts. The table shows a risk band per post. "
+            "Each of these posts is held by one person, who can therefore be identified: access should be "
+            "limited to HR planning.",
         "c_post": "Post", "c_title": "Title", "c_office": "Office", "c_ret": "Retirement risk (5 years)",
         "c_exit": "Exit risk (5 years)", "c_from": "Likely from", "c_action": "Recommendation",
         "risk": {"high": "high", "medium": "medium", "low": "low"},
@@ -257,8 +262,8 @@ TEXT = {
         "c_skill": "Skill", "c_today": "Today", "c_exp": "Expected", "c_need": "Required (posts)",
         "c_cover": "Coverage", "c_short": "Shortage probability", "c_risk": "Risk",
         "critical": "critical", "sk_note": "Qualified = reaches the required level. Shortage = fewer than "
-                    "85 % of posts requiring the skill are covered. New staff count as qualified after "
-                    "time-to-fill and onboarding.",
+                    "85 % of posts requiring the skill are covered. Open and vacated posts count again once "
+                    "they are filled and onboarding is complete.",
         "sk_detail": "Trend for one skill", "sk_pick": "Choose a skill", "need": "Required",
         "sc_guide": "How robust is the plan? All scenarios side by side.",
         "sc_table": "Scenarios compared", "sc_gap": "Missing FTE across all offices",
@@ -278,13 +283,15 @@ TEXT = {
                      "retirement. Age and pension rules dominate.",
         "ethics": "Ethics and trust",
         "ethics_items": [
-            ("No forecasts about individuals", "The dashboard shows offices, years and skills. Key posts only "
-             "get one risk band per post."),
+            ("Minimal use of personal data", "Internally the model estimates risks per person, but only totals are "
+             "shown. Key posts are the exception: their risk band can be linked to one person and needs "
+             "restricted access."),
             ("Humans decide", "The dashboard gives signals. HR and office heads decide (GDPR Art. 22)."),
             ("Transparency", "Assumptions, data date, uncertainty and accuracy are shown with every result."),
             ("Fairness", "Gender is not a model feature; results are checked per group."),
             ("Co-determination", "Introduction only with a service agreement and the staff council "
-             "(LPVG NRW), after assessment under the EU AI Act."),
+             "(LPVG NRW), after assessment under the EU AI Act. Its duties for high-risk HR systems apply "
+             "from 2 December 2027."),
         ],
         "us_intro": "This section is for the usability test. Please work through the tasks in order using "
                     "the dashboard, then fill in the questionnaire. There are no wrong answers: we test the "
@@ -371,7 +378,8 @@ TEXT["de"].update({
     "sk_chart": "Qualifizierte Beschäftigte je Kompetenz",
     "c_cover_help": "Erwartete qualifizierte Beschäftigte geteilt durch die Stellen, die die Kompetenz verlangen.",
     "c_short_help": "Wahrscheinlichkeit, dass weniger als 85 % der Stellen abgedeckt sind.",
-    "sk_star": "★ = als kritisch eingestufte Kompetenz. Das Risiko bezieht sich auf das Jahr 2031.",
+    "sk_star": "★ = als kritisch eingestufte Kompetenz. Das Risiko bezieht sich auf das Jahr 2031. Verlangt keine "
+               "Stelle die Kompetenz, zählt allein der Wissensverlust.",
     "sc_gap_y": "Fehlende VZÄ (über 0 = Personal fehlt)",
     "sc_gap_note": "Werte über der Nulllinie: Der Bedarf übersteigt die Kapazität. Werte darunter: Reserve. "
                    "Das gewählte Szenario ist hervorgehoben.",
@@ -387,10 +395,12 @@ TEXT["de"].update({
     "md_k_cov": "Treffer in der 80-%-Spanne (Abgänge)",
     "md_k_cov_sub": "Amt-Jahre im Rückblick-Test; Ziel etwa 80 %",
     "md_compare": "KI-Modelle im Vergleich zum klassischen Verfahren",
-    "md_models": {"rule_based": "Klassisch (Regelaltersgrenze)", "logit": "Logistische Regression",
+    "md_models": {"rule_based": "Klassisch (Regelaltersgrenze)",
+                  "rule_extended": "Erweiterte Regel (mit 45-Jahre-Rente)", "logit": "Logistische Regression",
                   "lightgbm": "LightGBM", "random_forest": "Random Forest (gewählt)"},
     "md_compare_note": "PR-AUC für Renteneintritte im Testzeitraum 2023–2025. Höher ist besser. Gewählt wurde "
-                       "das Modell mit dem kleinsten Fehler in der Kreuzvalidierung 2017–2022.",
+                       "das Modell mit dem kleinsten Fehler in der Kreuzvalidierung 2017–2022. Bei nur 35 "
+                       "Renteneintritten ist der Unterschied zwischen Random Forest und LightGBM Zufall.",
     "md_card": [
         ("Abgänge", "Random Forest (500 Bäume) auf 5.488 Personenjahren 2012–2025; PR-AUC {rf_pr}"),
         ("Arbeitslast", "Ensemble aus SARIMA und LightGBM mit kalibrierten Spannen; Fehler {wape}"),
@@ -429,7 +439,8 @@ TEXT["en"].update({
     "sk_chart": "Qualified employees per skill",
     "c_cover_help": "Expected qualified employees divided by the posts that require the skill.",
     "c_short_help": "Probability that fewer than 85 % of posts are covered.",
-    "sk_star": "★ = skill rated critical. The risk refers to 2031.",
+    "sk_star": "★ = skill rated critical. The risk refers to 2031. If no post requires the skill, only the "
+               "knowledge loss counts.",
     "sc_gap_y": "Missing FTE (above 0 = staff missing)",
     "sc_gap_note": "Values above zero: demand exceeds capacity. Below zero: reserve. The selected scenario is "
                    "highlighted.",
@@ -445,10 +456,12 @@ TEXT["en"].update({
     "md_k_cov": "Hits inside the 80 % range (exits)",
     "md_k_cov_sub": "Office-years in the backtest; target about 80 %",
     "md_compare": "AI models compared with the classic method",
-    "md_models": {"rule_based": "Classic (statutory age)", "logit": "Logistic regression",
+    "md_models": {"rule_based": "Classic (statutory age)",
+                  "rule_extended": "Extended rule (with 45-year pension)", "logit": "Logistic regression",
                   "lightgbm": "LightGBM", "random_forest": "Random Forest (chosen)"},
     "md_compare_note": "PR-AUC for retirements in the test period 2023–2025. Higher is better. The model with "
-                       "the lowest cross-validation error 2017–2022 was chosen.",
+                       "the lowest cross-validation error 2017–2022 was chosen. With only 35 retirements the "
+                       "difference between Random Forest and LightGBM is chance.",
     "md_card": [
         ("Exits", "Random Forest (500 trees) on 5,488 person-years 2012–2025; PR-AUC {rf_pr}"),
         ("Workload", "Ensemble of SARIMA and LightGBM with calibrated ranges; error {wape}"),

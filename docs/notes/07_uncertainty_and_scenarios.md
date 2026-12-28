@@ -23,6 +23,10 @@ series are not exchangeable, so the guarantee is only approximate; the backtest 
 - Case volumes: ensemble 88 %, LightGBM 81 %, SARIMA 86 %, Prophet 61 %.
 - Skill holders after 3 years: 88 %.
 
+- Multi-year totals (e.g. 2027-2031) use the quantiles of the simulated totals. Adding up yearly
+  P10/P90 values, as an earlier version did, gives 40-74 instead of 53-60 retirements.
+- The 53-60 interval contained 78 % of the generator's simulated futures, all exits 90 %.
+
 ## What is *not* captured
 
 - Model (epistemic) uncertainty of the exit classifier: the Monte Carlo uses one fitted
@@ -38,5 +42,5 @@ series are not exchangeable, so the guarantee is only approximate; the backtest 
 | Labour shortage | other exits x 1.3, time-to-fill + 4 months | exits, gap, skills |
 | Demand surge | case volumes x 1.15 | gap |
 
-The multipliers are planning assumptions, not estimates; in the dashboard they should be
-adjustable sliders so HR staff can enter their own expectations (human-in-the-loop, 4.3).
+The multipliers are planning assumptions, not estimates; in the dashboard they are
+fixed presets. Sliders for own assumptions would be a useful extension (human-in-the-loop, 4.3).
